@@ -1,0 +1,33 @@
+---
+interface Props {
+  items: string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class:list={["w-full overflow-hidden flex whitespace-nowrap py-4", className]}>
+  <div class="marquee-track flex gap-12 text-vira-silver/40 text-sm font-medium tracking-[0.2em] uppercase items-center">
+    <!-- Duplicate items to create infinite effect -->
+    {items.map(item => (
+      <span>{item} <span class="mx-6 text-vira-silver/20">•</span></span>
+    ))}
+    {items.map(item => (
+      <span>{item} <span class="mx-6 text-vira-silver/20">•</span></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+    /* Ensure hardware acceleration for smooth scroll */
+    transform: translate3d(0, 0, 0);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>

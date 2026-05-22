@@ -1,0 +1,150 @@
+---
+import type { ViraService } from '../../data/services';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  service: ViraService;
+  index: number;
+}
+
+const { service, index } = Astro.props;
+const isEven = index % 2 !== 0; // 0-indexed: 0 is odd in design (scene 01), 1 is even (scene 02). 
+// Wait:
+// index 0 -> Scene 01 (impar): imagen izquierda, contenido derecha
+// index 1 -> Scene 02 (par): contenido izquierda, imagen derecha
+const imageLeft = index % 2 === 0;
+
+const formattedNumber = String(index + 1).padStart(2, '0');
+
+// Map geometric symbols to SVG paths
+const getSymbolSvg = (symbolType: string) => {
+  const baseClasses = "w-full h-full text-vira-teal/25 stroke-current fill-none";
+  switch(symbolType) {
+    case 'shield':
+      return `<circle cx="48" cy="48" r="32" stroke-width="1"/><circle cx="48" cy="48" r="16" stroke-width="1"/>`;
+    case 'wave':
+      return `<path d="M16 48 Q 32 16, 48 48 T 80 48" stroke-width="1"/>`;
+    case 'triangle':
+      return `<polygon points="48,72 16,24 80,24" stroke-width="1"/>`;
+    case 'sine':
+      return `<path d="M16 48 C 32 16, 64 80, 80 48" stroke-width="1"/>`;
+    case 'spiral':
+      return `<path d="M48 48 m -32 0 a 32 32 0 1 0 64 0 a 24 24 0 1 0 -48 0 a 16 16 0 1 0 32 0 a 8 8 0 1 0 -16 0" stroke-width="1"/>`;
+    case 'hexagon':
+      return `<polygon points="48,16 76,32 76,64 48,80 20,64 20,32" stroke-width="1"/>`;
+    case 'arcs':
+      return `<path d="M32 48 a 16 16 0 1 1 32 0 M32 48 a 16 16 0 1 0 32 0" stroke-width="1"/>`;
+    case 'moon':
+      return `<path d="M56 24 A 24 24 0 1 1 32 72 A 32 32 0 0 0 56 24 Z" stroke-width="1"/>`;
+    case 'diamond':
+      return `<polygon points="48,16 80,48 48,80 16,48" stroke-width="1"/>`;
+    case 'grid':
+      return `<circle cx="32" cy="32" r="2" fill="currentColor"/><circle cx="48" cy="32" r="2" fill="currentColor"/><circle cx="64" cy="32" r="2" fill="currentColor"/><circle cx="32" cy="48" r="2" fill="currentColor"/><circle cx="48" cy="48" r="2" fill="currentColor"/><circle cx="64" cy="48" r="2" fill="currentColor"/><circle cx="32" cy="64" r="2" fill="currentColor"/><circle cx="48" cy="64" r="2" fill="currentColor"/><circle cx="64" cy="64" r="2" fill="currentColor"/>`;
+    case 'square':
+      return `<rect x="24" y="24" width="48" height="48" stroke-width="1"/><rect x="36" y="36" width="24" height="24" stroke-width="1"/>`;
+    default:
+      return `<circle cx="48" cy="48" r="24" stroke-width="1"/>`;
+  }
+};
+---
+
+<div class="specialty-scene w-full min-h-[90vh] flex flex-col justify-center relative py-24 bg-vira-navy" id={service.slug} data-objective={service.objective}>
+  <!-- Top Hairline Divider (Animated on enter) -->
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-vira-teal/30 to-vira-amber/30 scale-x-0 origin-left" data-scene-divider></div>
+
+  <div class="container mx-auto px-6 md:px-12 w-full max-w-screen-2xl">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- IMAGE COLUMN -->
+      <div class={`relative h-[70vh] lg:h-[80vh] w-full overflow-hidden scene-image-container ${imageLeft ? 'lg:order-1' : 'lg:order-2'}`}>
+        <!-- Image Reveal Mask -->
+        <div class="absolute inset-0 z-10 [clip-path:inset(100%_0_0_0)] bg-vira-ice" data-image-reveal>
+          {service.heroImage ? (
+            <img 
+              src={service.heroImage} 
+              alt={service.title} 
+              class="w-full h-full object-cover specialty-cinematic-image brightness-[0.96] contrast-[1.04] saturate-[1.05] sepia-[0.05]" 
+              data-image-parallax 
+              {...(index === 0 ? { loading: 'eager' } : { loading: 'lazy' })}
+            />
+            <!-- Layer 1: VIRA Color Grade (Warmth & Emerald Shadows) -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-vira-teal/5 via-transparent to-[#E89B6B]/8 mix-blend-soft-light opacity-[0.3] z-10"></div>
+            
+            <!-- Layer 2: Ivory Haze (Cinematic Softness) -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(251,251,250,0.03)_0%,transparent_70%)] z-10 pointer-events-none"></div>
+
+            <!-- Layer 3: Directional Fade (Lighter & More Natural) -->
+            <div class:list={[
+              "absolute inset-0 z-20 pointer-events-none",
+              imageLeft 
+                ? "bg-[linear-gradient(-100deg,rgba(7,24,39,0.85)_0%,rgba(7,24,39,0.50)_35%,rgba(7,24,39,0.15)_65%,rgba(7,24,39,0)_100%)]" 
+                : "bg-[linear-gradient(100deg,rgba(7,24,39,0.85)_0%,rgba(7,24,39,0.50)_35%,rgba(7,24,39,0.15)_65%,rgba(7,24,39,0)_100%)]"
+            ]}></div>
+          ) : (
+            <!-- Editorial Placeholder -->
+            <div class="w-full h-full bg-gradient-to-br from-vira-ice to-vira-silver/15 flex flex-col items-center justify-center relative" data-image-parallax>
+              <!-- Geometric Symbol -->
+              <div class="w-24 h-24 mb-6">
+                <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" set:html={getSymbolSvg(service.symbol)} />
+              </div>
+              <span class="font-sans text-[14px] tracking-[0.18em] uppercase text-vira-silver/40">
+                {service.title}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- CONTENT COLUMN -->
+      <div class={`relative flex flex-col justify-center ${imageLeft ? 'lg:order-2' : 'lg:order-1 lg:pl-12'}`}>
+        <!-- Giant Number Background -->
+        <div class="absolute -top-24 -left-8 lg:-left-16 pointer-events-none select-none z-0">
+          <span class="font-sans text-[200px] font-light leading-none text-vira-ice/15 opacity-0 scale-75 transform origin-bottom-left" data-scene-number>
+            {formattedNumber}
+          </span>
+        </div>
+
+        <div class="relative z-10 w-full max-w-xl pt-16">
+          <div class="mb-8" data-scene-title>
+            <span class="block text-[12px] tracking-[0.18em] uppercase text-white/75 mb-6 font-medium">
+              {formattedNumber} / SISTEMA {service.objective.toUpperCase()}
+            </span>
+            <h2 class="font-display text-[56px] lg:text-[72px] font-medium text-white leading-[1.05] tracking-[-0.02em] mb-6">
+              {service.title}
+            </h2>
+          </div>
+
+          <div class="space-y-6" data-scene-content>
+            <p class="font-display text-[22px] italic text-white leading-snug">
+              {service.subtitle}
+            </p>
+            
+            <p class="font-sans text-[18px] text-[#F8FAFC]/90 leading-[1.6] font-light max-w-[30rem]">
+              {service.description}
+            </p>
+
+            <ul class="space-y-4 pt-4 pb-8">
+              {service.tags.map(tag => (
+                <li class="flex items-center gap-4">
+                  <div class="w-6 h-px bg-white/30"></div>
+                  <span class="font-sans text-[14px] text-white/60">{tag}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex items-center">
+              <a 
+                href={`/servicios/${service.slug}`}
+                class="group/btn inline-flex items-center gap-[10px] px-[28px] py-[14px] bg-white/10 backdrop-blur-[12px] border border-white/35 rounded-[4px] text-white text-[13px] uppercase tracking-[0.12em] font-medium transition-all duration-300 hover:bg-white/[0.18] hover:border-white/55 hover:-translate-y-[2px]"
+              >
+                Explorar Sistema
+                <span class="text-[#F8FAFC] font-bold brightness-110 drop-shadow-[0_0_12px_rgba(15,118,110,0.55)] transition-transform duration-500 group-hover/btn:translate-x-[3px]">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { Navbar } from '../components/common/Navbar';
+
+// Sections
+import Hero from '../sections/Hero.astro';
+import Specialties from '../sections/Specialties.astro';
+import Products from '../sections/Products.astro';
+import Intelligence from '../sections/Intelligence.astro';
+import Specialists from '../sections/Specialists.astro';
+import Membership from '../sections/Membership.astro';
+import CTA from '../sections/CTA.astro';
+import Evaluation from '../sections/Evaluation.astro';
+import HairlineDivider from '../components/ui/HairlineDivider.astro';
+---
+
+<MainLayout title="VIRA | El Futuro de la Medicina">
+	<Navbar client:load />
+	
+	<main class="bg-white relative">
+		<!-- ACT 1: THE FUTURE OF MEDICINE (Hero Oscuro) -->
+		<div class="relative z-0">
+			<Hero />
+		</div>
+		
+		<!-- ACT 2: SERVICIOS (Medicina Preventiva) -->
+		<div id="servicios" class="relative z-10 bg-white">
+			<!-- Transición de oscuro a claro -->
+			<Specialties />
+		</div>
+		
+		<!-- ACT 3: PRODUCTOS / PROTOCOLOS -->
+		<div id="protocolos" class="relative z-20 bg-white">
+			<Products />
+		</div>
+		
+		<!-- ACT 4: BLOQUE TECNOLÓGICO INMERSIVO (La biología se vuelve dato) -->
+		<!-- Funciona como un segundo momento wow cinematográfico oscuro -->
+		<div id="tecnologia" class="relative z-30">
+			<HairlineDivider color="teal" />
+			<Intelligence />
+		</div>
+		
+		<!-- ACT 5: FACTOR HUMANO (El criterio humano detrás de VIRA) -->
+		<div id="experiencia" class="relative z-40 bg-white">
+			<Specialists />
+		</div>
+		
+		<!-- ACT 6: MEMBERSHIP / CONCIERGE (Atención médica continua) -->
+		<div id="membership" class="relative z-50 bg-vira-surface-warm">
+			<HairlineDivider color="teal" />
+			<Membership />
+		</div>
+		
+		<!-- ACT 7: CIERRE EDITORIAL (Comienza una experiencia diseñada para el futuro) -->
+		<div id="tienda" class="relative z-50 bg-white">
+			<CTA />
+		</div>
+		
+		<!-- ACT 8: ONBOARDING CLINICO (Formulario Premium) -->
+		<div class="relative z-50 bg-vira-navy">
+			<Evaluation />
+		</div>
+	</main>
+
+	<!-- GLOBAL ATMOSPHERIC SYSTEM (Connecting Sections) -->
+	<div class="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
+		<!-- Cinematic Volumetric Light -->
+		<div class="vira-bloom absolute w-[80vw] h-[80vh] max-w-[1200px] pointer-events-none"
+			 style="top: -10%; right: -20%; opacity: 0.1;" />
+		<div class="vira-bloom absolute w-[60vw] h-[60vh] max-w-[1000px] pointer-events-none"
+			 style="bottom: -10%; left: -10%; opacity: 0.05;" />
+		
+		<!-- Medical Fog Anchor -->
+		<div class="vira-atmo-fog opacity-30"></div>
+	</div>
+</MainLayout>

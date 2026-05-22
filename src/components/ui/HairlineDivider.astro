@@ -1,0 +1,38 @@
+---
+interface Props {
+  id?: string;
+  color?: 'silver' | 'teal';
+  class?: string;
+  noAnim?: boolean;
+}
+
+const { id, color = 'silver', class: className, noAnim } = Astro.props;
+const bgColor = color === 'silver' ? 'bg-vira-silver/30' : 'bg-gradient-to-r from-vira-teal/20 to-vira-amber/20';
+---
+
+<div id={id} class:list={["w-full h-px", bgColor, className]} data-hairline={noAnim ? "manual" : "auto"}></div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    const hairlines = gsap.utils.toArray('[data-hairline="auto"]');
+    
+    hairlines.forEach(line => {
+      gsap.fromTo(line as HTMLElement, 
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: line as HTMLElement,
+            start: 'top 90%',
+          }
+        }
+      );
+    });
+  });
+</script>

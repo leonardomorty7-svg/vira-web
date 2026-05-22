@@ -1,0 +1,84 @@
+---
+import Container from '../components/common/Container.astro';
+import JourneyStep from '../components/ui/JourneyStep.astro';
+
+const steps = [
+  {
+    number: "01",
+    title: "Evaluación Biométrica",
+    description: "Análisis profundo de su estado actual mediante datos clínicos de precisión."
+  },
+  {
+    number: "02",
+    title: "Diagnóstico Inteligente",
+    description: "Interpretación por expertos y algoritmos de IA para identificar patrones."
+  },
+  {
+    number: "03",
+    title: "Plan Médico Personalizado",
+    description: "Hoja de ruta única diseñada para sus objetivos de salud y rendimiento."
+  },
+  {
+    number: "04",
+    title: "Seguimiento Continuo",
+    description: "Monitoreo permanente y ajustes constantes para garantizar resultados."
+  }
+];
+---
+
+<section class="py-32 lg:py-40 bg-vira-surface-warm relative overflow-hidden" id="journey">
+  <!-- Atmospheric Blending -->
+  <div class="bleed-from-surface" />
+  <div class="bleed-to-surface" />
+
+  <Container>
+    <div class="max-w-4xl mb-14 relative z-10" id="journey-header">
+      <div class="inline-flex items-center gap-3 mb-5">
+         <div class="h-px w-8 bg-vira-teal/20" />
+         <span class="text-vira-teal font-medium tracking-[0.3em] uppercase text-[9px]">El Camino VIRA</span>
+      </div>
+      <h2 class="text-5xl md:text-7xl font-display font-semibold tracking-tighter text-vira-ink leading-[0.88]">
+        Una experiencia médica <br /> <span class="text-vira-teal/20 italic">diseñada alrededor de usted.</span>
+      </h2>
+    </div>
+
+    <div class="relative">
+      <!-- Horizontal Timeline Line (Animated) -->
+      <div class="absolute top-1/2 left-0 w-0 h-px bg-vira-teal/10 -translate-y-1/2 hidden lg:block" id="journey-line" />
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24 relative z-10">
+        {steps.map((step) => (
+          <JourneyStep 
+            number={step.number}
+            title={step.title}
+            description={step.description}
+          />
+        ))}
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const journeyTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#journey',
+      start: 'top 60%',
+    }
+  });
+
+  journeyTl.to('#journey-line', { width: '100%', duration: 1.5, ease: 'expo.inOut' })
+           .from('[data-journey-step]', {
+              y: 40,
+              opacity: 0,
+              filter: 'blur(10px)',
+              duration: 1.2,
+              stagger: 0.15,
+              ease: 'expo.out'
+           }, '-=0.8');
+</script>

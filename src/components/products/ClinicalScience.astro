@@ -1,0 +1,92 @@
+---
+import Container from '../common/Container.astro';
+
+interface Props {
+  detailedDescription?: string;
+  whoItIsFor?: string;
+  howItWorks?: string;
+  science?: string;
+}
+
+const { detailedDescription, whoItIsFor, howItWorks, science } = Astro.props;
+---
+
+<section class="py-[var(--section-spacing)] biotech-depth text-white relative overflow-hidden">
+  <!-- Volumetric Infinite Atmosphere -->
+  <div class="absolute inset-0 opacity-[0.02] z-0" style="background-image: radial-gradient(var(--color-vira-teal) 1px, transparent 1px); background-size: 100px 100px;"></div>
+  <div id="science-glow-1" class="absolute top-0 right-0 w-[1200px] h-[1200px] vira-bloom translate-x-1/2 -translate-y-1/2"></div>
+  <div id="science-glow-2" class="absolute bottom-0 left-0 w-[800px] h-[800px] vira-bloom -translate-x-1/4 translate-y-1/4 opacity-40"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/20"></div>
+  
+  <Container class="relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+      
+      <!-- Left: Clinical Core -->
+      <div class="lg:col-span-7">
+        <div class="flex items-center gap-6 mb-10">
+          <div class="w-2 h-2 rounded-full bg-vira-mint shadow-[0_0_15px_rgba(45,212,191,0.4)] animate-pulse"></div>
+          <span class="text-[9px] uppercase tracking-[0.4em] text-white/50 font-bold">Clinical Evidence</span>
+        </div>
+        
+        <h2 class="text-4xl md:text-5xl lg:text-7xl font-display font-medium text-white tracking-tight leading-[1.0] mb-12 max-w-2xl">
+          Ciencia invisible para un <br/><span class="text-vira-mint">rendimiento visible.</span>
+        </h2>
+        
+        <div class="space-y-12 max-w-2xl">
+          <p class="text-xl md:text-2xl text-white font-light leading-relaxed opacity-90">
+            {detailedDescription}
+          </p>
+          <div class="h-px w-32 bg-vira-mint/20"></div>
+          <p class="text-white/50 font-light leading-relaxed italic text-lg lg:text-xl">
+            {science}
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Technical Data Nodes -->
+      <div class="lg:col-span-5 space-y-8">
+        <div class="relative p-12 rounded-[56px] glass-dark group transition-all duration-1000">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
+            Target Population
+          </h4>
+          <p class="text-white/90 font-light leading-relaxed text-xl relative z-10">{whoItIsFor}</p>
+        </div>
+        
+        <div class="relative p-12 rounded-[56px] glass-dark group transition-all duration-1000">
+          <div class="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
+            Mechanism of Action
+          </h4>
+          <p class="text-white/90 font-light leading-relaxed text-xl relative z-10">{howItWorks}</p>
+        </div>
+      </div>
+
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  
+  window.addEventListener('load', () => {
+    // Parallax Atmosphere
+    gsap.to('#science-glow-1', {
+      x: -40,
+      y: 40,
+      duration: 12,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+    
+    gsap.to('#science-glow-2', {
+      x: 30,
+      y: -30,
+      duration: 15,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+  });
+</script>

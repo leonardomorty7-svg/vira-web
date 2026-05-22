@@ -1,0 +1,393 @@
+---
+import Container from '../components/common/Container.astro';
+
+const specialists = [
+  {
+    name: "Dr. Adrian Voss",
+    role: "Longevity Medicine",
+    credentials: "MD, PhD · Harvard Medical School",
+    description: "Especialista en optimización metabólica y medicina regenerativa de precisión.",
+    image: "/images/specialists/adrian_voss.png"
+  },
+  {
+    name: "Dra. Elena Rossi",
+    role: "Preventive Cardiology",
+    credentials: "MD · Johns Hopkins University",
+    description: "Experta en perfiles de riesgo genómico y salud cardiovascular avanzada.",
+    image: "/images/specialists/elena_rossi.png"
+  },
+  {
+    name: "Dr. Julian Thorne",
+    role: "Functional Psychiatry",
+    credentials: "MD · Stanford Neuroscience",
+    description: "Líder en neuropsiquiatría funcional enfocada en el alto rendimiento cognitivo.",
+    image: "/images/specialists/julian_thorne.png"
+  },
+  {
+    name: "Dra. Sophia Chen",
+    role: "Precision Dermatology",
+    credentials: "MD · Seoul National University",
+    description: "Protocolos avanzados de regeneración dermo-celular y medicina estética funcional.",
+    image: "/images/specialists/sophia_chen.png"
+  },
+  {
+    name: "Dr. Elias Vance",
+    role: "Genomic Medicine",
+    credentials: "PhD, MD · Yale University",
+    description: "Interpretación profunda de datos genómicos para la prevención de enfermedades crónicas.",
+    image: "/images/specialists/elias_vance.png"
+  },
+  {
+    name: "Dra. Isabella Moretti",
+    role: "Hormonal Optimization",
+    credentials: "MD · University of Milan",
+    description: "Equilibrio endocrino de precisión para la restauración de la vitalidad y el rendimiento.",
+    image: "/images/specialists/isabella_moretti.png"
+  },
+  {
+    name: "Dr. Samuel Wright",
+    role: "Metabolic Health",
+    credentials: "MD · Oxford University",
+    description: "Ingeniería metabólica y optimización de la composición corporal mediante datos.",
+    image: "/images/specialists/samuel_wright.png"
+  },
+  {
+    name: "Dra. Clara Meyer",
+    role: "Neuroperformance",
+    credentials: "PhD, MD · Berlin Charité",
+    description: "Optimización neurológica y resiliencia cognitiva para perfiles de alto desempeño.",
+    image: "/images/specialists/clara_meyer.png"
+  }
+];
+---
+
+<section class="py-40 lg:py-60 bg-white relative overflow-hidden" id="specialists">
+  <Container>
+    <!-- Section Header — luxury medical architecture -->
+    <div class="max-w-3xl mb-28 lg:mb-36" id="specialists-header">
+
+      <!-- Eyebrow -->
+      <div class="flex items-center gap-5 mb-10">
+        <div class="w-8 h-px" style="background: rgba(23,130,123,0.28);"></div>
+        <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.30em; font-weight: 500; color: rgba(23,130,123,0.68);">Clinical Authority</span>
+      </div>
+
+      <!-- H1 — flagship editorial -->
+      <div class="flex flex-col gap-0.5 mb-10">
+        <h2 class="font-display font-extralight tracking-[-0.03em] leading-[1.0]" style="font-size: clamp(2.8rem, 6.5vw, 5.2rem); color: rgba(15, 23, 42, 0.85);">
+          El criterio humano
+        </h2>
+        <h2 class="font-display font-extralight italic tracking-[-0.025em] leading-[1.0]" style="font-size: clamp(2.8rem, 6.5vw, 5.2rem); color: rgba(15, 23, 42, 0.36);">
+          detrás de VIRA.
+        </h2>
+      </div>
+
+      <!-- Subtitle — manifesto biomédico -->
+      <p class="font-light leading-[1.82]" style="font-size: clamp(0.9375rem, 1.35vw, 1.0625rem); color: rgba(15, 23, 42, 0.50); max-width: 30rem; letter-spacing: 0.004em;">
+        Un consejo médico de élite dedicado a la interpretación profunda de su biología. Ciencia rigurosa al servicio del individuo.
+      </p>
+    </div>
+  </Container>
+
+  <!-- Specialists Rail -->
+  <div class="relative group/rail specialists-rail-wrapper">
+    <!-- Navigation Arrows (Desktop) -->
+    <div class="hidden lg:block">
+      <button 
+        id="spec-prev-btn" 
+        class="spec-nav-btn left-12"
+        aria-label="Previous specialist"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button 
+        id="spec-next-btn" 
+        class="spec-nav-btn right-12"
+        aria-label="Next specialist"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- The Rail -->
+    <div 
+      class="flex overflow-x-auto snap-x snap-mandatory gap-8 md:gap-10 lg:gap-14 pb-32 pt-4 px-6 md:px-12 lg:px-24 xl:px-[max(6rem,calc((100vw-80rem)/2))] scrollbar-hide w-full scroll-smooth" 
+      id="specialists-rail"
+    >
+      {specialists.map((specialist, index) => (
+        <div class="w-[82vw] md:w-[38vw] lg:w-[400px] shrink-0 snap-center md:snap-start specialist-card group" id={`specialist-${index}`}>
+
+          <!-- Image — cinematic premium treatment -->
+          <div class="relative overflow-hidden rounded-[32px] mb-7 specialist-image-container">
+            <img 
+              src={specialist.image} 
+              alt={specialist.name} 
+              class="w-full h-full object-cover specialist-image"
+            />
+            <!-- Subtle cinematic gradient overlay -->
+            <div class="absolute inset-0 specialist-overlay"></div>
+            <!-- Premium rim light on hover -->
+            <div class="absolute inset-0 rounded-[32px] border border-white/30 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none"></div>
+          </div>
+          
+          <!-- Content — clinical microtypography -->
+          <div class="specialist-content px-1">
+
+            <!-- Role — ultra subtle category -->
+            <span class="specialist-role block mb-3">{specialist.role}</span>
+
+            <!-- Name — elegant editorial weight -->
+            <h3 class="specialist-name mb-3">{specialist.name}</h3>
+
+            <!-- Divider line -->
+            <div class="specialist-divider mb-3 group-hover:w-12 transition-all duration-[1200ms]"></div>
+
+            <!-- Credentials — clinical watermark -->
+            <p class="specialist-credentials mb-4">{specialist.credentials}</p>
+
+            <!-- Description — manifesto tone -->
+            <p class="specialist-description">{specialist.description}</p>
+
+          </div>
+        </div>
+      ))}
+      
+      <!-- Empty spacer -->
+      <div class="w-[20vw] md:w-[28vw] shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="mt-4 flex flex-col items-center gap-5">
+    <div class="w-72 h-px relative overflow-hidden" style="background: rgba(15,23,42,0.06);">
+      <div id="specialists-progress" class="absolute inset-y-0 left-0 w-0 transition-all duration-500 ease-out" style="background: rgba(23,130,123,0.50);"></div>
+    </div>
+    <div class="flex items-center gap-5" style="font-size: 8px; letter-spacing: 0.45em; text-transform: uppercase; font-weight: 500; color: rgba(15,23,42,0.30);">
+      <span style="opacity: 0.5;">Elite Board</span>
+      <div class="flex items-center gap-3">
+        <span style="color: rgba(15,23,42,0.70);">01</span>
+        <div class="w-5 h-px" style="background: rgba(15,23,42,0.15);"></div>
+        <span>{specialists.length.toString().padStart(2, '0')}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── SCROLLBAR HIDE ── */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ── RAIL WRAPPER — overflow isolation ── */
+  .specialists-rail-wrapper {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  /* ── SPECIALIST CARD — luxury object ── */
+  .specialist-card {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .specialist-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* ── IMAGE CONTAINER ── */
+  .specialist-image-container {
+    aspect-ratio: 4 / 5;
+    background: rgba(240, 237, 232, 0.6);
+    box-shadow:
+      0 4px 16px rgba(15, 23, 42, 0.04),
+      0 20px 40px rgba(15, 23, 42, 0.06);
+    transition: box-shadow 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .specialist-card:hover .specialist-image-container {
+    box-shadow:
+      0 8px 24px rgba(15, 23, 42, 0.06),
+      0 30px 60px rgba(15, 23, 42, 0.10);
+  }
+
+  /* ── IMAGE — cinematic treatment: reduce saturation, soften contrast ── */
+  .specialist-image {
+    filter: saturate(0.88) contrast(0.96) brightness(1.01);
+    transition: transform 2000ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1200ms ease;
+  }
+  .specialist-card:hover .specialist-image {
+    transform: scale(1.04) translateY(-2px);
+    filter: saturate(0.93) contrast(0.97) brightness(1.02);
+  }
+
+  /* ── OVERLAY — subtle depth gradient ── */
+  .specialist-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.14) 0%,
+      rgba(15, 23, 42, 0.04) 40%,
+      transparent 70%
+    );
+    transition: opacity 1200ms ease;
+  }
+  .specialist-card:hover .specialist-overlay {
+    opacity: 0.7;
+  }
+
+  /* ── ROLE — clinical category watermark ── */
+  .specialist-role {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-weight: 500;
+    color: rgba(23, 130, 123, 0.55);
+  }
+
+  /* ── NAME — elegant editorial ── */
+  .specialist-name {
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: rgba(15, 23, 42, 0.85);
+    transition: color 700ms ease;
+  }
+  .specialist-card:hover .specialist-name {
+    color: rgba(15, 23, 42, 0.92);
+  }
+
+  /* ── DIVIDER — expanding hairline ── */
+  .specialist-divider {
+    height: 1px;
+    width: 20px;
+    background: rgba(15, 23, 42, 0.12);
+    transition: width 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+                background 700ms ease;
+  }
+  .specialist-card:hover .specialist-divider {
+    width: 48px;
+    background: rgba(23, 130, 123, 0.35);
+  }
+
+  /* ── CREDENTIALS — clinical watermark ── */
+  .specialist-credentials {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 400;
+    color: rgba(15, 23, 42, 0.32);
+    line-height: 1.6;
+  }
+
+  /* ── DESCRIPTION — manifesto tone ── */
+  .specialist-description {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(15, 23, 42, 0.52);
+    max-width: 22rem;
+    letter-spacing: 0.005em;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .spec-nav-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    color: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease, background 0.4s ease, color 0.4s ease;
+  }
+  .group\/rail:hover .spec-nav-btn {
+    opacity: 1;
+  }
+  .spec-nav-btn:hover:not(:disabled) {
+    transform: translateY(calc(-50% - 2px));
+    background: rgba(255, 255, 255, 0.96);
+    color: rgba(15, 23, 42, 0.88);
+  }
+  .spec-nav-btn:disabled {
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    const rail = document.querySelector('#specialists-rail') as HTMLElement;
+    const progressBar = document.querySelector('#specialists-progress') as HTMLElement;
+    const nextBtn = document.querySelector('#spec-next-btn');
+    const prevBtn = document.querySelector('#spec-prev-btn');
+    
+    if (!rail || !progressBar) return;
+
+    // Header & Cards Entrance Animation
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#specialists',
+        start: 'top 75%',
+      }
+    });
+
+    tl.fromTo('#specialists-header > *',
+      { y: 28, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.4, stagger: 0.18, ease: 'power4.out' }
+    );
+
+    const items = gsap.utils.toArray('#specialists-rail > div:not(:last-child)');
+    tl.fromTo(items,
+      { x: 80, opacity: 0 },
+      { x: 0, opacity: 1, duration: 1.6, ease: 'power4.out', stagger: 0.1 },
+      "-=1.0"
+    );
+
+    // Update progress bar on scroll
+    const updateProgress = () => {
+      const scrollLeft = rail.scrollLeft;
+      const scrollWidth = rail.scrollWidth - rail.clientWidth;
+      const progress = (scrollLeft / scrollWidth) * 100;
+      progressBar.style.width = `${progress}%`;
+      
+      if (prevBtn instanceof HTMLButtonElement) prevBtn.disabled = scrollLeft <= 10;
+      if (nextBtn instanceof HTMLButtonElement) nextBtn.disabled = scrollLeft >= scrollWidth - 10;
+    };
+
+    rail.addEventListener('scroll', updateProgress);
+    updateProgress();
+
+    // Navigation logic
+    const getScrollAmount = () => {
+      const cards = rail.querySelectorAll(':scope > div');
+      if (cards.length >= 2) {
+        const firstCard = cards[0] as HTMLElement;
+        const secondCard = cards[1] as HTMLElement;
+        return secondCard.offsetLeft - firstCard.offsetLeft;
+      }
+      return rail.clientWidth * 0.8;
+    };
+
+    nextBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+  });
+</script>

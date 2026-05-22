@@ -1,0 +1,247 @@
+---
+import Container from '../components/common/Container.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import { products } from '../data/products';
+---
+
+<section class="py-32 lg:py-48 bg-white relative overflow-hidden" id="products">
+  <Container>
+    <!-- Section Header -->
+    <div class="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8" id="products-header">
+      <div class="max-w-2xl">
+        <Eyebrow class="mb-10" style="color: rgba(15, 23, 42, 0.58);">PROTOCOLOS DE PRECISIÓN</Eyebrow>
+        
+        <!-- H1 — flagship editorial system -->
+        <div class="mb-12" id="products-headline">
+          <h2 class="font-display font-extralight leading-[0.92] tracking-[-0.045em]"
+              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.92);">
+            Herramientas para
+          </h2>
+          <h2 class="font-display font-extralight leading-[0.92] tracking-[-0.045em]"
+              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.92); margin-top: 4px;">
+            el alto
+          </h2>
+          <h2 class="font-display font-extralight italic leading-[0.92] tracking-[-0.04em]"
+              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.28); margin-top: 10px;">
+            rendimiento.
+          </h2>
+        </div>
+
+        <p class="font-light leading-[1.8] text-balance max-w-xl" style="font-size: 17px; color: rgba(15, 23, 42, 0.58); letter-spacing: 0.005em;">
+          Desde kits de diagnóstico genómico hasta suplementación de grado clínico. Una selección curada para potenciar su biología.
+        </p>
+      </div>
+      <div class="hidden md:block shrink-0 mb-2">
+        <a 
+          href="/shop" 
+          class="products-catalog-cta text-[13px] text-vira-navy font-medium"
+        >
+          <span>Ver catálogo completo</span>
+          <span class="products-catalog-arrow text-vira-teal">→</span>
+        </a>
+      </div>
+    </div>
+
+  </Container>
+
+  <!-- Products Rail Container -->
+  <div class="relative group/rail mt-6 md:mt-10 products-carousel-wrapper overflow-x-clip overflow-y-visible">
+    <!-- Navigation Arrows (Desktop) -->
+    <div class="hidden lg:block">
+      <button 
+        id="prev-btn" 
+        class="carousel-nav-btn left-12"
+        aria-label="Previous product"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button 
+        id="next-btn" 
+        class="carousel-nav-btn right-12"
+        aria-label="Next product"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- The Rail -->
+    <div 
+      class="flex overflow-x-auto snap-x snap-mandatory gap-10 md:gap-20 lg:gap-32 xl:gap-40 pb-32 pt-12 px-6 md:px-12 lg:px-24 xl:px-[max(6rem,calc((100vw-80rem)/2))] scrollbar-hide w-full scroll-smooth" 
+      id="products-rail"
+    >
+      {products.map((product, index) => (
+        <div class="w-[85vw] md:w-[45vw] lg:w-[560px] shrink-0 snap-center md:snap-start">
+          <ProductCard product={product} index={index} total={products.length} />
+        </div>
+      ))}
+      
+      <!-- Empty spacer for the end of the scroll -->
+      <div class="w-[20vw] md:w-[30vw] shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator (Cinematic) -->
+  <div class="mt-2 flex flex-col items-center gap-6">
+    <div class="w-80 h-[1px] bg-vira-silver/10 relative overflow-hidden">
+      <div id="products-progress" class="absolute inset-y-0 left-0 bg-vira-teal/60 w-0 transition-all duration-500 ease-out"></div>
+    </div>
+    <div class="flex items-center gap-6 text-[9px] tracking-[0.5em] uppercase font-medium" style="color: rgba(15, 23, 42, 0.58);">
+      <span class="opacity-40">Scan Protocol</span>
+      <div class="flex items-center gap-3">
+        <span style="color: rgba(15, 23, 42, 0.88);">01</span>
+        <div class="w-6 h-px bg-vira-silver/20"></div>
+        <span>{products.length.toString().padStart(2, '0')}</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  /* ── CAROUSEL WRAPPER OVERFLOW ── */
+  .products-carousel-wrapper {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  /* Hide scrollbar for the product rail */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ── CAROUSEL PREMIUM NAVIGATION BUTTONS ── */
+  .carousel-nav-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    color: rgba(15, 23, 42, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+
+  .carousel-nav-btn:hover:not(:disabled) {
+    transform: translateY(calc(-50% - 2px)) scale(1.03);
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.15);
+    color: rgba(15, 23, 42, 0.95);
+  }
+
+  .carousel-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+
+  /* ── CATALOG CTA PREMIUM CAPSULE ── */
+  .products-catalog-cta {
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 999px;
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .products-catalog-cta:hover {
+    background: rgba(15, 23, 42, 0.08);
+    border-color: rgba(15, 23, 42, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .products-catalog-arrow {
+    transform: translateX(0px);
+    transition: transform 0.35s ease;
+  }
+
+  .products-catalog-cta:hover .products-catalog-arrow {
+    transform: translateX(3px);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    const rail = document.querySelector('#products-rail') as HTMLElement;
+    const progressBar = document.querySelector('#products-progress') as HTMLElement;
+    const nextBtn = document.querySelector('#next-btn');
+    const prevBtn = document.querySelector('#prev-btn');
+    
+    if (!rail || !progressBar) return;
+
+    // Header & Rail Entrance Animation
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#products',
+        start: 'top 75%',
+      }
+    });
+
+    tl.fromTo('#products-header',
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.5, ease: 'power4.out' }
+    );
+
+    const items = gsap.utils.toArray('#products-rail > div');
+    tl.fromTo(items,
+      { x: 100, opacity: 0 },
+      { x: 0, opacity: 1, duration: 1.5, ease: 'power4.out', stagger: 0.15 },
+      "-=1.2"
+    );
+
+    // Update progress bar on scroll
+    const updateProgress = () => {
+      const scrollLeft = rail.scrollLeft;
+      const scrollWidth = rail.scrollWidth - rail.clientWidth;
+      const progress = (scrollLeft / scrollWidth) * 100;
+      progressBar.style.width = `${progress}%`;
+      
+      // Update buttons state
+      if (prevBtn instanceof HTMLButtonElement) prevBtn.disabled = scrollLeft <= 10;
+      if (nextBtn instanceof HTMLButtonElement) nextBtn.disabled = scrollLeft >= scrollWidth - 10;
+    };
+
+    rail.addEventListener('scroll', updateProgress);
+    updateProgress();
+
+    // Navigation logic
+    const getScrollAmount = () => {
+      const cards = rail.querySelectorAll(':scope > div');
+      if (cards.length >= 2) {
+        const firstCard = cards[0] as HTMLElement;
+        const secondCard = cards[1] as HTMLElement;
+        return secondCard.offsetLeft - firstCard.offsetLeft;
+      }
+      return rail.clientWidth * 0.8;
+    };
+
+    nextBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      rail.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+  });
+</script>

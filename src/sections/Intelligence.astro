@@ -1,0 +1,199 @@
+---
+import Container from '../components/common/Container.astro';
+import BioDataPanel from '../components/ui/BioDataPanel.astro';
+---
+
+<section class="relative min-h-screen flex items-center overflow-hidden" id="intelligence" style="background: #060f1a;">
+
+  <!-- 1. BIOMETRIC ATMOSPHERE — deep navy cinematic -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+
+    <!-- Primary teal bloom — left center (narrative side) -->
+    <div class="absolute left-[-10%] top-[20%] w-[55vw] h-[70vh] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(23,130,123,0.09) 0%, transparent 65%); filter: blur(100px);"></div>
+
+    <!-- Secondary deep teal — right panel zone -->
+    <div class="absolute right-[-5%] top-[10%] w-[50vw] h-[80vh] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(13,148,136,0.07) 0%, transparent 65%); filter: blur(120px);"></div>
+
+    <!-- Warm accent — bottom left, barely perceptible -->
+    <div class="absolute left-[15%] bottom-[5%] w-[30vw] h-[35vh] rounded-full pointer-events-none"
+         style="background: radial-gradient(circle, rgba(180,148,80,0.04) 0%, transparent 70%); filter: blur(90px);"></div>
+
+    <!-- Subtle horizontal band of depth — mid section -->
+    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] pointer-events-none"
+         style="background: linear-gradient(to right, transparent, rgba(45,212,191,0.04) 30%, rgba(45,212,191,0.04) 70%, transparent);"></div>
+  </div>
+
+  <!-- 2. AMBIENT NEURAL WAVES — barely perceptible on dark -->
+  <div class="absolute inset-0 z-10 pointer-events-none" style="opacity: 0.18;">
+    <svg class="w-full h-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path id="neural-wave-1" d="M0,500 Q250,400 500,500 T1000,500" stroke="rgba(45,212,191,0.35)" stroke-width="0.5" fill="none" />
+      <path id="neural-wave-2" d="M0,520 Q300,600 600,520 T1000,520" stroke="rgba(45,212,191,0.20)" stroke-width="0.35" fill="none" />
+    </svg>
+  </div>
+
+  <!-- 3. EDITORIAL CONTENT -->
+  <Container class="relative z-30 py-36 lg:py-56">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 lg:gap-28 items-start">
+      
+      <!-- LEFT COLUMN: NARRATIVE & METRICS -->
+      <div class="lg:col-span-6 flex flex-col gap-12 lg:gap-16">
+
+        <!-- Section Label -->
+        <div class="flex items-center gap-5 overflow-hidden" id="tech-header">
+          <div class="w-8 h-px" style="background: rgba(45,212,191,0.25);"></div>
+          <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.28em; font-weight: 500; color: rgba(45,212,191,0.65);">
+            Ambient Intelligence
+          </span>
+        </div>
+
+        <!-- Headline — flagship editorial system on dark canvas -->
+        <div id="tech-title" class="flex flex-col gap-0.5">
+          <h2 class="font-display font-extralight tracking-[-0.03em] leading-[1.0]"
+              style="font-size: clamp(2.6rem, 6.2vw, 4.9rem); color: rgba(240,248,245,0.92);">
+            La biología
+          </h2>
+          <h2 class="font-display font-extralight italic tracking-[-0.025em] leading-[1.0]"
+              style="font-size: clamp(2.6rem, 6.2vw, 4.9rem); color: rgba(240,248,245,0.28);">
+            se vuelve dato.
+          </h2>
+        </div>
+
+        <!-- Body copy — legible on dark -->
+        <div id="tech-desc">
+          <p class="font-light leading-[1.80] text-balance"
+             style="font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); color: rgba(200,225,220,0.52); max-width: 32rem; letter-spacing: 0.005em;">
+            Un ecosistema invisible que interpreta el silencio de su cuerpo. VIRA correlaciona billones de marcadores biométricos en tiempo real para anticipar su futuro antes de que se manifieste.
+          </p>
+        </div>
+        
+        <!-- Stats Row — clinical metrics on dark canvas -->
+        <div class="grid grid-cols-2 gap-10 lg:gap-16 pt-8 border-t" id="tech-metrics"
+             style="border-color: rgba(45,212,191,0.08);">
+
+          <div class="flex flex-col gap-2">
+            <span style="font-size: 8px; text-transform: uppercase; letter-spacing: 0.30em; font-weight: 500; color: rgba(45,212,191,0.50);">Biometric Accuracy</span>
+            <div class="flex items-baseline" style="gap: 3px;">
+              <span class="font-display font-extralight leading-none"
+                    style="font-size: clamp(2.2rem, 4.5vw, 3.5rem); color: rgba(240,248,245,0.90); letter-spacing: -0.04em;">99<span style="opacity:0.45; letter-spacing: -0.02em;">.8</span></span>
+              <span class="font-display font-extralight"
+                    style="font-size: 1rem; color: rgba(45,212,191,0.62); letter-spacing: 0.02em; margin-bottom: 0.1em;">%</span>
+            </div>
+            <p style="font-size: 10px; font-weight: 300; line-height: 1.55; letter-spacing: 0.01em; color: rgba(200,225,220,0.38);">Correlación biométrica multivariada continua</p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span style="font-size: 8px; text-transform: uppercase; letter-spacing: 0.30em; font-weight: 500; color: rgba(45,212,191,0.50);">Predictive Speed</span>
+            <div class="flex items-baseline" style="gap: 3px;">
+              <span class="font-display font-extralight leading-none"
+                    style="font-size: clamp(2.2rem, 4.5vw, 3.5rem); color: rgba(240,248,245,0.90); letter-spacing: -0.04em;">0<span style="opacity:0.45; letter-spacing: -0.02em;">.02</span></span>
+              <span class="font-display font-extralight"
+                    style="font-size: 1rem; color: rgba(45,212,191,0.62); letter-spacing: 0.02em; margin-bottom: 0.1em;">ms</span>
+            </div>
+            <p style="font-size: 10px; font-weight: 300; line-height: 1.55; letter-spacing: 0.01em; color: rgba(200,225,220,0.38);">Latencia de análisis predictivo en tiempo real</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: VISUAL ARTIFACT & INSIGHT -->
+      <div class="lg:col-span-6 group flex flex-col gap-8" id="tech-insight" data-parallax="0.05">
+
+        <!-- Ambient panel glow — volumetric float -->
+        <div class="relative">
+          <div class="absolute -inset-8 rounded-[40px] pointer-events-none"
+               style="background: radial-gradient(ellipse at center, rgba(23,130,123,0.12) 0%, transparent 70%); filter: blur(40px);"></div>
+          <!-- Main Animated Panel -->
+          <BioDataPanel />
+        </div>
+
+        <!-- Caption Text — editorial flagship on dark -->
+        <div class="pl-5 border-l mt-2" style="border-color: rgba(45,212,191,0.14);">
+          <h4 class="text-[9px] uppercase tracking-[0.28em] font-semibold mb-3"
+              style="color: rgba(45,212,191,0.55);">Anticipación Silenciosa</h4>
+          <p class="font-light leading-[1.72]"
+             style="font-size: 13px; color: rgba(200,225,220,0.45); max-width: 25rem;">
+            Nuestro motor predictivo orquesta un análisis continuo de su vitalidad, transformando el ruido biológico en claridad clínica absoluta.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </Container>
+
+  <!-- 4. BOTTOM TRANSITION — dark to next section -->
+  <div class="absolute bottom-0 left-0 w-full h-40 z-40 pointer-events-none"
+       style="background: linear-gradient(to top, rgba(255,255,255,0.06) 0%, transparent 100%);"></div>
+
+</section>
+
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    // 1. Parallax System for Depth
+    gsap.utils.toArray('[data-parallax]').forEach((el: any) => {
+      const speed = parseFloat(el.getAttribute('data-parallax'));
+      gsap.to(el, {
+        y: speed * 300,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#intelligence',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    // 2. Neural Wave Motion
+    gsap.to('#neural-wave-1', {
+      attr: { d: "M0,520 Q250,600 500,520 T1000,520" },
+      duration: 8,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+    
+    gsap.to('#neural-wave-2', {
+      attr: { d: "M0,500 Q300,400 600,500 T1000,500" },
+      duration: 12,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    // 3. Content Entrance Animation
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#intelligence',
+        start: 'top 70%',
+      }
+    });
+
+    tl.from('#tech-header', { opacity: 0, x: -20, duration: 1.2, ease: 'power3.out' })
+      .from('#tech-title > *', { opacity: 0, y: 35, stagger: 0.15, duration: 1.5, ease: 'power4.out' }, "-=0.8")
+      .from('#tech-desc', { opacity: 0, y: 20, duration: 1.2, ease: 'power3.out' }, "-=1")
+      .from('#tech-metrics > div', { opacity: 0, y: 10, stagger: 0.2, duration: 1, ease: 'power2.out' }, "-=0.8")
+      .from('#tech-insight', { opacity: 0, x: 20, duration: 1.5, ease: 'power3.out' }, "-=1.2");
+  });
+</script>
+
+<style>
+  .animate-breathe-slow {
+    animation: breathe 15s ease-in-out infinite;
+  }
+  .animate-breathe-delayed {
+    animation: breathe 20s ease-in-out infinite reverse;
+    animation-delay: -5s;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.15; transform: scale(1) translate(0, 0); }
+    50% { opacity: 0.3; transform: scale(1.15) translate(20px, -20px); }
+  }
+</style>

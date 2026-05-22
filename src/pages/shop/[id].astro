@@ -1,0 +1,171 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProductHero from '../../components/products/ProductHero.astro';
+import ProtocolBenefits from '../../components/products/ProtocolBenefits.astro';
+import ClinicalScience from '../../components/products/ClinicalScience.astro';
+import Container from '../../components/common/Container.astro';
+import FAQItem from '../../components/ui/FAQItem.astro'; // Assuming we have or will create this
+import Button from '../../components/ui/Button.astro';
+import { products } from '../../data/products';
+
+import { Navbar } from '../../components/common/Navbar';
+
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<MainLayout title={`${product.name} | VIRA Protocol`}>
+  <Navbar client:load />
+
+  <div class="product-page bg-[#FBFBFA] relative z-10">
+    <div id="section-hero">
+      <ProductHero product={product} />
+    </div>
+    
+    {product.benefits && (
+      <div id="section-benefits" class="opacity-0 translate-y-12">
+        <ProtocolBenefits benefits={product.benefits} />
+      </div>
+    )}
+    
+    <div id="section-science" class="opacity-0 translate-y-12">
+      <ClinicalScience 
+        detailedDescription={product.detailedDescription}
+        whoItIsFor={product.whoItIsFor}
+        howItWorks={product.howItWorks}
+        science={product.science}
+      />
+    </div>
+
+    <!-- FAQ Section (Systemic Refinement) -->
+    {product.faqs && (
+      <section id="section-faqs" class="py-[var(--section-spacing)] bg-white opacity-0 translate-y-12">
+        <Container>
+          <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+              <span class="text-[10px] uppercase tracking-[0.4em] text-vira-navy/40 font-bold mb-6 block">Resolución de Dudas</span>
+              <h2 class="text-4xl md:text-5xl font-display font-medium text-vira-navy tracking-tight">Preguntas del Protocolo</h2>
+            </div>
+            
+            <div class="space-y-4 max-w-3xl mx-auto">
+              {product.faqs.map((faq, i) => (
+                <div class="faq-item group border border-vira-silver/10 rounded-[32px] bg-[#FBFBFA] px-10 overflow-hidden transition-all duration-700 hover:border-vira-teal/20">
+                  <button class="faq-trigger flex items-center justify-between w-full cursor-pointer py-8 text-left outline-none">
+                    <h4 class="text-xl font-display font-medium text-vira-navy group-hover:text-vira-teal transition-colors duration-500 pr-10">
+                      {faq.question}
+                    </h4>
+                    <div class="faq-icon w-10 h-10 rounded-full border border-vira-silver/20 flex items-center justify-center transition-all duration-500 bg-white shadow-sm">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                  </button>
+                  <div class="faq-content h-0 opacity-0 overflow-hidden">
+                    <div class="pb-10 text-lg text-vira-navy/70 font-light leading-relaxed max-w-2xl">
+                      {faq.answer}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-20 text-center">
+              <Button variant="ghost" href="/contacto" class="text-[10px] tracking-[0.3em] opacity-50 hover:opacity-100 transition-all duration-700">
+                Información Técnica Personalizada
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    )}
+
+    <!-- Final CTA (Systemic Authority) -->
+    <section id="section-cta" class="py-[var(--section-spacing)] bg-[#FBFBFA] text-center relative overflow-hidden opacity-0 translate-y-12 border-t border-vira-silver/10">
+      <div id="cta-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,var(--color-vira-teal) 0%,transparent 70%)] opacity-5"></div>
+      <Container class="relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <div class="w-16 h-px bg-vira-teal/30 mx-auto mb-12"></div>
+          <span class="text-[10px] uppercase tracking-[0.6em] text-vira-teal font-bold mb-10 block">Elevate Your Biology</span>
+          <h2 class="text-6xl md:text-8xl lg:text-[112px] font-display font-medium text-vira-navy tracking-tight leading-[0.85] mb-20">
+            Comience su <br/><span class="italic text-vira-silver">transformación.</span>
+          </h2>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-10">
+            <Button variant="primary" size="lg" href="#iniciar" class="px-24 py-8 text-[12px] tracking-[0.3em] shadow-medical">
+              Iniciar Protocolo
+            </Button>
+            <Button variant="ghost" size="lg" href="/tienda" class="text-[11px] tracking-[0.3em] opacity-40 hover:opacity-100 transition-all">
+              Ver Catálogo
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </div>
+
+  <!-- GLOBAL ATMOSPHERIC SYSTEM -->
+  <div class="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
+    <div id="global-bloom" class="vira-bloom absolute w-[80vw] h-[80vh] max-w-[1400px] pointer-events-none"
+       style="top: -10%; right: -20%;" />
+    <div class="vira-atmo-fog opacity-30"></div>
+  </div>
+</MainLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    // 1. Systemic Staggered Reveals
+    const sections = ['#section-benefits', '#section-science', '#section-faqs', '#section-cta'];
+
+    sections.forEach(id => {
+      const el = document.querySelector(id);
+      if (!el) return;
+
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 2,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+        }
+      });
+    });
+
+    // 2. Buttery Smooth FAQ
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('.faq-trigger');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+      let isOpen = false;
+
+      trigger?.addEventListener('click', () => {
+        isOpen = !isOpen;
+        
+        gsap.to(content, {
+          height: isOpen ? 'auto' : 0,
+          opacity: isOpen ? 1 : 0,
+          duration: 0.8,
+          ease: 'expo.inOut'
+        });
+
+        gsap.to(icon, {
+          rotate: isOpen ? 180 : 0,
+          backgroundColor: isOpen ? '#F0FDFA' : '#FFFFFF',
+          borderColor: isOpen ? '#2DD4BF' : '#E5E7EB',
+          duration: 0.8,
+          ease: 'expo.inOut'
+        });
+      });
+    });
+  });
+</script>

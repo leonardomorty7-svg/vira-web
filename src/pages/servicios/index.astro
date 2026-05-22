@@ -1,0 +1,120 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { Navbar } from '../../components/common/Navbar';
+import Button from '../../components/ui/Button.astro';
+import HairlineDivider from '../../components/ui/HairlineDivider.astro';
+import SpecialtyScene from '../../components/sections/SpecialtyScene.astro';
+import { services } from '../../data/services';
+---
+
+<MainLayout title="VIRA | Especialidades Clínicas">
+  <Navbar client:load />
+
+  <main class="bg-vira-ice relative w-full pt-[80px]">
+    
+    <!-- SECTION 1: HERO CORTO -->
+    <section class="min-h-[60vh] flex flex-col justify-center px-6 md:px-12 max-w-screen-2xl mx-auto relative z-10 w-full" id="services-hero">
+      <div class="mb-12">
+        <span class="block text-[12px] tracking-[0.18em] uppercase text-vira-teal font-medium mb-8">
+          ESPECIALIDADES — 11 SISTEMAS
+        </span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+          <h1 class="text-5xl md:text-6xl lg:text-[72px] font-display font-medium text-vira-navy max-w-4xl leading-[1.05] tracking-tight">
+            Medicina diseñada por sistema, <br class="hidden md:block" />
+            <span class="italic font-light">no por síntoma.</span>
+          </h1>
+          <p class="font-sans text-[17px] text-vira-silver/70 leading-[1.6] max-w-md lg:pb-4 font-light text-balance">
+            Once dimensiones de la salud humana. Cada una pensada como un ecosistema completo, no como un servicio aislado.
+          </p>
+        </div>
+      </div>
+      
+      <HairlineDivider color="teal" class="origin-left scale-x-0" id="hero-divider" />
+    </section>
+
+    <!-- SECTION 2: FILTROS STICKY -->
+    <div class="sticky top-[80px] z-40 bg-vira-ice/80 backdrop-blur-md border-b border-vira-silver/30 py-5 w-full">
+      <div class="container mx-auto px-6 md:px-12 max-w-screen-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
+          <button data-filter-btn="todas" class="px-5 py-2 text-[12px] uppercase tracking-wider font-medium transition-colors duration-300 rounded-none bg-vira-navy text-vira-ice border border-transparent whitespace-nowrap">Todas</button>
+          <button data-filter-btn="prevenir" class="px-5 py-2 text-[12px] uppercase tracking-wider font-medium transition-colors duration-300 rounded-none bg-transparent text-vira-navy border border-vira-silver/30 hover:border-vira-teal whitespace-nowrap">Prevenir</button>
+          <button data-filter-btn="optimizar" class="px-5 py-2 text-[12px] uppercase tracking-wider font-medium transition-colors duration-300 rounded-none bg-transparent text-vira-navy border border-vira-silver/30 hover:border-vira-teal whitespace-nowrap">Optimizar</button>
+          <button data-filter-btn="tratar" class="px-5 py-2 text-[12px] uppercase tracking-wider font-medium transition-colors duration-300 rounded-none bg-transparent text-vira-navy border border-vira-silver/30 hover:border-vira-teal whitespace-nowrap">Tratar</button>
+          <button data-filter-btn="rejuvenecer" class="px-5 py-2 text-[12px] uppercase tracking-wider font-medium transition-colors duration-300 rounded-none bg-transparent text-vira-navy border border-vira-silver/30 hover:border-vira-teal whitespace-nowrap">Rejuvenecer</button>
+        </div>
+        <div class="shrink-0">
+          <span class="font-sans text-[14px] text-vira-silver/60 tabular-nums tracking-widest uppercase" id="filter-count">11 de 11</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: LISTA CINEMATOGRÁFICA -->
+    <div class="w-full relative z-20 flex flex-col">
+      {services.map((service, index) => (
+        <SpecialtyScene service={service} index={index} />
+      ))}
+    </div>
+
+    <!-- SECTION 4: CTA FINAL -->
+    <section class="min-h-[100vh] flex items-center justify-center bg-vira-navy relative overflow-hidden amber-glow-bl" id="services-cta">
+      <!-- Atmosphere -->
+      <div class="glow-dual-soft absolute inset-0 pointer-events-none opacity-50"></div>
+      
+      <div class="container mx-auto px-6 relative z-10 text-center max-w-3xl opacity-0 translate-y-10" id="cta-content">
+        <span class="block text-[12px] tracking-[0.18em] uppercase text-vira-mint font-medium mb-8">
+          ¿NO SABES POR DÓNDE EMPEZAR?
+        </span>
+        <h2 class="font-display text-5xl md:text-[64px] lg:text-[80px] font-medium text-vira-ice leading-[1.05] tracking-tight mb-8">
+          Una evaluación inicial es el mapa de tu biología.
+        </h2>
+        <p class="font-sans text-[18px] text-vira-silver/60 leading-[1.6] max-w-xl mx-auto font-light mb-12 text-balance">
+          Treinta minutos. Una conversación. La hoja de ruta más honesta sobre dónde estás y hacia dónde puedes optimizar.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <Button variant="primary" class="bg-vira-ice text-vira-navy hover:bg-vira-teal hover:text-vira-ice border-none" href="/#cta">
+            Agendar evaluación →
+          </Button>
+          <Button variant="ghost" class="text-vira-ice border-none hover:text-vira-teal" href="mailto:concierge@vira.co?subject=Consulta General: Catálogo de Especialidades VIRA">
+            Hablar con un médico →
+          </Button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</MainLayout>
+
+<style>
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { initServicesAnimations } from '../../animations/services';
+
+  window.addEventListener('load', () => {
+    // 1. Initial Hero entry
+    gsap.to('#hero-divider', { scaleX: 1, duration: 1.2, ease: 'expo.out', delay: 0.2 });
+    
+    // 2. Initialize scenes and filters
+    initServicesAnimations();
+
+    // 3. CTA Final Reveal
+    gsap.to('#cta-content', {
+      scrollTrigger: {
+        trigger: '#services-cta',
+        start: 'top 75%',
+      },
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      ease: 'expo.out'
+    });
+  });
+</script>

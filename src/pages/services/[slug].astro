@@ -1,0 +1,12 @@
+---
+import { services } from '../../data/services';
+
+export async function getStaticPaths() {
+  return services.map(service => ({
+    params: { slug: service.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+return Astro.redirect(`/servicios/${slug}`, 301);
+---

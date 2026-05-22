@@ -1,0 +1,89 @@
+---
+import Container from '../components/common/Container.astro';
+import Button from '../components/ui/Button.astro';
+import { services } from '../data/services';
+---
+
+<section class="relative bg-white overflow-hidden py-32 lg:py-48" id="ecosystem">
+  <!-- ── EDITORIAL PLATFORM SURFACE ── -->
+  <div class="absolute inset-0 z-0 pointer-events-none">
+     <div class="absolute inset-0 gradient-pearl opacity-40" />
+     <!-- Mist Diffusion -->
+     <div class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-vira-surface to-transparent" />
+     
+     <!-- Volumetric Depth -->
+     <div class="absolute top-1/4 right-[-10%] w-[60vw] h-[60vw] rounded-full bg-[#0F766E]/[0.02] blur-[120px]" />
+  </div>
+
+  <Container class="relative z-10">
+    <!-- ── EDITORIAL SERVICES LIST ── -->
+    <div class="max-w-5xl mx-auto" id="services-list">
+      {services.map((service, index) => (
+        <a href={`/servicios/${service.slug}`} class="block">
+          <article class="service-item group border-b border-slate-200/40 py-10 cursor-pointer 
+                          transition-all duration-500 hover:bg-[#071827]/[0.02] hover:px-6 -mx-6 px-6">
+            <div class="flex items-start gap-6 md:gap-10">
+              <span class="text-6xl md:text-7xl font-bold text-[#0F766E]/15 leading-none font-display 
+                           select-none w-16 md:w-20 shrink-0 group-hover:text-[#0F766E]/40 transition-all">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="flex-1">
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div>
+                    <h3 class="text-2xl md:text-3xl font-semibold text-[#071827] mb-3 group-hover:text-[#0F766E] 
+                               transition-colors font-display tracking-tight">
+                      {service.title}
+                    </h3>
+                    <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-2xl font-light">
+                      {service.description}
+                    </p>
+                  </div>
+                  <span class="opacity-0 group-hover:opacity-100 transition-all translate-x-0 
+                               group-hover:translate-x-2 text-[#0F766E] group-hover:text-vira-amber text-3xl mt-1 hidden md:block">→</span>
+                </div>
+                <div class="flex flex-wrap gap-3 mt-6">
+                  <Button variant="chip" class="pointer-events-none">
+                    {service.format}
+                  </Button>
+                  <Button variant="chip" class="pointer-events-none">
+                    {service.sessions} Sesiones
+                  </Button>
+                  <Button variant="chip" class="pointer-events-none">
+                    {service.category.replace('-', ' ')}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </a>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    // Services List Animation (Stagger rows, then number -> content)
+    const items = gsap.utils.toArray('.service-item');
+    
+    items.forEach((item, i) => {
+      const number = (item as HTMLElement).querySelector('span.font-display');
+      const content = (item as HTMLElement).querySelector('.flex-1');
+      
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: item as HTMLElement,
+          start: 'top 85%',
+        }
+      });
+
+      tl.from(item as HTMLElement, { opacity: 0, y: 30, duration: 0.8, ease: 'power2.out' })
+        .from(number, { opacity: 0, x: -20, duration: 0.8, ease: 'power2.out' }, "-=0.4")
+        .from(content, { opacity: 0, x: 20, duration: 0.8, ease: 'power2.out', clearProps: 'all' }, "-=0.6");
+    });
+  });
+</script>

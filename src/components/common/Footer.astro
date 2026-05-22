@@ -1,0 +1,136 @@
+---
+import Container from './Container.astro';
+import logoLight from '../../assets/branding/vira-logo-light.svg';
+
+const navGroups = [
+  {
+    title: "Servicios",
+    links: [
+      { text: "Medicina Preventiva", href: "/servicios/medicina-preventiva" },
+      { text: "Cardiometabólico", href: "/servicios/salud-cardiovascular" },
+      { text: "Longevidad", href: "/servicios/longevidad" },
+      { text: "Salud Hormonal", href: "/servicios/salud-hormonal" }
+    ]
+  },
+  {
+    title: "Tecnología",
+    links: [
+      { text: "Biometría", href: "/#intelligence" },
+      { text: "IA Clínica", href: "/#intelligence" },
+      { text: "Monitoreo", href: "/#intelligence" }
+    ]
+  },
+  {
+    title: "Experiencia",
+    links: [
+      { text: "Membership", href: "/#membership" },
+      { text: "Evaluación", href: "/#cta" },
+      { text: "Protocolos", href: "/#products" }
+    ]
+  },
+  {
+    title: "Company",
+    links: [
+      { text: "Sobre VIRA", href: "/nosotros" },
+      { text: "Contacto", href: "/contacto" },
+      { text: "Privacidad", href: "/privacidad" }
+    ]
+  }
+];
+---
+
+<footer class="bg-[#071827] border-t border-white/5 pt-32 pb-12 relative overflow-hidden">
+  <!-- Subtle Background Atmosphere -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <!-- Ambient Monumental Branding -->
+    <div class="absolute bottom-[34%] left-1/2 -translate-x-1/2 w-full text-center select-none z-0">
+      <h2 class="footer-monumental font-display uppercase whitespace-nowrap leading-none">
+        Health Intelligence
+      </h2>
+    </div>
+    <div class="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-[radial-gradient(circle_at_bottom_right,var(--color-vira-teal)_0%,transparent_70%)] opacity-5"></div>
+  </div>
+
+  <Container class="relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-32">
+      
+      <!-- Brand Statement -->
+      <div class="lg:col-span-4 space-y-8">
+        <a href="/" class="block">
+          <img src={logoLight.src} alt="VIRA" class="h-8 w-auto" />
+        </a>
+        <p class="text-white/60 text-lg font-light leading-relaxed max-w-sm">
+          Medicina preventiva, inteligencia biológica y tecnología diseñadas para extender la calidad de vida.
+        </p>
+        <div class="pt-4">
+           <span class="text-[9px] uppercase tracking-[0.4em] text-vira-teal font-bold">Aplicación limitada</span>
+        </div>
+      </div>
+
+      <!-- Navigation Grid -->
+      <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-8">
+        {navGroups.map((group) => (
+          <div class="space-y-6">
+            <h4 class="text-[10px] uppercase tracking-[0.3em] text-white font-bold">{group.title}</h4>
+            <ul class="space-y-4">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm text-white/40 hover:text-vira-teal transition-colors duration-500 font-light">
+                    {link.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contact & Details Bar -->
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-12 py-12 border-y border-white/5 mb-12">
+      <div class="flex flex-col md:flex-row gap-12 lg:gap-20">
+        <div class="space-y-2">
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Ubicación</span>
+          <span class="text-sm text-white/70 font-light tracking-wide">Bogotá, Colombia</span>
+        </div>
+        <div class="space-y-2">
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Canal Directo</span>
+          <span class="text-sm text-white/70 font-light tracking-wide underline decoration-vira-teal/30 underline-offset-4">concierge@vira.co</span>
+        </div>
+        <div class="space-y-2">
+          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Atención</span>
+          <span class="text-sm text-white/70 font-light tracking-wide">+57 300 000 0000</span>
+        </div>
+      </div>
+      
+      <!-- Social Links -->
+      <div class="flex items-center gap-8">
+        <a href="https://instagram.com/vira" class="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-vira-teal transition-all font-bold">Instagram</a>
+        <a href="https://linkedin.com/company/vira" class="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-vira-teal transition-all font-bold">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <span class="text-[10px] text-white/30 tracking-[0.1em] font-light">© 2026 VIRA Precision Medicine. Todos los derechos reservados.</span>
+      <div class="flex items-center gap-6">
+        <a href="/privacidad" class="text-[9px] uppercase tracking-[0.2em] text-white/20 hover:text-white transition-all">Privacy Policy</a>
+        <a href="/terminos" class="text-[9px] uppercase tracking-[0.2em] text-white/20 hover:text-white transition-all">Terms</a>
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  /* ── HEALTH INTELLIGENCE — architectural typographic watermark ── */
+  /* Aligned with the editorial DNA of: CTA, Intelligence, Membership, Specialists */
+  .footer-monumental {
+    font-size: clamp(4rem, 7.5vw, 9rem);
+    font-weight: 100;
+    letter-spacing: 0.08em;
+    color: rgba(240, 245, 242, 0.075);
+    line-height: 1;
+    /* Soft atmospheric edge — barely perceptible */
+    text-shadow: 0 0 80px rgba(45, 212, 191, 0.04);
+  }
+</style>

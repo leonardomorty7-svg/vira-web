@@ -1,0 +1,34 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'chip';
+  class?: string;
+  [x: string]: any;
+}
+
+const { href, variant = 'primary', class: className, ...rest } = Astro.props;
+
+const variants = {
+  primary: "bg-vira-navy text-vira-ice px-8 py-4 rounded-none hover:bg-vira-teal hover:scale-[1.02] font-medium text-[14px] tracking-[0.1em] uppercase",
+  secondary: "bg-transparent text-vira-navy border border-vira-silver/40 px-8 py-4 rounded-none hover:border-vira-teal hover:text-vira-teal font-medium text-[14px] tracking-[0.1em] uppercase",
+  ghost: "bg-transparent text-vira-navy p-0 relative group inline-flex font-medium text-[14px] tracking-[0.1em] uppercase",
+  chip: "bg-transparent border border-vira-silver/30 text-vira-navy text-xs tracking-wider uppercase px-3 py-1.5 rounded-sm hover:border-vira-teal transition-colors",
+};
+
+const Element = href ? 'a' : 'button';
+---
+
+<Element
+  href={href}
+  class:list={[
+    variant !== 'ghost' && "inline-flex items-center justify-center font-sans transition-all duration-400 ease-[cubic-bezier(0.19,1,0.22,1)]",
+    variants[variant],
+    className
+  ]}
+  {...rest}
+>
+  <slot />
+  {variant === 'ghost' && (
+    <span class="absolute left-0 bottom-0 w-full h-[1px] bg-vira-teal origin-left scale-x-0 transition-transform duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100"></span>
+  )}
+</Element>

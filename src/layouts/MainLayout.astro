@@ -1,0 +1,234 @@
+---
+import '../styles/global.css';
+import Footer from '../components/common/Footer.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = "VIRA | Medicina de Precisión Premium",
+	description = "Experimente el futuro de la salud con VIRA. Tecnología minimalista, cinematográfica y centrada en el ser humano."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+  <body class="premium-gradient min-h-screen relative overflow-x-hidden">
+    <div class="grain-overlay"></div>
+    <div class="vignette fixed inset-0 pointer-events-none z-[9998]"></div>
+		<slot />
+    <Footer />
+
+		<script>
+			import Lenis from '@studio-freight/lenis';
+			import { gsap } from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
+
+			// ── LENIS SMOOTH SCROLL ──────────────────────────────────────────
+			const lenis = new Lenis({
+				duration: 1.2,
+				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+				orientation: 'vertical',
+				gestureOrientation: 'vertical',
+				smoothWheel: true,
+				wheelMultiplier: 0.9,
+				touchMultiplier: 2,
+				infinite: false,
+			});
+
+			function raf(time: number) {
+				lenis.raf(time);
+				requestAnimationFrame(raf);
+			}
+			requestAnimationFrame(raf);
+
+			lenis.on('scroll', ScrollTrigger.update);
+
+			gsap.ticker.add((time) => {
+				lenis.raf(time * 1000);
+			});
+			gsap.ticker.lagSmoothing(0);
+
+			// ── SCROLL VELOCITY → GRAIN RESPONSE ────────────────────────────
+			// Creates the "camera moving" sensation — grain intensifies with speed
+			const grain = document.querySelector('.grain-overlay') as HTMLElement;
+			let velocityRaf: number;
+			lenis.on('scroll', ({ velocity }: { velocity: number }) => {
+				cancelAnimationFrame(velocityRaf);
+				velocityRaf = requestAnimationFrame(() => {
+					if (!grain) return;
+					const intensity = gsap.utils.clamp(0.02, 0.055, 0.03 + Math.abs(velocity) * 0.008);
+					gsap.to(grain, { opacity: intensity, duration: 0.4, ease: 'power1.out' });
+				});
+			});
+
+			// ── GLOBAL ATMOSPHERIC PROGRESS SHIFT ──────────────────────────
+			// The background glow origin drifts as user scrolls — atmosphere is never static
+			const atmoGlows = document.querySelectorAll('.vira-atmo-glow');
+			if (atmoGlows.length >= 2) {
+				ScrollTrigger.create({
+					trigger: 'main',
+					start: 'top top',
+					end: 'bottom bottom',
+					scrub: 2,
+					onUpdate: (self) => {
+						const p = self.progress;
+						// Primary glow drifts from top-right toward center-left
+						gsap.set(atmoGlows[0] as HTMLElement, {
+							xPercent: gsap.utils.interpolate(-10, -35, p),
+							yPercent: gsap.utils.interpolate(0, 60, p),
+						});
+						// Secondary glow drifts from bottom-left toward top-right
+						if (atmoGlows[1]) {
+							gsap.set(atmoGlows[1] as HTMLElement, {
+								xPercent: gsap.utils.interpolate(60, 20, p),
+								yPercent: gsap.utils.interpolate(70, 20, p),
+							});
+						}
+					}
+				});
+			}
+
+			// ── HERO EXIT PARALLAX ──────────────────────────────────────────
+			// Content drifts upward as user scrolls away — "leaving the scene"
+			const heroContent = document.querySelector('#hero .container') as HTMLElement;
+			const heroBg = document.getElementById('hero-bg');
+			if (heroContent && heroBg) {
+				gsap.to(heroContent, {
+					scrollTrigger: {
+						trigger: '#hero',
+						start: 'top top',
+						end: 'bottom top',
+						scrub: 1,
+					},
+					y: -80,
+					opacity: 0.3,
+					ease: 'none',
+				});
+				// Background image drifts at slower rate — depth parallax
+				gsap.to(heroBg, {
+					scrollTrigger: {
+						trigger: '#hero',
+						start: 'top top',
+						end: 'bottom top',
+						scrub: 1.5,
+					},
+					scale: 1.08,
+					y: 60,
+					ease: 'none',
+				});
+			}
+
+			// ── SECTION BACKGROUND PARALLAX ─────────────────────────────────
+			// Each section's atmospheric glow drifts at 0.4× scroll speed
+			// creating foreground/background depth separation
+			document.querySelectorAll('[data-section-glow]').forEach((glow) => {
+				gsap.to(glow, {
+					scrollTrigger: {
+						trigger: glow.closest('section') as Element,
+						start: 'top bottom',
+						end: 'bottom top',
+						scrub: true,
+					},
+					y: -60,
+					ease: 'none',
+				});
+			});
+
+			// ── PANEL OVERLAP DRIFT ─────────────────────────────────────────
+			// Sections move at slightly different speeds to reinforce stacking
+			const invaders = document.querySelectorAll('.panel-invader');
+			invaders.forEach((panel) => {
+				gsap.fromTo(panel, 
+					{ y: 50 }, // Start slightly lower for entrance
+					{
+						y: -50, // Drift upward slightly as we scroll past
+						scrollTrigger: {
+							trigger: panel,
+							start: 'top bottom',
+							end: 'bottom top',
+							scrub: true,
+						},
+						ease: 'none'
+					}
+				);
+			});
+
+			// ── CROSS-SECTION SCROLL NARRATIVE ──────────────────────────────
+			// A coordinated motion language — sections reveal with intentional variation
+			// rather than all doing the same "fade up" in isolation.
+			const sections = document.querySelectorAll('main > section');
+			sections.forEach((section, i) => {
+				// Section transition line — a thin horizontal rule that draws in
+				// as each section enters, creating cinematic scene breaks
+				const rule = section.querySelector('[data-scene-rule]');
+				if (rule) {
+					gsap.from(rule, {
+						scrollTrigger: {
+							trigger: section,
+							start: 'top 75%',
+						},
+						scaleX: 0,
+						transformOrigin: 'left center',
+						duration: 1.2,
+						ease: 'expo.inOut',
+					});
+				}
+
+				// Odd sections: content arrives from slight left drift
+				// Even sections: content arrives from slight right drift
+				// This creates narrative "call and response" rhythm
+				const direction = i % 2 === 0 ? -1 : 1;
+				const narrativeBlocks = section.querySelectorAll('[data-narrative]');
+				narrativeBlocks.forEach((block, j) => {
+					gsap.from(block, {
+						scrollTrigger: {
+							trigger: section,
+							start: 'top 65%',
+						},
+						x: direction * 20,
+						opacity: 0,
+						filter: 'blur(4px)',
+						duration: 1.2 + j * 0.15,
+						delay: j * 0.1,
+						ease: 'expo.out',
+					});
+				});
+			});
+
+			// ── SCROLL PROGRESS INDICATOR ───────────────────────────────────
+			// A 1px fixed line at left edge — grows with scroll progress
+			// Extremely subtle, barely visible — pure editorial precision signal
+			const progressBar = document.createElement('div');
+			progressBar.style.cssText = `
+				position: fixed; top: 0; left: 0; width: 1px;
+				background: linear-gradient(to bottom, rgba(52,211,153,0.6), rgba(15,118,110,0.3));
+				transform-origin: top center; height: 100vh; z-index: 9999;
+				transform: scaleY(0); pointer-events: none;
+			`;
+			document.body.appendChild(progressBar);
+
+			ScrollTrigger.create({
+				trigger: 'main',
+				start: 'top top',
+				end: 'bottom bottom',
+				scrub: 0.5,
+				onUpdate: (self) => {
+					gsap.set(progressBar, { scaleY: self.progress });
+				},
+			});
+		</script>
+	</body>
+</html>

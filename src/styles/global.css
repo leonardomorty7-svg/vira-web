@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Official Palette */
+  --color-vira-navy: #07121C; /* Slightly deeper for better contrast */
+  --color-vira-teal: #0D9488; /* Slightly more vibrant medical teal */
+  --color-vira-mint: #2DD4BF;
+  --color-vira-silver: #94A3B8;
+  --color-vira-ice: #FBFBFA; /* Clean editorial off-white */
+  --color-vira-amber: #E89B6B;
+  --color-vira-amber-deep: #C97A4E;
+  --color-vira-ember: #D9743A;
+  --color-vira-cream: #F7F3DC;
+  
+  /* Motion Tokens */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 1.2s;
+  --duration-hover: 0.6s;
+  --nav-height: 96px;
+  --section-spacing: 8rem; /* 128px - consistent rhythm */
+}
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth bg-vira-ice text-vira-navy;
+  }
+
+  body {
+    @apply font-sans selection:bg-vira-teal/10 selection:text-vira-teal bg-vira-ice;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight leading-[1.1];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-premium {
+    @apply bg-white/60 backdrop-blur-3xl border border-white/40 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.04),0_0_1px_rgba(0,0,0,0.06)];
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-3xl border border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)];
+  }
+
+  .glass-editorial {
+    @apply bg-white/40 backdrop-blur-xl border border-vira-navy/10;
+  }
+
+  .premium-gradient {
+    background: radial-gradient(circle at 50% -20%, rgba(15, 118, 110, 0.15), transparent 80%),
+                radial-gradient(circle at 0% 50%, rgba(52, 211, 153, 0.05), transparent 50%),
+                radial-gradient(circle at 100% 80%, rgba(15, 118, 110, 0.08), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .vignette {
+    display: none; /* Removing dark vignette for light editorial */
+  }
+
+  .glow-teal-soft::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(15, 118, 110, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-dual-soft::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(15, 118, 110, 0.15) 0%, rgba(232, 155, 107, 0.15) 50%, transparent 80%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    transform: translateZ(0);
+    will-change: opacity;
+  }
+
+  .bg-grain {
+    background-image: url('/noise.svg');
+  }
+
+  .grain-overlay {
+    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] bg-grain;
+  }
+
+  .glow-teal {
+    filter: drop-shadow(0 0 30px rgba(15, 118, 110, 0.4));
+  }
+
+  .amber-glow-tr::before {
+    content: '';
+    position: absolute;
+    top: -10vw;
+    right: -10vw;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, rgba(232, 155, 107, 0.30) 0%, transparent 70%);
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    transform: translateZ(0);
+    will-change: opacity;
+  }
+
+  .amber-glow-bl::before {
+    content: '';
+    position: absolute;
+    bottom: -10vw;
+    left: -10vw;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, rgba(232, 155, 107, 0.30) 0%, transparent 70%);
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    transform: translateZ(0);
+    will-change: opacity;
+  }
+
+  .atmospheric-bleed-top {
+    @apply absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-white/20 to-transparent z-10 pointer-events-none;
+  }
+
+  .atmospheric-bleed-bottom {
+    @apply absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-white/20 to-transparent z-10 pointer-events-none;
+  }
+
+  .bleed-to-surface {
+    @apply absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-vira-ice to-transparent z-10 pointer-events-none;
+  }
+
+  .bleed-from-surface {
+    @apply absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-vira-ice to-transparent z-10 pointer-events-none;
+  }
+
+  /* Performance hints for GSAP-animated elements */
+  [data-narrative],
+  [data-section-glow],
+  .vira-atmo-glow {
+    will-change: transform, opacity;
+  }
+
+  /* Scene rule — draws in via GSAP scaleX, base state here */
+  [data-scene-rule] {
+    transform-origin: left center;
+  }
+
+  /* Cinematic depth — sections have layered z-composition */
+  main > section {
+    isolation: isolate;
+  }
+
+  .shadow-panel {
+    box-shadow: 0 10px 40px -10px rgba(13, 116, 124, 0.05), 0 0 1px rgba(13, 116, 124, 0.1);
+  }
+
+  .shadow-medical {
+    box-shadow: 0 20px 60px -15px rgba(13, 116, 124, 0.08), 0 0 1px rgba(13, 116, 124, 0.12);
+  }
+
+  /* ── VIRA CINEMATIC ATMOSPHERE ── */
+  .vira-atmo-fog {
+    @apply fixed inset-0 pointer-events-none z-[1];
+    background: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    filter: blur(120px);
+  }
+
+  .vira-bloom {
+    @apply absolute pointer-events-none;
+    background: radial-gradient(circle, var(--color-vira-teal) 0%, transparent 70%);
+    filter: blur(120px);
+    opacity: 0.08;
+  }
+
+  .biotech-depth {
+    background: radial-gradient(circle at 50% 50%, #0A141D 0%, #05080A 100%);
+  }
+
+  .film-grain {
+    @apply fixed inset-0 z-[100] pointer-events-none opacity-[0.04] mix-blend-overlay bg-grain;
+  }
+
+  /* ── LUXURY INTERFACE OBJECTS ── */
+  .glass-capsule {
+    @apply bg-white/45 backdrop-blur-[40px] border border-white/30 shadow-medical;
+    box-shadow: 0 8px 32px 0 rgba(13, 116, 124, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .surface-platform {
+    @apply bg-white shadow-[0_40px_100px_-20px_rgba(10,15,18,0.03),0_0_1px_rgba(10,15,18,0.05)];
+  }
+
+  .card-premium {
+    @apply bg-white rounded-[3.5rem] border border-vira-silver/30 shadow-medical transition-all duration-1000 hover:shadow-2xl hover:scale-[1.01] hover:border-vira-teal/30 overflow-hidden relative;
+    &::after {
+      content: '';
+      @apply absolute inset-0 bg-gradient-to-tr from-vira-teal/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000;
+    }
+  }
+
+  /* ── CINEMATIC DEPTH & OVERLAP ── */
+  .panel-mask {
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  }
+
+  .section-merge-top {
+    @apply relative -mt-32 z-10;
+  }
+
+  .gradient-pearl {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDFBFA 50%, #F8FAFB 100%);
+  }
+
+  /* ── TYPOGRAPHY REVEAL CHOREOGRAPHY ── */
+  .reveal-text {
+    @apply opacity-0 blur-xl translate-y-8;
+  }
+}
+
+/* Lenis Luxury Tuning */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── PERSISTENT HEADER FIX (CRÍTICO) ── */
+.site-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 9999 !important;
+  isolation: isolate !important;
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+}
+
+.nav-glass-light {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-bottom: 1px solid rgba(7, 18, 28, 0.05) !important;
+}
+
+.nav-glass-dark-sutil {
+  background: rgba(7, 18, 28, 0.35) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ── NAVBAR CTA PREMIUM (UNIFICACIÓN BIOMÉDICA) ── */
+.navbar-cta-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px; /* Proporción compacta y elegante */
+  font-family: 'General Sans', 'Inter', sans-serif;
+  font-size: 11px; /* Proporción del header */
+  font-weight: 600; /* Aumento sutil de contraste y presencia */
+  letter-spacing: 0.16em; /* Tracking premium */
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #071827 !important; /* VIRA Navy constante para contraste absoluto */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 248, 250, 0.92)) !important;
+  border-radius: 18px !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.04) inset !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+}
+
+.navbar-cta-premium:hover {
+  transform: translateY(-1px) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(250, 252, 255, 0.98)) !important; /* Incremento mínimo de luminosidad */
+  box-shadow: 0 10px 32px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.06) inset !important;
+  color: #071827 !important;
+}
+
+

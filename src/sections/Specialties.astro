@@ -1,0 +1,351 @@
+---
+import Button from '../components/ui/Button.astro';
+import { services } from '../data/services';
+---
+
+<section class="specialties-stage bg-white relative overflow-hidden" id="specialties-cinematic">
+  <!-- Pinned Container Stage -->
+  <div class="h-[100svh] w-full relative overflow-hidden" id="specialties-pin">
+    
+    <!-- 1. FULLSCREEN BACKGROUND IMAGES TRACK -->
+    <div class="image-layer absolute inset-0 w-full h-full z-0 overflow-hidden">
+      {services.map((service, index) => (
+        <div 
+          class="absolute inset-0 w-full h-full specialty-image-layer pointer-events-none"
+          data-index={index}
+          style={{ zIndex: index }}
+        >
+          {service.heroImage ? (
+            <img 
+              src={service.heroImage} 
+              alt={service.title} 
+              class="w-full h-full object-cover object-center specialty-cinematic-image opacity-90"
+              loading={index < 2 ? "eager" : "lazy"}
+            />
+          ) : (
+            <div class="w-full h-full bg-vira-navy specialty-cinematic-image"></div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <!-- 2. UN SOLO OVERLAY GLOBAL FIJO -->
+    <div class="global-overlay"></div>
+
+    <!-- 3. STABLE PINNED EDITORIAL TEXT CONTAINER -->
+    <div class="editorial-content">
+      {services.map((service, index) => {
+        const formattedNumber = String(index + 1).padStart(2, '0');
+        return (
+          <div 
+            class="absolute inset-0 w-full h-full flex flex-col justify-center specialty-text-layer" 
+            data-index={index}
+            style={{ zIndex: index, pointerEvents: index === 0 ? 'auto' : 'none' }}
+          >
+            <!-- Content elements (Aired, minimal science layout) -->
+            <div class="mb-8 relative z-10">
+              <span class="block text-[10px] tracking-[0.35em] font-mono uppercase mb-5 specialty-el" style="color: rgba(255, 255, 255, 0.42);">
+                SYSTEM ID // VIRA-SYS-{formattedNumber} — {service.objective.toUpperCase()}
+              </span>
+              
+              <h3 class="font-display text-[44px] md:text-[56px] lg:text-[72px] font-light leading-[0.9] tracking-[-0.06em] mb-6 specialty-el vira-title-final">
+                {service.title}
+              </h3>
+              
+              <p class="specialty-subtitle font-display text-[18px] md:text-[20px] lg:text-[22px] italic leading-[1.5] mb-8 specialty-el vira-subtitle-final">
+                {service.subtitle}
+              </p>
+              
+              <div class="h-[1px] w-48 bg-white/10 my-8 specialty-el"></div>
+              
+              <p class="specialty-desc font-sans text-[15px] md:text-[16px] lg:text-[17px] font-light max-w-[560px] specialty-el vira-body-final text-balance">
+                {service.description}
+              </p>
+            </div>
+
+            <!-- CTA Area - Elegant minimal link -->
+            <div class="flex items-center specialty-el relative z-10 mt-10">
+              <a 
+                href={`/servicios/${service.slug}`}
+                class="service-cta-clean text-[13px] text-white/90"
+                style="transform: translateZ(0); will-change: transform; backface-visibility: hidden;"
+              >
+                <span>Explorar Protocolo</span>
+                <span class="service-cta-arrow text-[16px]">→</span>
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.addEventListener('load', () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    const imageLayers = gsap.utils.toArray('.specialty-image-layer') as HTMLElement[];
+    const textLayers = gsap.utils.toArray('.specialty-text-layer') as HTMLElement[];
+    
+    if (!imageLayers.length) return;
+
+    if (prefersReducedMotion) {
+      gsap.set(imageLayers.slice(1), { display: 'none' });
+      gsap.set(textLayers.slice(1), { display: 'none' });
+      document.getElementById('specialties-pin')?.classList.remove('h-[100svh]', 'overflow-hidden');
+      return;
+    }
+
+    // Force hardware layers (prevent repaint glitches and flickering)
+    gsap.set(imageLayers, { force3D: true });
+    gsap.set(textLayers, { force3D: true });
+
+    // Initial setup: First slide fully visible and translated to active drift state
+    gsap.set(imageLayers.slice(1), { opacity: 0, scale: 1, yPercent: 0 });
+    gsap.set(textLayers.slice(1), { opacity: 0, y: 20, pointerEvents: 'none' });
+
+    gsap.set(imageLayers[0], { opacity: 1, scale: 1.04, yPercent: -4 });
+    gsap.set(textLayers[0], { opacity: 1, y: 0, pointerEvents: 'auto' });
+
+    // UNIFIED MASTER TIMELINE (Simple, ultra-performant crossfades with micro-parallax)
+    const masterTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#specialties-cinematic',
+        start: 'top top',
+        end: '+=7200', // Pinned depth for cinematic scrollytelling pace
+        pin: true,
+        scrub: 2.2, // Perfect visual weight
+      }
+    });
+
+    const totalSteps = imageLayers.length;
+
+    for (let i = 0; i < totalSteps - 1; i++) {
+      const currentImg = imageLayers[i];
+      const nextImg = imageLayers[i + 1];
+      const currentText = textLayers[i];
+      const nextText = textLayers[i + 1];
+
+      // Proportional timing values in timeline playhead space
+      const start = i;
+      const duration = 1.0;
+
+      // 1. Dissolve active slide i (Simple transitions to avoid GPU compositor hell)
+      masterTl.to(currentImg, { 
+        opacity: 0, 
+        scale: 1, 
+        yPercent: 0, 
+        duration: duration, 
+        ease: 'power2.out' 
+      }, start);
+      
+      masterTl.to(currentText, { 
+        opacity: 0, 
+        y: -20, 
+        pointerEvents: 'none', 
+        duration: duration * 0.7, 
+        ease: 'power2.out' 
+      }, start);
+
+      // 2. Bring in next slide i+1
+      masterTl.to(nextImg, { 
+        opacity: 1, 
+        scale: 1.04, 
+        yPercent: -4, 
+        duration: duration, 
+        ease: 'power2.out' 
+      }, start);
+      
+      masterTl.to(nextText, { 
+        opacity: 1, 
+        y: 0, 
+        pointerEvents: 'auto', 
+        duration: duration, 
+        ease: 'power2.out' 
+      }, start + 0.15); // Gorgeous partial overlap
+    }
+  });
+</script>
+
+<style>
+  /* ── GPU STABILITY CRITICA ── */
+  .image-layer, .editorial-content {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* ── UN SOLO OVERLAY GLOBAL FIJO (Prevents repaint hell and ensures perfect readability) ── */
+  .global-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5,10,18,.72) 0%,
+        rgba(5,10,18,.32) 38%,
+        rgba(5,10,18,.08) 72%,
+        transparent 100%
+      );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (max-width: 1023px) {
+    .global-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(4, 10, 18, 0.95) 0%,
+        rgba(4, 10, 18, 0.30) 50%,
+        transparent 100%
+      );
+    }
+  }
+
+  /* ── STABLE PINNED EDITORIAL TEXT CONTAINER ── */
+  .editorial-content {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 70vh;
+    z-index: 20;
+    pointer-events: none; /* Let clicks pass down to active elements */
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  @media (min-width: 1024px) {
+    .editorial-content {
+      left: 7vw;
+      right: auto;
+      width: min(620px, 42vw);
+      height: 60vh; /* Balanced vertical breathing room */
+      top: auto;
+      transform: translateZ(0);
+      bottom: 9vh; /* Standard Laptop */
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .editorial-content {
+      bottom: 10vh; /* Desktop */
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .editorial-content {
+      bottom: 12vh; /* Large Screens */
+    }
+  }
+
+  /* ── ABSOLUTE TEXT LAYER STACKING ── */
+  .specialty-text-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* ── TYPOGRAPHY MASSIVE IMPACT ── */
+  .vira-title-final {
+    font-size: clamp(4.8rem, 7vw, 8rem) !important;
+    line-height: 0.88 !important;
+    letter-spacing: -0.07em !important;
+    font-weight: 300 !important;
+    color: rgba(255, 255, 255, 0.96) !important;
+    margin-bottom: 2rem !important; /* Expanded negative space */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .vira-subtitle-final {
+    font-size: 1.2rem !important;
+    line-height: 1.5 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-style: italic !important;
+  }
+
+  .vira-body-final {
+    font-size: 1.05rem !important;
+    line-height: 1.85 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    max-width: 560px !important;
+  }
+
+  /* Expanded vertical breathing room for clinical line separator */
+  .specialty-text-layer div.specialty-el.h-\[1px\] {
+    margin-top: 2rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* ── SERVICE CTA PREMIUM EDITORIAL CAPSULE ── */
+  .service-cta-clean {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 14px 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .service-cta-clean:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.22);
+    transform: translateY(-1px) translateZ(0);
+  }
+
+  .service-cta-clean span:first-child {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 500;
+  }
+
+  .service-cta-arrow {
+    color: rgba(255, 255, 255, 0.92);
+    transform: translateX(0px);
+    transition: transform 0.35s ease;
+  }
+
+  .service-cta-clean:hover .service-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  /* ── INMERSIVE FULLSCREEN IMAGE FOR STORYTELLING ── */
+  .specialty-image-layer {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .specialty-cinematic-image {
+    will-change: transform;
+  }
+</style>
