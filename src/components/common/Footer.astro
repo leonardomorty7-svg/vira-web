@@ -16,20 +16,20 @@ const navGroups = [
     title: "Tecnología",
     links: [
       { text: "Biometría", href: "/#intelligence" },
-      { text: "IA Clínica", href: "/#intelligence" },
-      { text: "Monitoreo", href: "/#intelligence" }
+      { text: "App Clínica VIRA", href: "/#intelligence" },
+      { text: "Monitoreo Remoto", href: "/#intelligence" }
     ]
   },
   {
     title: "Experiencia",
     links: [
-      { text: "Membership", href: "/#membership" },
-      { text: "Evaluación", href: "/#cta" },
-      { text: "Protocolos", href: "/#products" }
+      { text: "Membresía VIRA", href: "/#membership" },
+      { text: "Portal Médico", href: "/login" },
+      { text: "Telemedicina", href: "/servicios/telemedicina" }
     ]
   },
   {
-    title: "Company",
+    title: "Nosotros",
     links: [
       { text: "Sobre VIRA", href: "/nosotros" },
       { text: "Contacto", href: "/contacto" },
@@ -39,16 +39,16 @@ const navGroups = [
 ];
 ---
 
-<footer class="bg-[#071827] border-t border-white/5 pt-32 pb-12 relative overflow-hidden">
+<footer class="bg-[#050F12] border-t border-[#F0F5F2]/5 pt-32 pb-12 relative overflow-hidden">
   <!-- Subtle Background Atmosphere -->
   <div class="absolute inset-0 pointer-events-none overflow-hidden">
     <!-- Ambient Monumental Branding -->
     <div class="absolute bottom-[34%] left-1/2 -translate-x-1/2 w-full text-center select-none z-0">
       <h2 class="footer-monumental font-display uppercase whitespace-nowrap leading-none">
-        Health Intelligence
+        Inteligencia Clínica
       </h2>
     </div>
-    <div class="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-[radial-gradient(circle_at_bottom_right,var(--color-vira-teal)_0%,transparent_70%)] opacity-5"></div>
+    <div class="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-[radial-gradient(circle_at_bottom_right,rgba(23,130,123,0.8)_0%,transparent_70%)] opacity-[0.03]"></div>
   </div>
 
   <Container class="relative z-10">
@@ -59,7 +59,7 @@ const navGroups = [
         <a href="/" class="block">
           <img src={logoLight.src} alt="VIRA" class="h-8 w-auto" />
         </a>
-        <p class="text-white/60 text-lg font-light leading-relaxed max-w-sm">
+        <p class="text-[#F0F5F2]/70 text-[15px] font-light leading-relaxed max-w-sm">
           Medicina preventiva, inteligencia biológica y tecnología diseñadas para extender la calidad de vida.
         </p>
         <div class="pt-4">
@@ -71,11 +71,11 @@ const navGroups = [
       <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-12 lg:gap-8">
         {navGroups.map((group) => (
           <div class="space-y-6">
-            <h4 class="text-[10px] uppercase tracking-[0.3em] text-white font-bold">{group.title}</h4>
+            <h4 class="text-[10px] uppercase tracking-[0.3em] text-[#F0F5F2] font-bold">{group.title}</h4>
             <ul class="space-y-4">
               {group.links.map((link) => (
                 <li>
-                  <a href={link.href} class="text-sm text-white/40 hover:text-vira-teal transition-colors duration-500 font-light">
+                  <a href={link.href} class="text-[13px] text-[#F0F5F2]/50 hover:text-[#F0F5F2] transition-colors duration-500 font-light">
                     {link.text}
                   </a>
                 </li>
@@ -87,35 +87,35 @@ const navGroups = [
     </div>
 
     <!-- Contact & Details Bar -->
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-12 py-12 border-y border-white/5 mb-12">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-12 py-12 border-y border-[#F0F5F2]/5 mb-12">
       <div class="flex flex-col md:flex-row gap-12 lg:gap-20">
         <div class="space-y-2">
-          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Ubicación</span>
-          <span class="text-sm text-white/70 font-light tracking-wide">Bogotá, Colombia</span>
+          <span class="text-[9px] uppercase tracking-[0.2em] text-[#F0F5F2]/40 font-bold block">Ubicación</span>
+          <span class="text-[13px] text-[#F0F5F2]/80 font-light tracking-wide">Bogotá, Colombia</span>
         </div>
         <div class="space-y-2">
-          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Canal Directo</span>
-          <span class="text-sm text-white/70 font-light tracking-wide underline decoration-vira-teal/30 underline-offset-4">concierge@vira.co</span>
+          <span class="text-[9px] uppercase tracking-[0.2em] text-[#F0F5F2]/40 font-bold block">Canal Directo</span>
+          <span class="text-[13px] text-[#F0F5F2]/80 font-light tracking-wide underline decoration-[#F0F5F2]/20 underline-offset-4">concierge@vira.co</span>
         </div>
         <div class="space-y-2">
-          <span class="text-[9px] uppercase tracking-[0.2em] text-white/30 font-bold block">Atención</span>
-          <span class="text-sm text-white/70 font-light tracking-wide">+57 300 000 0000</span>
+          <span class="text-[9px] uppercase tracking-[0.2em] text-[#F0F5F2]/40 font-bold block">Atención</span>
+          <span class="text-[13px] text-[#F0F5F2]/80 font-light tracking-wide">+57 300 000 0000</span>
         </div>
       </div>
       
       <!-- Social Links -->
       <div class="flex items-center gap-8">
-        <a href="https://instagram.com/vira" class="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-vira-teal transition-all font-bold">Instagram</a>
-        <a href="https://linkedin.com/company/vira" class="text-[10px] uppercase tracking-[0.3em] text-white/40 hover:text-vira-teal transition-all font-bold">LinkedIn</a>
+        <a href="https://instagram.com/vira" class="text-[10px] uppercase tracking-[0.3em] text-[#F0F5F2]/50 hover:text-[#F0F5F2] transition-all font-bold">Instagram</a>
+        <a href="https://linkedin.com/company/vira" class="text-[10px] uppercase tracking-[0.3em] text-[#F0F5F2]/50 hover:text-[#F0F5F2] transition-all font-bold">LinkedIn</a>
       </div>
     </div>
 
     <!-- Bottom Bar -->
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <span class="text-[10px] text-white/30 tracking-[0.1em] font-light">© 2026 VIRA Precision Medicine. Todos los derechos reservados.</span>
+      <span class="text-[10px] text-[#F0F5F2]/40 tracking-[0.1em] font-light">© 2026 VIRA Precision Medicine. Todos los derechos reservados.</span>
       <div class="flex items-center gap-6">
-        <a href="/privacidad" class="text-[9px] uppercase tracking-[0.2em] text-white/20 hover:text-white transition-all">Privacy Policy</a>
-        <a href="/terminos" class="text-[9px] uppercase tracking-[0.2em] text-white/20 hover:text-white transition-all">Terms</a>
+        <a href="/privacidad" class="text-[9px] uppercase tracking-[0.2em] text-[#F0F5F2]/30 hover:text-[#F0F5F2]/70 transition-all">Política de Privacidad</a>
+        <a href="/terminos" class="text-[9px] uppercase tracking-[0.2em] text-[#F0F5F2]/30 hover:text-[#F0F5F2]/70 transition-all">Términos de Servicio</a>
       </div>
     </div>
   </Container>
@@ -128,9 +128,9 @@ const navGroups = [
     font-size: clamp(4rem, 7.5vw, 9rem);
     font-weight: 100;
     letter-spacing: 0.08em;
-    color: rgba(240, 245, 242, 0.075);
+    color: rgba(240, 245, 242, 0.035);
     line-height: 1;
-    /* Soft atmospheric edge — barely perceptible */
-    text-shadow: 0 0 80px rgba(45, 212, 191, 0.04);
+    /* Soft atmospheric edge — carved in shadow, not neon */
+    text-shadow: 0 0 40px rgba(23, 130, 123, 0.02);
   }
 </style>

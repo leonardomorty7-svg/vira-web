@@ -43,12 +43,9 @@ import { services } from '../data/services';
             style={{ zIndex: index, pointerEvents: index === 0 ? 'auto' : 'none' }}
           >
             <!-- Content elements (Aired, minimal science layout) -->
-            <div class="mb-8 relative z-10">
-              <span class="block text-[10px] tracking-[0.35em] font-mono uppercase mb-5 specialty-el" style="color: rgba(255, 255, 255, 0.42);">
-                SYSTEM ID // VIRA-SYS-{formattedNumber} — {service.objective.toUpperCase()}
-              </span>
+            <div class="mb-8 relative z-10 w-full">
               
-              <h3 class="font-display text-[44px] md:text-[56px] lg:text-[72px] font-light leading-[0.9] tracking-[-0.06em] mb-6 specialty-el vira-title-final">
+              <h3 class="font-display text-[38px] md:text-[56px] lg:text-[72px] font-light leading-[0.9] tracking-[-0.06em] mb-6 specialty-el vira-title-final whitespace-nowrap">
                 {service.title}
               </h3>
               
@@ -70,7 +67,7 @@ import { services } from '../data/services';
                 class="service-cta-clean text-[13px] text-white/90"
                 style="transform: translateZ(0); will-change: transform; backface-visibility: hidden;"
               >
-                <span>Explorar Protocolo</span>
+                <span>Ver servicio</span>
                 <span class="service-cta-arrow text-[16px]">→</span>
               </a>
             </div>
@@ -229,7 +226,7 @@ import { services } from '../data/services';
     .editorial-content {
       left: 7vw;
       right: auto;
-      width: min(620px, 42vw);
+      width: min(850px, 60vw); /* Expanded to allow long titles in one line */
       height: 60vh; /* Balanced vertical breathing room */
       top: auto;
       transform: translateZ(0);
@@ -265,12 +262,12 @@ import { services } from '../data/services';
 
   /* ── TYPOGRAPHY MASSIVE IMPACT ── */
   .vira-title-final {
-    font-size: clamp(4.8rem, 7vw, 8rem) !important;
-    line-height: 0.88 !important;
-    letter-spacing: -0.07em !important;
+    font-size: clamp(2.5rem, 5vw, 6rem) !important; /* Adjusted to prevent overflow while keeping premium scale */
+    line-height: 1.0 !important;
+    letter-spacing: -0.06em !important;
     font-weight: 300 !important;
     color: rgba(255, 255, 255, 0.96) !important;
-    margin-bottom: 2rem !important; /* Expanded negative space */
+    margin-bottom: 1.5rem !important; /* Elegant spacing after removing label */
     -webkit-font-smoothing: antialiased;
     text-rendering: geometricPrecision;
   }

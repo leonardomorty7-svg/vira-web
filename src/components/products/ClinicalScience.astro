@@ -28,16 +28,16 @@ const { detailedDescription, whoItIsFor, howItWorks, science } = Astro.props;
           <span class="text-[9px] uppercase tracking-[0.4em] text-white/50 font-bold">Clinical Evidence</span>
         </div>
         
-        <h2 class="text-4xl md:text-5xl lg:text-7xl font-display font-medium text-white tracking-tight leading-[1.0] mb-12 max-w-2xl">
-          Ciencia invisible para un <br/><span class="text-vira-mint">rendimiento visible.</span>
+        <h2 class="text-4xl md:text-5xl lg:text-7xl font-display font-extralight text-white tracking-[-0.04em] leading-[1.0] mb-12 lg:w-[110%]">
+          <span class="lg:whitespace-nowrap">Ciencia invisible para un</span> <br/><span class="text-vira-mint italic font-light">rendimiento visible.</span>
         </h2>
         
         <div class="space-y-12 max-w-2xl">
-          <p class="text-xl md:text-2xl text-white font-light leading-relaxed opacity-90">
+          <p class="text-xl md:text-[22px] text-white/90 font-light leading-relaxed">
             {detailedDescription}
           </p>
           <div class="h-px w-32 bg-vira-mint/20"></div>
-          <p class="text-white/50 font-light leading-relaxed italic text-lg lg:text-xl">
+          <p class="text-white/60 font-light leading-relaxed italic text-lg md:text-xl">
             {science}
           </p>
         </div>
@@ -47,18 +47,18 @@ const { detailedDescription, whoItIsFor, howItWorks, science } = Astro.props;
       <div class="lg:col-span-5 space-y-8">
         <div class="relative p-12 rounded-[56px] glass-dark group transition-all duration-1000">
           <div class="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
-          <h4 class="text-[10px] uppercase tracking-[0.3em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
+          <h4 class="text-[9px] uppercase tracking-[0.4em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
             Target Population
           </h4>
-          <p class="text-white/90 font-light leading-relaxed text-xl relative z-10">{whoItIsFor}</p>
+          <p class="text-white/80 font-light leading-relaxed text-[17px] relative z-10">{whoItIsFor}</p>
         </div>
         
         <div class="relative p-12 rounded-[56px] glass-dark group transition-all duration-1000">
           <div class="absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
-          <h4 class="text-[10px] uppercase tracking-[0.3em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
+          <h4 class="text-[9px] uppercase tracking-[0.4em] text-vira-mint font-bold mb-6 flex items-center gap-4 relative z-10">
             Mechanism of Action
           </h4>
-          <p class="text-white/90 font-light leading-relaxed text-xl relative z-10">{howItWorks}</p>
+          <p class="text-white/80 font-light leading-relaxed text-[17px] relative z-10">{howItWorks}</p>
         </div>
       </div>
 

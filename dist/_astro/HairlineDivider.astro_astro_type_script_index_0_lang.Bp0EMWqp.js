@@ -1,0 +1,1 @@
+import{g as r,S as t}from"./MainLayout.astro_astro_type_script_index_0_lang.EP_dqsXh.js";r.registerPlugin(t);window.addEventListener("load",()=>{r.utils.toArray('[data-hairline="auto"]').forEach(a=>{r.fromTo(a,{scaleX:0,transformOrigin:"left center"},{scaleX:1,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:a,start:"top 90%"}})})});

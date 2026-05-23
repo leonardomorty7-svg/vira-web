@@ -24,7 +24,6 @@ const {
 		<title>{title}</title>
 	</head>
   <body class="premium-gradient min-h-screen relative overflow-x-hidden">
-    <div class="grain-overlay"></div>
     <div class="vignette fixed inset-0 pointer-events-none z-[9998]"></div>
 		<slot />
     <Footer />
@@ -61,17 +60,31 @@ const {
 			});
 			gsap.ticker.lagSmoothing(0);
 
-			// ── SCROLL VELOCITY → GRAIN RESPONSE ────────────────────────────
-			// Creates the "camera moving" sensation — grain intensifies with speed
-			const grain = document.querySelector('.grain-overlay') as HTMLElement;
-			let velocityRaf: number;
-			lenis.on('scroll', ({ velocity }: { velocity: number }) => {
-				cancelAnimationFrame(velocityRaf);
-				velocityRaf = requestAnimationFrame(() => {
-					if (!grain) return;
-					const intensity = gsap.utils.clamp(0.02, 0.055, 0.03 + Math.abs(velocity) * 0.008);
-					gsap.to(grain, { opacity: intensity, duration: 0.4, ease: 'power1.out' });
-				});
+			// ── CROSS-PAGE ROUTING FIX (NO HASH) ────────────────────────────
+			// Wait for GSAP ScrollTrigger to calculate pin spacing before scrolling to target
+			window.addEventListener('load', () => {
+				const params = new URLSearchParams(window.location.search);
+				let targetId = null;
+
+				if (params.get('scrollToForm') === 'true') {
+					targetId = 'contact-form';
+				} else if (params.get('scrollTo')) {
+					targetId = params.get('scrollTo');
+				}
+
+				if (targetId) {
+					setTimeout(() => {
+						const targetEl = document.getElementById(targetId);
+						if (targetEl) {
+							// Use offset to ensure it lands perfectly in view, accounting for navbar
+							lenis.scrollTo(targetEl, { offset: -50, immediate: true, lock: false });
+						}
+					}, 300); // 300ms gives GSAP enough time to finish pinning geometry
+
+					// Clean up the URL quietly without reloading the page
+					const newUrl = window.location.pathname;
+					window.history.replaceState({}, document.title, newUrl);
+				}
 			});
 
 			// ── GLOBAL ATMOSPHERIC PROGRESS SHIFT ──────────────────────────
@@ -182,8 +195,8 @@ const {
 						},
 						scaleX: 0,
 						transformOrigin: 'left center',
-						duration: 1.2,
-						ease: 'expo.inOut',
+						duration: 1.6,
+						ease: 'power2.inOut',
 					});
 				}
 
@@ -201,9 +214,9 @@ const {
 						x: direction * 20,
 						opacity: 0,
 						filter: 'blur(4px)',
-						duration: 1.2 + j * 0.15,
-						delay: j * 0.1,
-						ease: 'expo.out',
+						duration: 1.8 + j * 0.2,
+						delay: j * 0.15,
+						ease: 'power3.out',
 					});
 				});
 			});

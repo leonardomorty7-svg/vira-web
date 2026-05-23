@@ -16,7 +16,7 @@ const { service } = Astro.props;
 ---
 
 <MainLayout title={`${service.title} | Protocolo VIRA`}>
-  <Navbar client:load />
+  <Navbar client:load isInternalPage={true} />
 
   <main class="bg-white">
     <!-- 1. HERO SECTION -->
@@ -40,36 +40,16 @@ const { service } = Astro.props;
       </div>
 
       <Container class="relative z-10">
-        <div class="max-w-3xl pt-24" id="hero-content">
-          <div class="flex items-center gap-6 mb-10">
-            <div class="w-8 h-[1px] bg-vira-teal/40"></div>
-            <span class="text-[10px] uppercase tracking-[0.3em] font-mono text-vira-teal font-semibold">
-              SYSTEM // PROTOCOLO {service.category.replace('-', ' ').toUpperCase()}
-            </span>
-          </div>
+        <div class="max-w-5xl pt-24" id="hero-content">
+
           
-          <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-extralight text-white tracking-tighter leading-[1] mb-8">
+          <h1 class="text-4xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-display font-extralight text-white tracking-tighter leading-[1] mb-8 max-w-[95%]">
             {service.title}
           </h1>
           
-          <p class="text-xl md:text-2xl text-white/80 font-light italic leading-relaxed mb-12 max-w-xl">
+          <p class="text-xl md:text-2xl text-white/80 font-light italic leading-relaxed mb-0 max-w-xl">
             {service.subtitle}
           </p>
-
-          <div class="flex flex-wrap items-center gap-12 text-white/40 uppercase tracking-[0.25em] text-[10px] font-mono">
-            <div class="flex flex-col gap-2 border-l border-white/10 pl-6">
-              <span class="text-vira-teal/80 text-[9px] font-semibold tracking-[0.3em]">METRIC // SESSIONS</span>
-              <span class="text-white font-medium">{service.sessions} Encuentros</span>
-            </div>
-            <div class="flex flex-col gap-2 border-l border-white/10 pl-6">
-              <span class="text-vira-teal/80 text-[9px] font-semibold tracking-[0.3em]">SYSTEM // FORMAT</span>
-              <span class="text-white font-medium">{service.format}</span>
-            </div>
-            <div class="flex flex-col gap-2 border-l border-white/10 pl-6">
-              <span class="text-vira-teal/80 text-[9px] font-semibold tracking-[0.3em]">INTENT // OBJECTIVE</span>
-              <span class="text-white font-medium">{service.objective}</span>
-            </div>
-          </div>
         </div>
       </Container>
     </section>
@@ -81,7 +61,7 @@ const { service } = Astro.props;
           <!-- Overview -->
           <div class="lg:col-span-5">
             <span class="block text-[10px] tracking-[0.3em] font-mono uppercase text-vira-teal mb-8 font-semibold">
-              METADATA // PHILOSOPHY
+              ENFOQUE // FILOSOFÍA
             </span>
             <p class="text-3xl md:text-4xl font-display font-light text-vira-navy leading-tight tracking-tight mb-8">
               Intervenimos en la raíz de su biología para redefinir su potencial.
@@ -92,7 +72,7 @@ const { service } = Astro.props;
             
             <div class="space-y-8 mt-16 border-t border-vira-navy/10 pt-12">
               <span class="block text-[10px] tracking-[0.3em] font-mono uppercase text-vira-navy/60 font-semibold">
-                SYSTEM // OUTCOMES
+                SISTEMA // RESULTADOS
               </span>
               <ul class="space-y-4">
                 {service.benefits.map(benefit => (
@@ -108,7 +88,7 @@ const { service } = Astro.props;
           <!-- Included Blocks -->
           <div class="lg:col-span-6 lg:col-start-7 space-y-6">
             <span class="block text-[10px] tracking-[0.3em] font-mono uppercase text-vira-teal mb-8 font-semibold">
-              CHOREOGRAPHY // STRUCTURE
+              PROGRAMA // ESTRUCTURA
             </span>
             {service.protocolBlocks.map((block, i) => (
               <div class="p-8 md:p-10 bg-[#FBFBFA]/50 backdrop-blur-md rounded-[24px] border border-vira-navy/5 group hover:border-vira-teal/20 hover:bg-[#FBFBFA]/80 hover:shadow-xl transition-all duration-700">
@@ -140,7 +120,7 @@ const { service } = Astro.props;
       <Container class="relative z-10">
         <div class="max-w-5xl">
           <span class="block text-[10px] tracking-[0.4em] font-mono uppercase text-vira-teal mb-8 font-semibold">
-            ENGINE INTEGRATION // TECHNOLOGY & DATA
+            INTEGRACIÓN // TECNOLOGÍA MÉDICA
           </span>
           <p class="text-4xl md:text-5xl lg:text-6xl font-display font-extralight text-white tracking-tight leading-tight mb-16">
             Inteligencia Predictiva <br/> <span class="italic text-white/30 font-light">en cada decisión.</span>
@@ -151,7 +131,7 @@ const { service } = Astro.props;
                 {service.technologyDetails}
               </p>
               <div class="h-[1px] w-24 bg-white/20 my-8"></div>
-              <span class="text-[9px] font-mono tracking-[0.3em] text-white/40 block">BIOMETRIC COMPLIANCE // STANDARDS v2.1</span>
+              <span class="text-[9px] font-mono tracking-[0.3em] text-white/40 block">PROTOCOLOS BIOMÉTRICOS // ESTÁNDARES v2.1</span>
             </div>
             
             <div class="md:col-span-5 flex justify-center">
@@ -159,7 +139,7 @@ const { service } = Astro.props;
                 <div class="absolute inset-4 rounded-full border border-white/5 animate-spin" style="animation-duration: 20s;"></div>
                 <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-vira-teal/10 to-transparent blur-md"></div>
                 <span class="text-vira-teal text-[9px] font-mono tracking-[0.4em] font-semibold text-center z-10 leading-relaxed px-4">
-                  VIRA AI ENGINE // <br/><span class="text-white/60 font-light">ACTIVE STATUS</span>
+                  VIRA INTELIGENCIA // <br/><span class="text-white/60 font-light">ESTADO ACTIVO</span>
                 </span>
               </div>
             </div>
@@ -174,7 +154,7 @@ const { service } = Astro.props;
         <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
           <div class="max-w-2xl">
             <span class="block text-[10px] tracking-[0.3em] font-mono uppercase text-vira-teal mb-8 font-semibold">
-              HUMAN COEFFICIENT // EXPERTISE
+              EQUIPO MÉDICO // ESPECIALISTAS
             </span>
             <h3 class="text-4xl md:text-5xl font-display font-light text-vira-navy tracking-tight">
               Especialistas de élite <br/> <span class="italic text-vira-silver/60 font-light">al cuidado de su biología.</span>
@@ -191,15 +171,15 @@ const { service } = Astro.props;
              <div class="aspect-[4/5] rounded-[28px] overflow-hidden mb-6 bg-vira-ice border border-vira-navy/5 shadow-lg group-hover:shadow-xl group-hover:border-vira-teal/20 transition-all duration-1000">
                 <img src="/images/specialists/adrian_voss.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
              </div>
-             <span class="block text-[9px] font-mono tracking-[0.25em] text-vira-teal font-semibold mb-2">LONGEVITY MEDICINE // v2.0</span>
-             <h3 class="text-2xl font-display font-light text-vira-navy group-hover:text-vira-teal transition-colors duration-500">Dr. Adrian Voss</h3>
+             <span class="block text-[9px] font-mono tracking-[0.25em] text-vira-teal font-semibold mb-2">MEDICINA DE LONGEVIDAD</span>
+             <h3 class="text-2xl font-display font-light text-vira-navy group-hover:text-vira-teal transition-colors duration-500">Dirección Médica</h3>
           </div>
           <div class="group cursor-pointer">
              <div class="aspect-[4/5] rounded-[28px] overflow-hidden mb-6 bg-vira-ice border border-vira-navy/5 shadow-lg group-hover:shadow-xl group-hover:border-vira-teal/20 transition-all duration-1000">
                 <img src="/images/specialists/elena_rossi.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
              </div>
-             <span class="block text-[9px] font-mono tracking-[0.25em] text-vira-teal font-semibold mb-2">CLINICAL DIAGNOSTICS // v2.1</span>
-             <h3 class="text-2xl font-display font-light text-vira-navy group-hover:text-vira-teal transition-colors duration-500">Dra. Elena Rossi</h3>
+             <span class="block text-[9px] font-mono tracking-[0.25em] text-vira-teal font-semibold mb-2">DIAGNÓSTICO CLÍNICO</span>
+             <h3 class="text-2xl font-display font-light text-vira-navy group-hover:text-vira-teal transition-colors duration-500">Cardiología Preventiva</h3>
           </div>
         </div>
       </Container>
@@ -215,7 +195,7 @@ const { service } = Astro.props;
           
           <div class="relative z-10 max-w-2xl mx-auto">
             <span class="block text-[10px] tracking-[0.3em] font-mono uppercase text-vira-teal mb-6 font-semibold">
-              SECURE ASSESSMENT // ONBOARDING GATEWAY
+              EVALUACIÓN SEGURA // ACCESO A PROTOCOLO
             </span>
             <h2 class="text-4xl md:text-5xl font-display font-extralight text-vira-navy mb-8 tracking-tight">
               Inicie su evaluación de <em class="italic text-vira-teal/90 font-light">precisión.</em>
@@ -224,12 +204,9 @@ const { service } = Astro.props;
               Cada protocolo comienza con un análisis biométrico exhaustivo de alto rigor clínico, coordinado personalmente por nuestro concierge médico.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button variant="primary" href="/#cta" class="shadow-md shadow-vira-navy/5">
+              <Button variant="primary" href="/?scrollToForm=true" class="shadow-md shadow-vira-navy/5">
                 Agendar Evaluación
               </Button>
-              <a href={`mailto:concierge@vira.co?subject=Consulta sobre Protocolo: ${service.title}`} class="text-xs uppercase tracking-widest font-mono text-vira-navy/60 hover:text-vira-teal transition-colors py-3 px-6">
-                Hablar con Concierge // →
-              </a>
             </div>
           </div>
         </div>

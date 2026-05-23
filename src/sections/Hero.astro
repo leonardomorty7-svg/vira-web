@@ -1,40 +1,28 @@
 ---
-import BioDataPanel from '../components/ui/BioDataPanel.astro';
 ---
 
-<section class="relative bg-[#07121C] w-full select-none" id="hero-cinematic" style="height: 450vh; contain-intrinsic-size: 450vh;">
+<section class="relative bg-[#FCFBF9] w-full select-none" id="hero-cinematic" style="height: 450vh; contain-intrinsic-size: 450vh;">
   <!-- The Pinned Viewport Container -->
   <div class="sticky top-0 left-0 w-full h-[100vh] overflow-hidden flex items-center select-none z-10" id="hero-pin">
     
     <!-- LAYER 1: Deep Volumetric Atmosphere & Cinematic Lighting -->
-    <div class="absolute inset-0 z-0 bg-[#07121C] pointer-events-none" id="hero-bg-atmosphere" style="will-change: transform; transform: translateZ(0); backface-visibility: hidden;">
-      <!-- Bioluminescent radial blooms -->
-      <div class="absolute top-[-15%] right-[-15%] w-[65vw] h-[65vw] rounded-full bg-gradient-to-br from-vira-teal/20 to-transparent blur-[130px] pointer-events-none opacity-80 animate-teal-glow" id="ambient-glow-1"></div>
-      <div class="absolute bottom-[-15%] left-[-15%] w-[65vw] h-[65vw] rounded-full bg-gradient-to-tr from-vira-amber/15 to-transparent blur-[130px] pointer-events-none opacity-80 animate-atmo-breath" id="ambient-glow-2"></div>
-      <!-- Biomedical turquoise clinical glow -->
-      <div class="absolute top-[20%] left-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-br from-[#0D9488]/15 to-transparent blur-[120px] pointer-events-none opacity-60 mix-blend-screen animate-teal-glow" id="ambient-glow-3"></div>
-      <!-- Dynamic volumetric fog -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(13,148,136,0.04)_0%,transparent_60%)] pointer-events-none animate-atmo-breath" id="volumetric-fog"></div>
-      <!-- Concentric orbital thin halo ring -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] h-[75vw] rounded-full border border-white/[0.02] pointer-events-none mix-blend-overlay" id="ambient-halo"></div>
-      <!-- Very soft ambient central lighting to remove harsh digital darkness -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.01)_0%,transparent_85%)]"></div>
-      <!-- Fine premium film grain texture overlay -->
-      <div class="absolute inset-0 bg-grain opacity-[0.03] mix-blend-overlay pointer-events-none"></div>
+    <div class="absolute inset-0 z-0 bg-[#FCFBF9] pointer-events-none" id="hero-bg-atmosphere" style="transform: translateZ(0); backface-visibility: hidden;">
+      <!-- Subtle medical gradient, Ivory mist to warm champagne -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(235,227,215,0.4)_0%,transparent_70%)] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(13,148,136,0.03)_0%,transparent_50%)] pointer-events-none"></div>
     </div>
 
-    <!-- LAYER 3: 3D Parallax Biological Micro-particles -->
+    <!-- LAYER 3: 3D Parallax Biological Micro-particles (Optical Dust) -->
     <div class="absolute inset-0 pointer-events-none z-10" id="hero-particles">
-      <div class="particle absolute w-2 h-2 rounded-full bg-white/20 blur-[0.5px]" style="top: 15%; left: 12%;" data-depth="0.15"></div>
-      <div class="particle absolute w-3 h-3 rounded-full bg-vira-teal/30 blur-[1px]" style="top: 38%; left: 82%;" data-depth="0.35"></div>
-      <div class="particle absolute w-4 h-4 rounded-full bg-vira-amber/20 blur-[2px]" style="top: 72%; left: 18%;" data-depth="0.2"></div>
-      <div class="particle absolute w-2 h-2 rounded-full bg-white/30 blur-[0.5px]" style="top: 8%; left: 62%;" data-depth="0.08"></div>
-      <div class="particle absolute w-3 h-3 rounded-full bg-vira-teal/25 blur-[1.5px]" style="top: 58%; left: 7%;" data-depth="0.28"></div>
-      <div class="particle absolute w-5 h-5 rounded-full bg-vira-amber/15 blur-[3px]" style="top: 82%; left: 78%;" data-depth="0.45"></div>
-      <!-- Added three sutil micro-particles for clinical premium depth -->
-      <div class="particle absolute w-2 h-2 rounded-full bg-white/25 blur-[0.5px]" style="top: 25%; left: 45%;" data-depth="0.12"></div>
-      <div class="particle absolute w-3 h-3 rounded-full bg-vira-teal/35 blur-[1.2px]" style="top: 65%; left: 35%;" data-depth="0.3"></div>
-      <div class="particle absolute w-4 h-4 rounded-full bg-white/15 blur-[2.5px]" style="top: 48%; left: 68%;" data-depth="0.22"></div>
+      <div class="particle absolute w-2 h-2 rounded-full bg-[#0F766E]/10 blur-[1px]" style="top: 15%; left: 12%;" data-depth="0.15"></div>
+      <div class="particle absolute w-3 h-3 rounded-full bg-[#C97A4E]/10 blur-[1.5px]" style="top: 38%; left: 82%;" data-depth="0.35"></div>
+      <div class="particle absolute w-4 h-4 rounded-full bg-[#0F766E]/10 blur-[3px]" style="top: 72%; left: 18%;" data-depth="0.2"></div>
+      <div class="particle absolute w-2 h-2 rounded-full bg-[#17827B]/5 blur-[0.5px]" style="top: 8%; left: 62%;" data-depth="0.08"></div>
+      <div class="particle absolute w-3 h-3 rounded-full bg-[#C97A4E]/5 blur-[2px]" style="top: 58%; left: 7%;" data-depth="0.28"></div>
+      <div class="particle absolute w-5 h-5 rounded-full bg-[#0F766E]/5 blur-[4px]" style="top: 82%; left: 78%;" data-depth="0.45"></div>
+      <div class="particle absolute w-2 h-2 rounded-full bg-[#17827B]/10 blur-[1px]" style="top: 25%; left: 45%;" data-depth="0.12"></div>
+      <div class="particle absolute w-3 h-3 rounded-full bg-[#C97A4E]/10 blur-[2px]" style="top: 65%; left: 35%;" data-depth="0.3"></div>
+      <div class="particle absolute w-4 h-4 rounded-full bg-[#0F766E]/5 blur-[3px]" style="top: 48%; left: 68%;" data-depth="0.22"></div>
     </div>
 
     <!-- Main Content Grid -->
@@ -42,29 +30,29 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center w-full relative">
         
         <!-- LAYER 5A: Editorial Typography (Initial text wrapper) - Centered visual composition -->
-        <div class="w-full lg:col-span-12 flex flex-col items-center text-center relative z-40 mx-auto max-w-4xl" id="editorial-headline-wrapper" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden;">
+        <div class="w-full lg:col-span-12 flex flex-col items-center text-center relative z-40 mx-auto max-w-7xl" id="editorial-headline-wrapper" style="transform: translateZ(0); backface-visibility: hidden;">
           <!-- Dedicated inner container for text fading, leaving cards unaffected -->
-          <div class="w-full flex flex-col items-center text-center" id="editorial-headline-content" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden;">
-            <div class="mb-6" id="hero-eyebrow" style="opacity: 0; transform: translateY(20px); filter: blur(4px);">
+          <div class="w-full flex flex-col items-center text-center" id="editorial-headline-content" style="transform: translateZ(0); backface-visibility: hidden;">
+            <div class="mb-6" id="hero-eyebrow" style="opacity: 0; transform: translateY(15px);">
               <span class="inline-flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-vira-teal shadow-[0_0_8px_var(--color-vira-teal)]"></span>
-                <span class="text-[9px] font-mono tracking-[0.4em] text-white/50 uppercase font-semibold">VIRA OS // HEALTH INTELLIGENCE</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#17827B] shadow-[0_0_8px_rgba(23,130,123,0.4)]"></span>
+                <span class="text-[9px] font-mono tracking-[0.4em] text-vira-navy/50 uppercase font-semibold">VIRA // SEGUIMIENTO CLÍNICO</span>
               </span>
             </div>
             
-            <h1 class="font-display font-extralight text-white mb-8 tracking-tighter text-center" id="editorial-headline" style="font-size: clamp(48px, 9vw, 160px); line-height: 0.92; letter-spacing: -0.05em; will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden;">
-              <div><span class="block" data-hero-line style="opacity: 0; transform: translateY(30px); filter: blur(6px);">El futuro de la</span></div>
-              <div><span class="block" data-hero-line style="opacity: 0; transform: translateY(30px); filter: blur(6px);">medicina es <em class="font-light italic text-[#E89B6B] tracking-tight">invisible.</em></span></div>
+            <h1 class="font-display font-extralight text-vira-navy mb-8 tracking-tighter text-center" id="editorial-headline" style="font-size: clamp(38px, 7.5vw, 120px); line-height: 1.05; letter-spacing: -0.05em; transform: translateZ(0); backface-visibility: hidden;">
+              <div class="whitespace-nowrap"><span class="block inline-block" data-hero-line style="opacity: 0; transform: translateY(20px);">Medicina preventiva</span></div>
+              <div class="whitespace-nowrap"><span class="block inline-block" data-hero-line style="opacity: 0; transform: translateY(20px);">de alta <em class="font-light italic text-[#B98A6C] tracking-tight">precisión.</em></span></div>
             </h1>
             
-            <p class="max-w-xl mx-auto text-center mt-6 text-base md:text-lg text-white/60 font-light leading-relaxed text-balance" id="editorial-desc" style="opacity: 0; transform: translateY(20px); filter: blur(5px);">
-              Tecnología predictiva integrada en tu biología para redefinir el potencial humano en alta resolución médica.
+            <p class="max-w-xl mx-auto text-center mt-6 text-base md:text-lg text-vira-navy/60 font-light leading-relaxed text-balance" id="editorial-desc" style="opacity: 0; transform: translateY(15px);">
+              Atención médica e interpretación de tus indicadores biológicos para un seguimiento continuo y personalizado.
             </p>
           </div>
 
           <!-- CTAs placed outside the fading container for independent scroll animation and second scene integration -->
-          <div class="flex flex-col sm:flex-row items-center justify-center w-full gap-6 sm:gap-8 mt-12" id="hero-ctas" style="opacity: 0; transform: translateY(20px); filter: blur(4px); will-change: transform, opacity; backface-visibility: hidden;">
-            <a href="#evaluacion" class="hero-cta-primary">
+          <div class="flex flex-col sm:flex-row items-center justify-center w-full gap-6 sm:gap-8 mt-12" id="hero-ctas" style="opacity: 0; transform: translateY(15px); backface-visibility: hidden;">
+            <a href="#contact-form" class="hero-cta-primary">
               Agendar evaluación
             </a>
             <a href="#specialties-cinematic" class="hero-cta-secondary">
@@ -76,17 +64,17 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
         <!-- Micro Biometric Cards for Compositive Balance (Direct siblings in grid with z-8 to be behind the z-10 orb) -->
         <!-- Card 1: HRV sensing (Upper Left) -->
         <div class="absolute left-[2%] xl:left-[8%] top-[25%] hidden xl:block animate-drift-1 z-8 pointer-events-none">
-          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-40 text-left" id="bio-card-1" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
+          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-40 text-left" id="bio-card-1" style="transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[8px] font-mono tracking-wider text-white/40 uppercase">HRV SENSING</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-vira-teal shadow-[0_0_6px_var(--color-vira-teal)] animate-pulse"></span>
+              <span class="text-[8px] font-mono tracking-wider text-vira-navy/40 uppercase">VARIABILIDAD CARDIACA</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#14B8A6] shadow-[0_0_6px_rgba(20,184,166,0.5)] animate-pulse"></span>
             </div>
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xl font-display font-light text-white">88</span>
-              <span class="text-[9px] font-mono text-white/50">ms</span>
+              <span class="text-xl font-display font-light text-vira-navy/90">88</span>
+              <span class="text-[9px] font-mono text-vira-navy/50">ms</span>
             </div>
             <!-- Mini SVG ECG line -->
-            <svg class="w-full h-6 mt-2 opacity-85" viewBox="0 0 100 30" fill="none">
+            <svg class="w-full h-6 mt-2 opacity-60" viewBox="0 0 100 30" fill="none">
               <path d="M0 15 H30 L35 5 L40 25 L45 12 L50 15 H100" stroke="#14B8A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
@@ -94,16 +82,16 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
 
         <!-- Card 2: Cellular O2 (Mid Left) -->
         <div class="absolute left-[0%] xl:left-[5%] bottom-[28%] hidden xl:block animate-drift-2 z-8 pointer-events-none">
-          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-36 text-left" id="bio-card-2" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
+          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-36 text-left" id="bio-card-2" style="transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[8px] font-mono tracking-wider text-white/40 uppercase">CELLULAR O2</span>
-              <span class="text-[8px] font-mono text-white/60">INDEX</span>
+              <span class="text-[8px] font-mono tracking-wider text-vira-navy/40 uppercase">OXIGENACIÓN</span>
+              <span class="text-[8px] font-mono text-vira-navy/60">NIVEL</span>
             </div>
             <div class="flex items-baseline gap-1">
-              <span class="text-xl font-display font-light text-white">99.2</span>
+              <span class="text-xl font-display font-light text-vira-navy/90">99.2</span>
               <span class="text-[8px] font-mono text-[#14B8A6]">%</span>
             </div>
-            <div class="w-full bg-white/15 h-[2px] rounded-full mt-3 overflow-hidden">
+            <div class="w-full bg-vira-navy/5 h-[2px] rounded-full mt-3 overflow-hidden">
               <div class="bg-[#14B8A6] h-full w-[94%]"></div>
             </div>
           </div>
@@ -111,75 +99,30 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
 
         <!-- Card 3: Neural Flow / Scan (Upper Right) -->
         <div class="absolute right-[5%] xl:right-[10%] top-[20%] hidden xl:block animate-drift-3 z-8 pointer-events-none">
-          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-44 text-left" id="bio-card-3" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
+          <div class="biometric-card flex flex-col p-3.5 rounded-2xl w-44 text-left" id="bio-card-3" style="transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
             <div class="flex items-center gap-2 mb-1.5">
-              <span class="text-[8px] font-mono tracking-wider text-white/40 uppercase">NEURAL FLOW</span>
+              <span class="text-[8px] font-mono tracking-wider text-vira-navy/40 uppercase">ACTIVIDAD NERVIOSA</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[12px] font-mono font-light text-white/90">SYS // STABLE</span>
-              <span class="text-[10px] font-mono text-vira-amber font-light">0.08ms</span>
+              <span class="text-[12px] font-mono font-light text-vira-navy/80">SISTEMA // ESTABLE</span>
+              <span class="text-[10px] font-mono text-[#B98A6C] font-light">0.08ms</span>
             </div>
             <!-- Mini scanning circle indicators -->
             <div class="flex gap-1.5 mt-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-vira-teal shadow-[0_0_6px_var(--color-vira-teal)]"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-vira-navy/20"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#14B8A6] shadow-[0_0_6px_rgba(20,184,166,0.4)]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-vira-navy/20"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-vira-navy/20"></span>
             </div>
           </div>
         </div>
 
-        <!-- Card 4: Calibration Status (Lower Left) -->
-        <div class="absolute left-[20%] xl:left-[25%] bottom-[12%] hidden lg:block animate-drift-4 z-8 pointer-events-none">
-          <div class="biometric-card flex items-center gap-3 py-2 px-3.5 rounded-full" id="bio-card-4" style="will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden; transform-style: preserve-3d;">
-            <span class="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"></span>
-            <span class="text-[8px] font-mono tracking-[0.2em] text-white/70 uppercase">VIRA OS // CALIBRATION ACTIVE</span>
+        <!-- Card 4: Calibration Status (Lower Right) -->
+        <div class="absolute right-[15%] xl:right-[20%] bottom-[20%] hidden lg:block z-8 pointer-events-none">
+          <div class="biometric-card flex items-center gap-3 py-2 px-3.5 rounded-full" id="bio-card-4" style="transform: translateZ(0); backface-visibility: hidden;">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#17827B]/60"></span>
+            <span class="text-[8px] font-mono tracking-[0.2em] text-vira-navy/60 uppercase">VIRA // SEGUIMIENTO ACTIVO</span>
           </div>
-        </div>
-
-        <!-- RIGHT SIDE: Visual Cocoon (LAYER 2: Biological Orb & LAYER 4: Biometric OS Panel) -->
-        <div class="w-full lg:absolute lg:right-0 xl:right-[-4%] lg:top-1/2 lg:-translate-y-1/2 lg:w-[35%] xl:w-[30%] flex justify-center lg:justify-end h-[450px] md:h-[550px] lg:h-[600px] z-10 pointer-events-none" id="visual-cocoon-wrapper">
-          
-          <!-- LAYER 2: Biological Orb (Bioluminescent Glass Morphing Sphere) with screen blend and etéreo default styling -->
-          <div class="absolute w-[300px] h-[300px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px] rounded-full flex items-center justify-center pointer-events-none z-10" id="hero-biological-orb" style="opacity: 0; transform: scale(0.7) translateZ(0); filter: blur(6px); mix-blend-mode: screen; will-change: transform, opacity; backface-visibility: hidden;">
-            <!-- Outer dynamic bioluminescence glow - Reduced haze/bloom for high-end optical clarity -->
-            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-vira-teal/20 via-[#10B981]/10 to-vira-amber/25 blur-[25px] opacity-55 animate-orb-pulse"></div>
-            <!-- Translucent organic liquid container (Outer Shell) -->
-            <div class="absolute inset-0 rounded-full bg-gradient-to-bl from-white/10 to-transparent border border-[rgba(255,255,255,0.15)] shadow-inner backdrop-blur-[1px]"></div>
-            
-            <!-- Intermediate chromatic glass aberration layer - Enhanced clarity by reducing blur -->
-            <div class="absolute inset-2 rounded-full bg-gradient-to-br from-white/[0.02] to-transparent border border-white/10 backdrop-blur-[2px] shadow-[inset_0_4px_10px_rgba(255,255,255,0.08)]"></div>
-            
-            <!-- Bioluminescent inner energy layer with slow rotation -->
-            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-vira-teal/15 via-[#2DD4BF]/8 to-transparent blur-[6px] opacity-75 animate-orb-glow-rotate"></div>
-
-            <!-- Technical Monospaced SVG Coordinates Ring -->
-            <svg class="absolute w-[94%] h-[94%] animate-spin-slow pointer-events-none opacity-40" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="0.3" stroke-dasharray="1, 4"/>
-              <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(13, 148, 136, 0.25)" stroke-width="0.3" stroke-dasharray="8, 6"/>
-              <path d="M 50 12 A 38 38 0 0 1 88 50" fill="none" stroke="rgba(232, 155, 107, 0.3)" stroke-width="0.6"/>
-              <path d="M 50 88 A 38 38 0 0 1 12 50" fill="none" stroke="rgba(13, 148, 136, 0.4)" stroke-width="0.6"/>
-            </svg>
-            
-            <!-- Second technical SVG ring with reverse rotation -->
-            <svg class="absolute w-[80%] h-[80%] animate-spin-reverse pointer-events-none opacity-30" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="0.2"/>
-              <path d="M 50 2 A 48 48 0 0 1 98 50" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="0.5" stroke-dasharray="2, 8"/>
-            </svg>
-
-            <!-- Floating refractive Core Nucleus - Crisper central details -->
-            <div class="w-32 h-32 rounded-full bg-white/[0.04] border border-white/30 shadow-[0_0_80px_rgba(13,148,136,0.35),inset_0_0_20px_rgba(255,255,255,0.1)] backdrop-blur-xl flex items-center justify-center relative overflow-hidden animate-nucleus-float">
-              <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-vira-teal/55 to-vira-amber/55 animate-pulse opacity-75 blur-[5px]"></div>
-              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.15)_0%,transparent_60%)]"></div>
-              <span class="absolute font-mono text-[7px] text-white tracking-[0.25em] uppercase font-bold">VIRA CORE</span>
-            </div>
-          </div>
-
-          <!-- LAYER 4: The VIRA OS Biometric Console Panel -->
-          <div class="absolute w-[290px] md:w-[350px] lg:w-[400px] aspect-[4/5] z-30 pointer-events-auto" id="hero-console-panel" style="opacity: 0; transform: translateY(40px) scale(0.9) rotateY(-12deg) translateZ(0); filter: blur(8px); will-change: transform, opacity; backface-visibility: hidden;">
-            <BioDataPanel />
-          </div>
-
         </div>
 
       </div>
@@ -187,29 +130,30 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
 
     <!-- LAYER 5B: Deep Biotech Narrative (Hidden at start, fades in center) - Elevated to Capa 1 (z-50) -->
     <div class="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none z-50">
-      <div class="max-w-5xl md:max-w-6xl xl:max-w-7xl px-6 text-center opacity-0 pointer-events-none" id="deep-narrative-wrapper" style="filter: blur(6px); will-change: transform, opacity; transform: translateZ(0); backface-visibility: hidden;">
-        <span class="block text-[10px] tracking-[0.4em] font-mono text-vira-teal uppercase font-semibold mb-6">
-          PROTOCOL REVELATION // HUMAN OS PLATFORM
+      <div class="max-w-5xl md:max-w-6xl xl:max-w-7xl px-6 text-center opacity-0 pointer-events-none" id="deep-narrative-wrapper" style="transform: translateZ(0); backface-visibility: hidden;">
+        <span class="block text-[10px] tracking-[0.4em] font-mono text-[#17827B] uppercase font-semibold mb-6">
+          SEGUIMIENTO CONTINUO // MEDICINA DE PRECISIÓN
         </span>
-        <h2 class="font-display font-extralight text-white mb-8 tracking-tighter" style="font-size: clamp(48px, 9vw, 160px); line-height: 0.92; letter-spacing: -0.05em; text-shadow: 0 0 24px rgba(0,0,0,0.28), 0 0 60px rgba(0,0,0,0.18);">
-          Tu biología es el <br/><span class="italic text-white/40 font-light">software de <em class="font-light italic text-[#E89B6B] tracking-tight">precisión.</em></span>
+        <h2 class="font-display font-extralight text-vira-navy mb-8 tracking-tighter w-full" style="font-size: clamp(38px, 7.5vw, 120px); line-height: 1.05; letter-spacing: -0.05em; text-shadow: 0 0 40px rgba(255,255,255,0.8);">
+          <div class="whitespace-nowrap">Tu salud con el más alto</div>
+          <div class="whitespace-nowrap italic text-vira-navy/50 font-light">nivel de <em class="font-light italic text-[#B98A6C] tracking-tight">precisión.</em></div>
         </h2>
-        <p class="text-white/60 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto text-balance mt-6" style="text-shadow: 0 0 24px rgba(0,0,0,0.28), 0 0 60px rgba(0,0,0,0.18);">
-          VIRA OS monitoriza e interpreta tu salud en tiempo real, traduciendo billones de señales metabólicas en un protocolo de longevidad de precisión absoluta.
+        <p class="text-vira-navy/70 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto text-balance mt-6">
+          VIRA monitoriza e interpreta tu salud en cada etapa, traduciendo tus marcadores biológicos en un plan médico de longevidad de máxima precisión.
         </p>
       </div>
     </div>
 
     <!-- LAYER 6: Lens diffusion overlay -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#07121C_100%)] z-50 pointer-events-none opacity-0" id="lens-diffusion"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,#FCFBF9_100%)] z-50 pointer-events-none opacity-0" id="lens-diffusion"></div>
 
     <!-- LAYER 7: Editorial Scroll Cue (Centered at the bottom of the viewport) -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none z-50 mix-blend-difference" id="scroll-cue">
-      <span class="text-[9px] font-mono tracking-[0.3em] text-white/40 uppercase font-semibold">Scroll</span>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none z-50 mix-blend-multiply" id="scroll-cue">
+      <span class="text-[9px] font-mono tracking-[0.3em] text-vira-navy/40 uppercase font-semibold">Scroll</span>
       <!-- Elegant vertical hairline line -->
-      <div class="w-[1px] h-10 bg-gradient-to-b from-white/30 via-white/10 to-transparent relative overflow-hidden" id="scroll-cue-line">
+      <div class="w-[1px] h-10 bg-gradient-to-b from-vira-navy/30 via-vira-navy/10 to-transparent relative overflow-hidden" id="scroll-cue-line">
         <!-- Sliding light particle inside vertical line -->
-        <div class="absolute top-0 left-0 w-full h-3 bg-white/60 animate-cue-slide"></div>
+        <div class="absolute top-0 left-0 w-full h-3 bg-vira-navy/50 animate-cue-slide"></div>
       </div>
     </div>
 
@@ -224,363 +168,212 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
 
   window.addEventListener('load', () => {
     // 1. Cinematic Entrance Timeline (Scroll = 0)
+    // Focused on solid medical transitions instead of holographic flashes
     const initTl = gsap.timeline();
     
+    // Biometric cards are explicitly hidden at start with cinematic depth (blur & scale)
+    gsap.set(['#bio-card-1', '#bio-card-2', '#bio-card-3', '#bio-card-4'], { 
+      opacity: 0, 
+      y: 30, 
+      scale: 0.92, 
+      filter: 'blur(12px)' 
+    });
+
     initTl.to('#hero-eyebrow', 
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' }
+      { y: 0, opacity: 1, duration: 1.2, ease: 'power2.out' }
     )
     .to('[data-hero-line]', 
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out', stagger: 0.15 },
+      { y: 0, opacity: 1, duration: 1.4, ease: 'power2.out', stagger: 0.15 },
       "-=1.0"
     )
     .to('#editorial-desc', 
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' },
+      { y: 0, opacity: 1, duration: 1.4, ease: 'power2.out' },
       "-=1.2"
     )
     .to('#hero-ctas', 
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' },
+      { y: 0, opacity: 1, duration: 1.2, ease: 'power2.out' },
       "-=1.1"
-    )
-    // Staggered load animation for the biometric cards (Initial Scene: Subtle & Translucent Letargo, Closer and Crisper)
-    .fromTo(['#bio-card-1', '#bio-card-2', '#bio-card-3', '#bio-card-4'], {
-      opacity: 0,
-      filter: 'blur(9px)',
-      scale: 0.94,
-      z: -30,
-      y: (i) => [15, 20, -15, 25][i]
-    }, {
-      opacity: 0.18,
-      y: 0,
-      scale: 0.97,
-      z: -18,
-      filter: 'blur(5px)',
-      duration: 1.8,
-      stagger: 0.12,
-      ease: 'power3.out'
-    }, "-=1.0")
-    .to('#hero-biological-orb',
-      { scale: 1, opacity: 0.75, filter: 'blur(0px)', duration: 2.0, ease: 'power3.out' },
-      "-=1.6"
-    )
-    .to('#hero-console-panel',
-      { y: 0, scale: 1, rotateY: 0, opacity: 1, filter: 'blur(0px)', duration: 2.2, ease: 'power4.out' },
-      "-=1.8"
     );
 
-    // 2. Interactive Pinned Scroll Storytelling Timeline (7.2 Duration)
+    // 2. Interactive Pinned Scroll Storytelling Timeline
     const scrollTl = gsap.timeline({
       scrollTrigger: {
         trigger: '#hero-cinematic',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 2.5, // Viscous cinematic smoothing
+        scrub: 1.5, // Viscous but responsive smoothing (reduced from 2.5)
+        invalidateOnRefresh: true, // Crucial to prevent layout jumping on resize/scroll return
       }
     });
 
-    // Fondo scale: 1 -> 1.05
-    scrollTl.to('#hero-bg-atmosphere', {
-      scale: 1.05,
-      duration: 7.2,
-      ease: 'none'
-    }, 0);
-
-    // Parallax particles drift slowly: scale 1 -> 1.1, y -> -80*depth
+    // Subtler Parallax particles
     scrollTl.to('.particle', {
-      y: (idx, target) => -80 * parseFloat((target as HTMLElement).dataset.depth || '0.2'),
-      scale: 1.1,
-      opacity: 0.6,
+      y: -40,
+      opacity: 0.2,
       duration: 7.2,
       ease: 'none'
     }, 0);
 
-    // Fade out Scroll Cue: starts immediately on scroll and becomes 0 by scroll 0.8
+    // Fade out Scroll Cue immediately
     scrollTl.to('#scroll-cue', {
       opacity: 0,
-      y: 10,
-      duration: 0.8,
-      ease: 'power1.out'
+      duration: 0.5,
+      ease: 'none'
     }, 0);
 
-    // Step A: Awake Phase (Scroll 0.0 -> 1.0)
-    // Micro Biometric cards advance towards camera, increase clarity and opacity
-    scrollTl.to('#bio-card-1', { opacity: 0.48, scale: 1.03, z: 0, filter: 'blur(2px)', duration: 1.0, ease: 'power2.out' }, 0);
-    scrollTl.to('#bio-card-2', { opacity: 0.48, scale: 1.03, z: 0, filter: 'blur(2px)', duration: 1.0, ease: 'power2.out' }, 0);
-    scrollTl.to('#bio-card-3', { opacity: 0.48, scale: 1.03, z: 0, filter: 'blur(2px)', duration: 1.0, ease: 'power2.out' }, 0);
-    scrollTl.to('#bio-card-4', { opacity: 0.48, scale: 1.03, z: 0, filter: 'blur(2px)', duration: 1.0, ease: 'power2.out' }, 0);
-
-    // Step B: Dispersion & Letargo Phase (Scroll 1.0 -> 1.8)
-    // Micro Biometric cards disperse laterally, maintaining subtle letargo presence closer and crisper (Z: -18, blur 5px)
-    scrollTl.to('#bio-card-1', { x: -80, opacity: 0.18, filter: 'blur(5px)', scale: 0.97, z: -18, duration: 0.8, ease: 'power2.inOut' }, 1.0);
-    scrollTl.to('#bio-card-2', { x: -90, opacity: 0.18, filter: 'blur(5px)', scale: 0.97, z: -18, duration: 0.8, ease: 'power2.inOut' }, 1.0);
-    scrollTl.to('#bio-card-3', { x: 80, opacity: 0.18, filter: 'blur(5px)', scale: 0.97, z: -18, duration: 0.8, ease: 'power2.inOut' }, 1.0);
-    scrollTl.to('#bio-card-4', { y: 40, opacity: 0.18, filter: 'blur(5px)', scale: 0.97, z: -18, duration: 0.8, ease: 'power2.inOut' }, 1.0);
-
-    // Editorial Headline 1: stays clear during awake, then fades out from 0.8 -> 2.2 (duration 1.4)
-    // Decoupled fadeout targeting only the content, leaving wrapper/cards untouched
+    // Step A: Clean Fade out of Headline 1 & CTAs (Scroll 0.5 -> 1.5)
     scrollTl.to('#editorial-headline-content', {
       opacity: 0,
-      y: -50,
-      filter: 'blur(6px)',
-      duration: 1.4,
-      ease: 'power2.inOut'
-    }, 0.8);
-
-    // CTAs Independent Transition: Fade out to letargo (opacity: 0.35, blur: 6px, y: 24) at 0.8 -> 1.8
-    scrollTl.to('#hero-ctas', {
-      opacity: 0.35,
-      filter: 'blur(6px)',
-      y: 24,
-      scale: 0.98,
+      y: -25,
       duration: 1.0,
-      ease: 'power2.inOut'
-    }, 0.8);
+      ease: 'power1.inOut'
+    }, 0.5);
 
-    // VIRA OS Console: scale 1.08, y 0 -> -40px, opacity 1 -> 0, blur 0 -> 8px (duration 1.6 from 0.8 -> 2.4)
-    scrollTl.to('#hero-console-panel', {
-      scale: 1.08,
-      y: -40,
+    scrollTl.to('#hero-ctas', {
       opacity: 0,
-      filter: 'blur(8px)',
-      duration: 1.6,
-      ease: 'power2.inOut'
-    }, 0.8);
+      y: -15,
+      pointerEvents: 'none',
+      duration: 1.0,
+      ease: 'power1.inOut'
+    }, 0.5);
 
-    // Biological Orb (Capa 2): scale 1 -> 3.2, rotation 0 -> 12deg, center-horizontal offset (xPercent: -50)
-    // Becomes etéreo during transition (mix-blend-mode: screen is active, opacity to 0.42, filter to blur(1px))
-    scrollTl.to('#hero-biological-orb', {
-      scale: 3.2,
-      rotation: 12,
-      xPercent: -50,
-      yPercent: 0,
-      opacity: 0.42,
-      filter: 'blur(1px)',
-      duration: 3.6,
-      ease: 'none'
-    }, 0);
-
-    // Step B: Slow emerge of the Monumental Manifesto (Tu biología...) - Capa 1 Foreground
-    // Deep Narrative Wrapper: opacity 0 -> 1, y 40 -> 0, blur 6px -> 0px
-    scrollTl.fromTo('#deep-narrative-wrapper', {
-      opacity: 0,
-      y: 40,
-      filter: 'blur(6px)'
-    }, {
+    // Step B: Deep Narrative Wrapper (Headline 2) comes in (Scroll 1.5 -> 2.5)
+    scrollTl.to('#deep-narrative-wrapper', {
       opacity: 1,
-      y: 0,
-      filter: 'blur(0px)',
+      y: -20,
       pointerEvents: 'auto',
-      duration: 1.8,
-      ease: 'none'
-    }, 1.8);
+      duration: 1.0,
+      ease: 'power1.inOut'
+    }, 1.5);
 
-    // CTAs Reintegration: Reactivate with second manifesto (opacity: 1, blur: 0px, y: 0) at 1.8 -> 3.2
+    // Bring back CTAs
     scrollTl.to('#hero-ctas', {
       opacity: 1,
-      filter: 'blur(0px)',
       y: 0,
-      scale: 1,
-      duration: 1.4,
-      ease: 'power3.out'
+      pointerEvents: 'auto',
+      duration: 1.0,
+      ease: 'power1.inOut'
     }, 1.8);
 
-    // Step B2: Reveal & Integration in Background behind the expanded Orb (Scroll 1.8 -> 4.2)
-    // Cards recover partial focus (blur 2px), scale up, increase contrast (opacity 0.44), and advance in depth (z: 22) behind z-10 orb
-    scrollTl.to('#bio-card-1', { opacity: 0.44, filter: 'blur(2px)', scale: 1.03, z: 22, x: -40, y: -10, duration: 2.4, ease: 'power2.out' }, 1.8);
-    scrollTl.to('#bio-card-2', { opacity: 0.44, filter: 'blur(2px)', scale: 1.03, z: 22, x: -50, y: 15, duration: 2.4, ease: 'power2.out' }, 1.8);
-    scrollTl.to('#bio-card-3', { opacity: 0.44, filter: 'blur(2px)', scale: 1.03, z: 22, x: 40, y: -5, duration: 2.4, ease: 'power2.out' }, 1.8);
-    scrollTl.to('#bio-card-4', { opacity: 0.44, filter: 'blur(2px)', scale: 1.03, z: 22, y: 25, x: -10, duration: 2.4, ease: 'power2.out' }, 1.8);
-
-    // Step C: THE CONTEMPLATIVE BREATHING PHASE (Scroll 3.6 -> 6.0)
-    // Dynamic micro-drift on text to keep it alive
-    scrollTl.to('#deep-narrative-wrapper', {
+    // Cinematography of Micro Cards: Slow progressive cinematic materialization
+    scrollTl.to(['#bio-card-1', '#bio-card-3'], {
       y: -15,
-      duration: 2.4,
+      opacity: 1,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 2.0,
+      ease: 'power2.out'
+    }, 2.0);
+
+    scrollTl.to(['#bio-card-2', '#bio-card-4'], {
+      y: -10,
+      opacity: 1,
+      scale: 1,
+      filter: 'blur(0px)',
+      duration: 2.0,
+      ease: 'power2.out'
+    }, 2.4);
+
+    // Step C: The Editorial Hold (Scroll 2.5 -> 5.5) - Micro drifts
+    scrollTl.to('#deep-narrative-wrapper', {
+      y: -35,
+      duration: 3.0,
       ease: 'none'
-    }, 3.6);
+    }, 2.5);
 
-    // Coreography: Orb drifts slowly to the background midground, reducing opacity to 0.22, increasing blur to 3px, and sliding to xPercent: -35
-    scrollTl.to('#hero-biological-orb', {
-      scale: 3.25,
-      rotation: 15,
-      xPercent: -35,
-      opacity: 0.22,
-      filter: 'blur(3px)',
-      duration: 2.4,
+    // Cards subtly continue floating up
+    scrollTl.to(['#bio-card-1', '#bio-card-2', '#bio-card-3', '#bio-card-4'], {
+      y: -40,
+      duration: 3.0,
       ease: 'none'
-    }, 3.6);
+    }, 2.5);
 
-    // Step C2: Dynamic micro-drift on cards during contemplative phase (Scroll 3.6 -> 6.0)
-    scrollTl.to('#bio-card-1', { x: -30, y: -5, duration: 2.4, ease: 'none' }, 3.6);
-    scrollTl.to('#bio-card-2', { x: -40, y: 5, duration: 2.4, ease: 'none' }, 3.6);
-    scrollTl.to('#bio-card-3', { x: 30, y: -2, duration: 2.4, ease: 'none' }, 3.6);
-    scrollTl.to('#bio-card-4', { y: 15, x: -5, duration: 2.4, ease: 'none' }, 3.6);
-
-    // Step D: Slow clean asynchronous dissolve to transition to next section (Scroll 6.0 -> 7.2)
-    // Orb dissolves early (6.0 -> 6.8) to leave pure text floating alone in contemplation
-    scrollTl.to('#hero-biological-orb', {
-      scale: 3.5,
+    // Step D: Cinematic Optical Dissolve (Scroll 4.5 -> 6.5)
+    // Cards behave like particles leaving the focal plane and expanding into the camera
+    
+    // Card 1: Upper Left -> Drifts left + upward + expands + blurs
+    scrollTl.to('#bio-card-1', {
+      x: -60,
+      y: -80,
+      scale: 1.18,
       opacity: 0,
-      filter: 'blur(40px)',
-      duration: 0.8,
+      filter: 'blur(18px)',
+      duration: 1.5,
+      ease: 'power2.out'
+    }, 4.5);
+
+    // Card 2: Mid/Lower Left -> Drifts left + downward + expands + blurs
+    scrollTl.to('#bio-card-2', {
+      x: -50,
+      y: 40,
+      scale: 1.20,
+      opacity: 0,
+      filter: 'blur(18px)',
+      duration: 1.5,
+      ease: 'power2.out'
+    }, 4.6);
+
+    // Card 3: Upper Right -> Drifts right + upward + expands + blurs
+    scrollTl.to('#bio-card-3', {
+      x: 70,
+      y: -70,
+      scale: 1.25,
+      opacity: 0,
+      filter: 'blur(18px)',
+      duration: 1.5,
+      ease: 'power2.out'
+    }, 4.5);
+
+    // Card 4: Lower Right -> Drifts right + downward + expands + blurs
+    scrollTl.to('#bio-card-4', {
+      x: 80,
+      y: 60,
+      scale: 1.18,
+      opacity: 0,
+      filter: 'blur(18px)',
+      duration: 1.5,
+      ease: 'power2.out'
+    }, 4.7);
+
+    scrollTl.to('#deep-narrative-wrapper', {
+      opacity: 0,
+      y: -50,
+      pointerEvents: 'none',
+      duration: 1.0,
       ease: 'none'
     }, 6.0);
 
-    // Text manifesto dissolves late (6.4 -> 7.2) along with the viewport pin and lens-diffusion overlay
-    scrollTl.to('#deep-narrative-wrapper', {
-      opacity: 0,
-      y: -45,
-      filter: 'blur(6px)',
-      pointerEvents: 'none',
-      duration: 0.8,
-      ease: 'none'
-    }, 6.4);
-
     scrollTl.to('#hero-ctas', {
       opacity: 0,
-      filter: 'blur(10px)',
-      y: -30,
-      duration: 0.8,
+      duration: 1.0,
       ease: 'none'
-    }, 6.4);
+    }, 6.0);
 
-    scrollTl.to(['#bio-card-1', '#bio-card-2', '#bio-card-3', '#bio-card-4'], {
-      opacity: 0,
-      filter: 'blur(30px)',
-      scale: 0.9,
-      duration: 0.8,
-      ease: 'none'
-    }, 6.4);
-
-    scrollTl.to('#lens-diffusion', {
-      opacity: 0.8,
-      duration: 0.8,
-      ease: 'none'
-    }, 6.4);
-
+    // Fade out pin wrapper purely
     scrollTl.to('#hero-pin', {
       opacity: 0,
-      duration: 0.8,
+      duration: 0.5,
       ease: 'none'
-    }, 6.4);
+    }, 6.7);
   });
 </script>
 
 <style>
-  /* Concentric SVG spinning speed */
-  .animate-spin-slow {
-    animation: spin 32s linear infinite;
-  }
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  /* Bioluminescent breathing pulse on Biological Orb - Slower clinical pulse */
-  .animate-orb-pulse {
-    animation: orb-pulse 14s ease-in-out infinite alternate;
-  }
-  @keyframes orb-pulse {
-    0% { transform: scale(1); opacity: 0.7; filter: blur(25px); }
-    100% { transform: scale(1.06); opacity: 0.95; filter: blur(35px); }
-  }
-
-  /* Volumetric atmospheric breath - Slower clinical pulse */
-  .animate-atmo-breath {
-    animation: atmospheric-breath 16s ease-in-out infinite alternate;
-  }
-  @keyframes atmospheric-breath {
-    0% { opacity: 0.55; transform: scale(1); }
-    100% { opacity: 0.85; transform: scale(1.04); }
-  }
-
-  /* Clinical turquoise bioluminescent breathing glow - Slower medical glow */
-  .animate-teal-glow {
-    animation: teal-glow-breath 20s ease-in-out infinite alternate;
-  }
-  @keyframes teal-glow-breath {
-    0% { opacity: 0.5; filter: blur(120px) brightness(0.9); }
-    100% { opacity: 0.85; filter: blur(130px) brightness(1.1); }
-  }
-
-  /* Bioluminescent inner energy rotating glow */
-  .animate-orb-glow-rotate {
-    animation: orb-glow-rotate 20s linear infinite;
-  }
-  @keyframes orb-glow-rotate {
-    0% { transform: rotate(0deg) scale(0.95); opacity: 0.6; }
-    50% { transform: rotate(180deg) scale(1.05); opacity: 0.85; }
-    100% { transform: rotate(360deg) scale(0.95); opacity: 0.6; }
-  }
-
-  /* SVG Technical Ring Reverse Spin */
-  .animate-spin-reverse {
-    animation: spin-reverse 24s linear infinite;
-  }
-  @keyframes spin-reverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-
-  /* Floating bioluminescent refractive nucleus - Slower floating vaivén */
-  .animate-nucleus-float {
-    animation: nucleus-float 10s ease-in-out infinite alternate;
-  }
-  @keyframes nucleus-float {
-    0% { transform: translateY(0px) rotate(0deg); }
-    100% { transform: translateY(-8px) rotate(3deg); }
-  }
-
   /* Premium Biometric Glass Cards Style - Elevated deep contrast glassmorphism and clinical definition */
   .biometric-card {
-    background: rgba(7, 20, 32, 0.52);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 40px rgba(13, 148, 136, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.05);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 10px 30px rgba(0, 0, 0, 0.02), 0 0 40px rgba(13, 148, 136, 0.02);
     pointer-events: none;
-    transform-style: preserve-3d;
     backface-visibility: hidden;
-    will-change: transform, opacity;
     transform: translateZ(0);
   }
 
   #editorial-headline-wrapper {
     perspective: 1200px;
     transform-style: preserve-3d;
-  }
-
-  /* Decoupled organic float drift animations for micro-cards */
-  .animate-drift-1 {
-    animation: float-drift-1 18s ease-in-out infinite alternate;
-  }
-  .animate-drift-2 {
-    animation: float-drift-2 22s ease-in-out infinite alternate;
-  }
-  .animate-drift-3 {
-    animation: float-drift-3 20s ease-in-out infinite alternate;
-  }
-  .animate-drift-4 {
-    animation: float-drift-4 16s ease-in-out infinite alternate;
-  }
-
-  @keyframes float-drift-1 {
-    0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
-    100% { transform: translateY(-4px) rotate(0.5deg); opacity: 0.95; }
-  }
-
-  @keyframes float-drift-2 {
-    0% { transform: translateY(0) rotate(0deg); opacity: 0.75; }
-    100% { transform: translateY(3px) rotate(-0.3deg); opacity: 0.88; }
-  }
-
-  @keyframes float-drift-3 {
-    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-    100% { transform: translateY(-3px) rotate(-0.5deg); opacity: 0.92; }
-  }
-
-  @keyframes float-drift-4 {
-    0% { transform: translateY(0) scale(1); opacity: 0.7; }
-    100% { transform: translateY(2px) scale(1.01); opacity: 0.85; }
   }
 
   /* Scroll cue slide animation */
@@ -592,20 +385,6 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
     30% { opacity: 1; }
     60% { transform: translateY(300%); opacity: 0; }
     100% { transform: translateY(300%); opacity: 0; }
-  }
-
-  /* Mobile Responsive overrides for absolute positioning elements */
-  @media (max-width: 1024px) {
-    #visual-cocoon-wrapper {
-      height: 380px;
-    }
-    #hero-biological-orb {
-      width: 280px;
-      height: 280px;
-    }
-    #hero-console-panel {
-      width: 250px;
-    }
   }
 
   /* Premium CTA Button System - Clinical, Editorial, and Integrated */
@@ -644,13 +423,13 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(15, 23, 42, 0.02);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 18px;
     padding: 16px 38px;
-    color: rgba(248, 250, 252, 0.88); /* Increased text opacity / contrast */
+    color: rgba(15, 23, 42, 0.88); /* Increased text opacity / contrast */
     font-family: 'General Sans', 'Inter', sans-serif;
     font-size: 13px; /* Enhanced presence & sharpness */
     font-weight: 500;
@@ -659,18 +438,20 @@ import BioDataPanel from '../components/ui/BioDataPanel.astro';
     text-decoration: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
   }
 
   .hero-cta-secondary:hover {
     transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.14);
-    color: rgba(248, 250, 252, 1);
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    color: rgba(15, 23, 42, 1);
   }
 
   .hero-cta-secondary .arrow {

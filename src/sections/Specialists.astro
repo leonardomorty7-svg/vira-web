@@ -3,88 +3,85 @@ import Container from '../components/common/Container.astro';
 
 const specialists = [
   {
-    name: "Dr. Adrian Voss",
-    role: "Longevity Medicine",
-    credentials: "MD, PhD · Harvard Medical School",
-    description: "Especialista en optimización metabólica y medicina regenerativa de precisión.",
+    name: "Medicina Preventiva",
+    role: "Dirección Médica",
+    credentials: "MD · Especialista Clínico",
+    description: "Evaluación integral de riesgos y diseño de protocolos personalizados de salud a largo plazo.",
     image: "/images/specialists/adrian_voss.png"
   },
   {
-    name: "Dra. Elena Rossi",
-    role: "Preventive Cardiology",
-    credentials: "MD · Johns Hopkins University",
-    description: "Experta en perfiles de riesgo genómico y salud cardiovascular avanzada.",
+    name: "Cardiología Preventiva",
+    role: "Salud Cardiovascular",
+    credentials: "MD · Especialista Clínico",
+    description: "Detección temprana de riesgo vascular y optimización de la salud arterial.",
     image: "/images/specialists/elena_rossi.png"
   },
   {
-    name: "Dr. Julian Thorne",
-    role: "Functional Psychiatry",
-    credentials: "MD · Stanford Neuroscience",
-    description: "Líder en neuropsiquiatría funcional enfocada en el alto rendimiento cognitivo.",
+    name: "Salud Mental y Cognitiva",
+    role: "Neuropsiquiatría",
+    credentials: "MD · Especialista Clínico",
+    description: "Enfoque clínico para el manejo del estrés crónico y el alto rendimiento cognitivo.",
     image: "/images/specialists/julian_thorne.png"
   },
   {
-    name: "Dra. Sophia Chen",
-    role: "Precision Dermatology",
-    credentials: "MD · Seoul National University",
-    description: "Protocolos avanzados de regeneración dermo-celular y medicina estética funcional.",
+    name: "Dermatología Clínica",
+    role: "Regeneración Cutánea",
+    credentials: "MD · Especialista Clínico",
+    description: "Protocolos médicos orientados a la regeneración celular y la salud integral de la piel.",
     image: "/images/specialists/sophia_chen.png"
   },
   {
-    name: "Dr. Elias Vance",
-    role: "Genomic Medicine",
-    credentials: "PhD, MD · Yale University",
-    description: "Interpretación profunda de datos genómicos para la prevención de enfermedades crónicas.",
+    name: "Medicina de Longevidad",
+    role: "Evaluación Celular",
+    credentials: "MD · Especialista Clínico",
+    description: "Análisis del ritmo de envejecimiento biológico y prevención de enfermedades crónicas.",
     image: "/images/specialists/elias_vance.png"
   },
   {
-    name: "Dra. Isabella Moretti",
-    role: "Hormonal Optimization",
-    credentials: "MD · University of Milan",
-    description: "Equilibrio endocrino de precisión para la restauración de la vitalidad y el rendimiento.",
+    name: "Salud Hormonal",
+    role: "Endocrinología Funcional",
+    credentials: "MD · Especialista Clínico",
+    description: "Evaluación y equilibrio del eje hormonal para restaurar la energía y vitalidad sistémica.",
     image: "/images/specialists/isabella_moretti.png"
   },
   {
-    name: "Dr. Samuel Wright",
-    role: "Metabolic Health",
-    credentials: "MD · Oxford University",
-    description: "Ingeniería metabólica y optimización de la composición corporal mediante datos.",
+    name: "Salud Metabólica",
+    role: "Ingeniería Metabólica",
+    credentials: "MD · Especialista Clínico",
+    description: "Diagnóstico profundo del metabolismo celular y control médico de la composición corporal.",
     image: "/images/specialists/samuel_wright.png"
   },
   {
-    name: "Dra. Clara Meyer",
-    role: "Neuroperformance",
-    credentials: "PhD, MD · Berlin Charité",
-    description: "Optimización neurológica y resiliencia cognitiva para perfiles de alto desempeño.",
+    name: "Medicina del Sueño",
+    role: "Ritmos Circadianos",
+    credentials: "MD · Especialista Clínico",
+    description: "Evaluación de la arquitectura del sueño para un descanso verdaderamente reparador.",
     image: "/images/specialists/clara_meyer.png"
   }
 ];
 ---
 
-<section class="py-40 lg:py-60 bg-white relative overflow-hidden" id="specialists">
+<section class="py-24 lg:py-32 bg-white relative overflow-hidden" id="specialists">
   <Container>
     <!-- Section Header — luxury medical architecture -->
-    <div class="max-w-3xl mb-28 lg:mb-36" id="specialists-header">
+    <div class="w-full xl:max-w-[75%] mb-16 lg:mb-20" id="specialists-header">
 
       <!-- Eyebrow -->
       <div class="flex items-center gap-5 mb-10">
         <div class="w-8 h-px" style="background: rgba(23,130,123,0.28);"></div>
-        <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.30em; font-weight: 500; color: rgba(23,130,123,0.68);">Clinical Authority</span>
+        <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.30em; font-weight: 500; color: rgba(23,130,123,0.68);">Dirección Clínica</span>
       </div>
 
       <!-- H1 — flagship editorial -->
-      <div class="flex flex-col gap-0.5 mb-10">
-        <h2 class="font-display font-extralight tracking-[-0.03em] leading-[1.0]" style="font-size: clamp(2.8rem, 6.5vw, 5.2rem); color: rgba(15, 23, 42, 0.85);">
-          El criterio humano
-        </h2>
-        <h2 class="font-display font-extralight italic tracking-[-0.025em] leading-[1.0]" style="font-size: clamp(2.8rem, 6.5vw, 5.2rem); color: rgba(15, 23, 42, 0.36);">
-          detrás de VIRA.
+      <div class="flex flex-col gap-0.5 mb-8 w-full">
+        <h2 class="font-display font-extralight tracking-[-0.03em] leading-[1.05] text-pretty lg:whitespace-nowrap" style="font-size: clamp(2.5rem, 5vw, 5.2rem); color: rgba(15, 23, 42, 0.85);">
+          El criterio humano <em class="font-extralight italic" style="color: rgba(15, 23, 42, 0.36); letter-spacing: -0.025em;">detrás de VIRA.</em>
         </h2>
       </div>
 
       <!-- Subtitle — manifesto biomédico -->
-      <p class="font-light leading-[1.82]" style="font-size: clamp(0.9375rem, 1.35vw, 1.0625rem); color: rgba(15, 23, 42, 0.50); max-width: 30rem; letter-spacing: 0.004em;">
-        Un consejo médico de élite dedicado a la interpretación profunda de su biología. Ciencia rigurosa al servicio del individuo.
+      <p class="font-light leading-[1.82]" style="font-size: clamp(0.9375rem, 1.35vw, 1.0625rem); color: rgba(15, 23, 42, 0.50); max-width: 42rem; letter-spacing: 0.004em;">
+        Un equipo de especialistas dedicados a la interpretación médica de tu biología. Ciencia rigurosa con un enfoque profundamente humano y personalizado.
       </p>
     </div>
   </Container>
@@ -157,21 +154,7 @@ const specialists = [
     </div>
   </div>
 
-  <!-- Scroll Progress Indicator -->
-  <div class="mt-4 flex flex-col items-center gap-5">
-    <div class="w-72 h-px relative overflow-hidden" style="background: rgba(15,23,42,0.06);">
-      <div id="specialists-progress" class="absolute inset-y-0 left-0 w-0 transition-all duration-500 ease-out" style="background: rgba(23,130,123,0.50);"></div>
-    </div>
-    <div class="flex items-center gap-5" style="font-size: 8px; letter-spacing: 0.45em; text-transform: uppercase; font-weight: 500; color: rgba(15,23,42,0.30);">
-      <span style="opacity: 0.5;">Elite Board</span>
-      <div class="flex items-center gap-3">
-        <span style="color: rgba(15,23,42,0.70);">01</span>
-        <div class="w-5 h-px" style="background: rgba(15,23,42,0.15);"></div>
-        <span>{specialists.length.toString().padStart(2, '0')}</span>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <style>
   /* ── SCROLLBAR HIDE ── */
@@ -331,11 +314,10 @@ const specialists = [
 
   window.addEventListener('load', () => {
     const rail = document.querySelector('#specialists-rail') as HTMLElement;
-    const progressBar = document.querySelector('#specialists-progress') as HTMLElement;
     const nextBtn = document.querySelector('#spec-next-btn');
     const prevBtn = document.querySelector('#spec-prev-btn');
     
-    if (!rail || !progressBar) return;
+    if (!rail) return;
 
     // Header & Cards Entrance Animation
     const tl = gsap.timeline({
@@ -357,12 +339,10 @@ const specialists = [
       "-=1.0"
     );
 
-    // Update progress bar on scroll
+    // Update navigation buttons state on scroll
     const updateProgress = () => {
       const scrollLeft = rail.scrollLeft;
       const scrollWidth = rail.scrollWidth - rail.clientWidth;
-      const progress = (scrollLeft / scrollWidth) * 100;
-      progressBar.style.width = `${progress}%`;
       
       if (prevBtn instanceof HTMLButtonElement) prevBtn.disabled = scrollLeft <= 10;
       if (nextBtn instanceof HTMLButtonElement) nextBtn.disabled = scrollLeft >= scrollWidth - 10;

@@ -5,26 +5,18 @@ import Eyebrow from '../components/ui/Eyebrow.astro';
 import { products } from '../data/products';
 ---
 
-<section class="py-32 lg:py-48 bg-white relative overflow-hidden" id="products">
+<section class="py-24 lg:py-32 bg-white relative overflow-hidden" id="products">
   <Container>
     <!-- Section Header -->
-    <div class="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8" id="products-header">
-      <div class="max-w-2xl">
-        <Eyebrow class="mb-10" style="color: rgba(15, 23, 42, 0.58);">PROTOCOLOS DE PRECISIÓN</Eyebrow>
+    <div class="mb-4 md:mb-8 flex flex-col xl:flex-row xl:items-end justify-between gap-8" id="products-header">
+      <div class="w-full xl:max-w-[75%]">
+        <Eyebrow class="mb-8" style="color: rgba(15, 23, 42, 0.58);">PROTOCOLOS DE PRECISIÓN</Eyebrow>
         
         <!-- H1 — flagship editorial system -->
-        <div class="mb-12" id="products-headline">
-          <h2 class="font-display font-extralight leading-[0.92] tracking-[-0.045em]"
-              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.92);">
-            Herramientas para
-          </h2>
-          <h2 class="font-display font-extralight leading-[0.92] tracking-[-0.045em]"
-              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.92); margin-top: 4px;">
-            el alto
-          </h2>
-          <h2 class="font-display font-extralight italic leading-[0.92] tracking-[-0.04em]"
-              style="font-size: clamp(2.8rem, 6.5vw, 5rem); color: rgba(15,23,42,0.28); margin-top: 10px;">
-            rendimiento.
+        <div class="mb-8 w-full" id="products-headline">
+          <h2 class="font-display font-extralight leading-[1.05] tracking-[-0.04em] text-pretty lg:whitespace-nowrap"
+              style="font-size: clamp(2.5rem, 5vw, 5.5rem); color: rgba(15,23,42,0.92);">
+            Herramientas para el alto <em class="font-extralight italic" style="color: rgba(15,23,42,0.32); letter-spacing: -0.05em;">rendimiento.</em>
           </h2>
         </div>
 
@@ -32,7 +24,7 @@ import { products } from '../data/products';
           Desde kits de diagnóstico genómico hasta suplementación de grado clínico. Una selección curada para potenciar su biología.
         </p>
       </div>
-      <div class="hidden md:block shrink-0 mb-2">
+      <div class="hidden md:block shrink-0 mb-2 xl:mb-6">
         <a 
           href="/shop" 
           class="products-catalog-cta text-[13px] text-vira-navy font-medium"
@@ -46,7 +38,7 @@ import { products } from '../data/products';
   </Container>
 
   <!-- Products Rail Container -->
-  <div class="relative group/rail mt-6 md:mt-10 products-carousel-wrapper overflow-x-clip overflow-y-visible">
+  <div class="relative group/rail mt-2 md:mt-6 products-carousel-wrapper overflow-x-clip overflow-y-visible">
     <!-- Navigation Arrows (Desktop) -->
     <div class="hidden lg:block">
       <button 
@@ -67,7 +59,7 @@ import { products } from '../data/products';
 
     <!-- The Rail -->
     <div 
-      class="flex overflow-x-auto snap-x snap-mandatory gap-10 md:gap-20 lg:gap-32 xl:gap-40 pb-32 pt-12 px-6 md:px-12 lg:px-24 xl:px-[max(6rem,calc((100vw-80rem)/2))] scrollbar-hide w-full scroll-smooth" 
+      class="flex overflow-x-auto snap-x snap-mandatory gap-6 md:gap-10 lg:gap-16 xl:gap-24 pb-20 pt-8 px-6 md:px-12 lg:px-24 xl:px-[max(6rem,calc((100vw-80rem)/2))] scrollbar-hide w-full scroll-smooth" 
       id="products-rail"
     >
       {products.map((product, index) => (
@@ -81,20 +73,7 @@ import { products } from '../data/products';
     </div>
   </div>
 
-  <!-- Scroll Progress Indicator (Cinematic) -->
-  <div class="mt-2 flex flex-col items-center gap-6">
-    <div class="w-80 h-[1px] bg-vira-silver/10 relative overflow-hidden">
-      <div id="products-progress" class="absolute inset-y-0 left-0 bg-vira-teal/60 w-0 transition-all duration-500 ease-out"></div>
-    </div>
-    <div class="flex items-center gap-6 text-[9px] tracking-[0.5em] uppercase font-medium" style="color: rgba(15, 23, 42, 0.58);">
-      <span class="opacity-40">Scan Protocol</span>
-      <div class="flex items-center gap-3">
-        <span style="color: rgba(15, 23, 42, 0.88);">01</span>
-        <div class="w-6 h-px bg-vira-silver/20"></div>
-        <span>{products.length.toString().padStart(2, '0')}</span>
-      </div>
-    </div>
-  </div>
+
 
 </section>
 
@@ -184,11 +163,10 @@ import { products } from '../data/products';
 
   window.addEventListener('load', () => {
     const rail = document.querySelector('#products-rail') as HTMLElement;
-    const progressBar = document.querySelector('#products-progress') as HTMLElement;
     const nextBtn = document.querySelector('#next-btn');
     const prevBtn = document.querySelector('#prev-btn');
     
-    if (!rail || !progressBar) return;
+    if (!rail) return;
 
     // Header & Rail Entrance Animation
     const tl = gsap.timeline({
@@ -210,12 +188,10 @@ import { products } from '../data/products';
       "-=1.2"
     );
 
-    // Update progress bar on scroll
+    // Update navigation buttons state on scroll
     const updateProgress = () => {
       const scrollLeft = rail.scrollLeft;
       const scrollWidth = rail.scrollWidth - rail.clientWidth;
-      const progress = (scrollLeft / scrollWidth) * 100;
-      progressBar.style.width = `${progress}%`;
       
       // Update buttons state
       if (prevBtn instanceof HTMLButtonElement) prevBtn.disabled = scrollLeft <= 10;

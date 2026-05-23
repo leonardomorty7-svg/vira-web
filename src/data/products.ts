@@ -32,21 +32,21 @@ export const products: ViraProduct[] = [
     category: 'Suplementación clínica', 
     price: 'Desde $180.000 COP', 
     protocolCode: 'VR-01',
-    tagline: 'Optimización del descanso profundo.',
-    benefit: 'Optimización del sueño profundo y recuperación del sistema nervioso central.', 
+    tagline: 'Restauración del sistema nervioso central.',
+    benefit: 'Optimización de la arquitectura del sueño y modulación del cortisol nocturno.', 
     image: '/images/products/magnesio_premium.png',
-    detailedDescription: 'Un compuesto quelatado de alta biodisponibilidad diseñado para penetrar la barrera hematoencefálica, optimizando la arquitectura del sueño y la resiliencia neuronal.',
-    whoItIsFor: 'Personas con altos niveles de estrés oxidativo, deportistas de élite o individuos con fragmentación del sueño.',
-    howItWorks: 'El Magnesio Bisglicinato actúa como un agonista de los receptores GABA, induciendo un estado de relajación biológica sin efectos sedantes residuales.',
-    science: 'Combinación de Bisglicinato y Taurato para maximizar la absorción intracelular y el soporte cardiovascular.',
+    detailedDescription: 'Magnesio en forma quelada de grado clínico, estabilizado para maximizar la absorción a nivel neuronal. Un protocolo diseñado para inducir un estado de calma fisiológica, restaurar el equilibrio del sistema nervioso autónomo y optimizar las fases de sueño profundo sin alterar la agudeza matutina.',
+    whoItIsFor: 'Individuos sometidos a alta exigencia cognitiva o estrés sistémico que requieren optimizar sus ciclos de recuperación nocturna y neutralizar la tensión neuromuscular.',
+    howItWorks: 'El complejo de bisglicinato actúa selectivamente sobre los receptores NMDA y GABA, atenuando la hiperactividad del sistema nervioso simpático e induciendo una relajación clínica medible.',
+    science: 'Síntesis molecular de alta biodisponibilidad que cruza la barrera intestinal y hematoencefálica con máxima eficiencia, respaldado por farmacocinética de precisión.',
     benefits: [
-      { title: 'Recuperación SNC', description: 'Acelera la desinflamación del sistema nervioso tras periodos de alta carga cognitiva.' },
-      { title: 'Arquitectura del Sueño', description: 'Aumenta la duración de las fases REM y N3 (sueño profundo).' },
-      { title: 'Balance Electrolítico', description: 'Mantiene la polarización celular óptima para prevenir calambres y fatiga.' }
+      { title: 'Arquitectura del Sueño Optimizada', description: 'Prolonga las fases REM y de sueño profundo para una reparación biológica completa.' },
+      { title: 'Modulación del Estrés Fisiológico', description: 'Desactiva las vías de tensión neuromuscular de manera sostenida y natural.' },
+      { title: 'Homeostasis del Sistema Autónomo', description: 'Restaura el equilibrio nervioso, fundamental en la prevención del envejecimiento celular prematuro.' }
     ],
     faqs: [
-      { question: '¿Cuándo debo tomarlo?', answer: 'Se recomienda 30-60 minutos antes de dormir para maximizar el efecto neuro-relajante.' },
-      { question: '¿Causa dependencia?', answer: 'No, es un mineral esencial que el cuerpo utiliza para más de 300 reacciones bioquímicas.' }
+      { question: '¿Cuándo es mejor tomarlo?', answer: 'Se recomienda 30 a 60 minutos antes de dormir para obtener el mayor beneficio sobre el sueño.' },
+      { question: '¿Genera dependencia?', answer: 'No. El magnesio es un mineral esencial que el cuerpo necesita y utiliza de forma natural en cientos de procesos fisiológicos.' }
     ]
   },
   { 
@@ -55,67 +55,67 @@ export const products: ViraProduct[] = [
     category: 'Suplementación clínica', 
     price: 'Desde $220.000 COP', 
     protocolCode: 'VR-02',
-    tagline: 'Modulación de la inflamación sistémica.',
-    benefit: 'Modulación de la inflamación sistémica y soporte neurocognitivo avanzado.', 
+    tagline: 'Modulación inflamatoria y protección cardiovascular.',
+    benefit: 'Reducción de la inflamación sistémica celular y preservación de la integridad cognitiva.', 
     image: '/images/products/omega3_ultra.png',
-    detailedDescription: 'Concentrado de triglicéridos marinos con niveles farmacéuticos de EPA y DHA, procesado mediante destilación molecular para garantizar pureza absoluta.',
-    whoItIsFor: 'Individuos buscando longevidad cardiovascular, optimización de la memoria y control de micro-inflamación.',
-    howItWorks: 'Incorpora ácidos grasos esenciales en las membranas celulares, mejorando la fluidez y la señalización inter-neuronal.',
-    science: 'Certificación IFOS 5 estrellas, garantizando la ausencia de metales pesados y contaminantes ambientales.',
+    detailedDescription: 'Ácidos grasos esenciales hiper-concentrados de grado médico. Este suero biológico en cápsulas está formulado con fracciones purificadas de EPA y DHA para silenciar la inflamación de bajo grado, proteger el endotelio vascular y potenciar la neuroplasticidad.',
+    whoItIsFor: 'Pacientes orientados hacia la longevidad preventiva que desean resguardar su salud cardiovascular, optimizar el rendimiento cerebral o mitigar respuestas inflamatorias crónicas.',
+    howItWorks: 'Las fracciones lipídicas se integran directamente en las membranas celulares, optimizando la transducción de señales biológicas y promoviendo la síntesis de resolvinas que desactivan la inflamación sistémica.',
+    science: 'Extracción en frío de grado farmacéutico con certificación IFOS 5 estrellas, garantizando ausencia absoluta de metales pesados, oxidación y contaminantes ambientales.',
     benefits: [
-      { title: 'Neuroprotección', description: 'Soporta la integridad estructural del cerebro y la retina.' },
-      { title: 'Salud Endotelial', description: 'Mejora la elasticidad arterial y reduce el riesgo de eventos cardiovasculares.' },
-      { title: 'Resolución Inflamatoria', description: 'Precursor de resolvinas que apagan activamente la inflamación sistémica.' }
+      { title: 'Preservación Neurológica', description: 'Fortalece la arquitectura de las membranas neuronales, apoyando la memoria y la claridad cognitiva.' },
+      { title: 'Integridad Cardiovascular', description: 'Mantiene la elasticidad endotelial y optimiza el perfil lipídico en sangre.' },
+      { title: 'Silenciamiento Inflamatorio', description: 'Desactiva los marcadores subclínicos de inflamación, el precursor primario del envejecimiento biológico.' }
     ],
     faqs: [
-      { question: '¿Tiene sabor a pescado?', answer: 'Nuestra tecnología de recubrimiento entérico y frescura extrema eliminan cualquier retro-gusto.' },
-      { question: '¿Cuál es la dosis ideal?', answer: 'Depende de tus niveles de inflamación, pero generalmente 2-3 cápsulas diarias con alimentos.' }
+      { question: '¿Tiene sabor a pescado?', answer: 'No. La tecnología de encapsulado entérico y el alto nivel de frescura del producto eliminan cualquier retrogusto.' },
+      { question: '¿Cuánto debo tomar?', answer: 'La dosis óptima depende de tu perfil inflamatorio. Tu médico puede orientarte en función de tus resultados de laboratorio.' }
     ]
   },
   { 
     id: '3', 
     name: 'Protocolo GLP-1', 
-    category: 'Manejo metabólico', 
-    price: 'Requiere evaluación', 
+    category: 'Programa metabólico', 
+    price: 'Requiere evaluación médica previa', 
     protocolCode: 'VR-03',
-    tagline: 'Reprogramación de la eficiencia metabólica.',
-    benefit: 'Reprogramación metabólica para composición corporal y control insulínico.', 
+    tagline: 'Ingeniería metabólica de precisión.',
+    benefit: 'Intervención médica de vanguardia para la optimización metabólica y la recomposición corporal celular.', 
     image: '/images/products/protocolo_glp1.png',
-    detailedDescription: 'Protocolo farmacológico y nutricional asistido por IA para la modulación de la hormona GLP-1, optimizando la saciedad y el metabolismo de las grasas.',
-    whoItIsFor: 'Pacientes con resistencia a la insulina, sobrepeso persistente o desbalances metabólicos severos.',
-    howItWorks: 'Mimetiza la acción de las incretinas naturales, ralentizando el vaciado gástrico y optimizando la respuesta insulínica.',
-    science: 'Uso de agonistas de GLP-1 de última generación bajo supervisión médica continua y monitoreo biométrico.',
+    detailedDescription: 'Un protocolo médico avanzado y altamente supervisado que integra farmacología GLP-1 de última generación con biometría continua. Diseñado para restaurar la sensibilidad a la insulina y reescribir las vías de señalización del metabolismo energético.',
+    whoItIsFor: 'Pacientes con resistencia metabólica, inflamación del tejido adiposo o desbalances glucémicos que requieren una intervención médica rigurosa más allá de modificaciones convencionales de estilo de vida.',
+    howItWorks: 'Los agonistas del receptor actúan a nivel hipotalámico y pancreático, modulando la secreción de insulina dependiente de glucosa, ralentizando el vaciamiento gástrico y silenciando las señales neuronales de la hiperfagia.',
+    science: 'Protocolo clínico fundamentado en péptidos reguladores, respaldado por monitoreo biométrico continuo (CGM) y analíticas de sangre periódicas bajo estricta prescripción VIRA.',
     benefits: [
-      { title: 'Pérdida de Grasa Visceral', description: 'Ataca específicamente la grasa más peligrosa metabólicamente.' },
-      { title: 'Control Glucémico', description: 'Estabiliza los niveles de azúcar en sangre de manera predecible.' },
-      { title: 'Supresión de Cravings', description: 'Elimina el hambre emocional al actuar directamente sobre los centros de recompensa cerebral.' }
+      { title: 'Recomposición Corporal Clínica', description: 'Aborda la grasa visceral sistémica, el tejido de mayor riesgo metabólico.' },
+      { title: 'Estabilidad Glucémica de Precisión', description: 'Normaliza la curva de insulina, previniendo el daño vascular y la glicación celular.' },
+      { title: 'Reprogramación Neurológica del Apetito', description: 'Restaura la comunicación natural entre el sistema digestivo y el centro de saciedad cerebral.' }
     ],
     faqs: [
-      { question: '¿Es seguro a largo plazo?', answer: 'Sí, bajo supervisión médica constante y como parte de un cambio de estilo de vida.' },
-      { question: '¿Requiere receta?', answer: 'Sí, este protocolo solo se inicia tras una evaluación médica exhaustiva en VIRA.' }
+      { question: '¿Es seguro a largo plazo?', answer: 'Sí, siempre bajo supervisión médica continua y como parte de un cambio integral de estilo de vida.' },
+      { question: '¿Requiere receta médica?', answer: 'Sí. Este protocolo solo comienza tras una evaluación médica completa en VIRA.' }
     ]
   },
   { 
     id: '4', 
     name: 'Tretinoína Compounded', 
-    category: 'Skincare clínico', 
+    category: 'Dermatología clínica', 
     price: 'Desde $145.000 COP', 
     protocolCode: 'VR-04',
-    tagline: 'Bio-estimulación del recambio celular.',
-    benefit: 'Aceleración del recambio celular y estimulación profunda de colágeno.', 
+    tagline: 'Regeneración celular dérmica.',
+    benefit: 'Aceleración del recambio biológico y síntesis profunda de colágeno mediante formulación magistral.', 
     image: '/images/products/tretinoina_compounded.png',
-    detailedDescription: 'Formulación magistral de ácido retinoico puro en una base hidratante de grado médico para minimizar la irritación mientras maximiza la renovación dérmica.',
-    whoItIsFor: 'Individuos buscando revertir el foto-daño, tratar acné adulto o prevenir el envejecimiento cutáneo intrínseco.',
-    howItWorks: 'Interactúa con los receptores nucleares de las células de la piel para normalizar el recambio celular y aumentar la producción de colágeno tipo I.',
-    science: 'Concentraciones personalizadas (0.025% a 0.1%) estabilizadas para garantizar la potencia de la molécula.',
+    detailedDescription: 'Ingeniería dermatológica personalizada. Una formulación magistral de ácido retinoico puro estabilizado en una matriz biocompatible. Desarrollada para reprogramar el comportamiento de los fibroblastos y revertir clínicamente el fotoenvejecimiento.',
+    whoItIsFor: 'Pacientes enfocados en preservar la integridad estructural de la piel, corregir fotodaño acumulado o establecer un régimen dermatológico preventivo de grado médico.',
+    howItWorks: 'La molécula se enlaza directamente a los receptores retinoicos nucleares de la piel, ordenando a las células un aumento exponencial en el ciclo de renovación y estimulando la matriz de colágeno tipo I y III.',
+    science: 'Compuesto bioactivo formulado bajo demanda en laboratorio clínico, garantizando potencias exactas (0.025% - 0.1%) y evitando la degradación molecular que afecta a los productos comerciales.',
     benefits: [
-      { title: 'Re-texturización', description: 'Suaviza la textura de la piel y reduce el tamaño aparente de los poros.' },
-      { title: 'Anti-pigmentación', description: 'Ayuda a dispersar la melanina acumulada y prevenir nuevas manchas.' },
-      { title: 'Arquitectura Dérmica', description: 'Engrosa la dermis profunda para una piel más firme y resiliente.' }
+      { title: 'Micro-relieve Restaurado', description: 'Redensifica la matriz extracelular, afinando poros y alisando la textura microscópica.' },
+      { title: 'Unificación del Tono Base', description: 'Interrumpe la transferencia de melanosomas, atenuando pigmentaciones clínicas.' },
+      { title: 'Firmeza Estructural', description: 'Detiene la degradación de elastina y reconstruye el andamiaje natural del rostro.' }
     ],
     faqs: [
-      { question: '¿Puedo usarlo de día?', answer: 'No, la Tretinoína es fotosensible y debe usarse estrictamente de noche con protección solar diurna.' },
-      { question: '¿Causa irritación?', answer: 'Es normal un periodo de "retinización". Nuestros médicos te guiarán para minimizarlo.' }
+      { question: '¿Puedo usarlo de día?', answer: 'No. La tretinoína es fotosensible y debe aplicarse solo de noche, siempre acompañada de protector solar durante el día.' },
+      { question: '¿Causa irritación al inicio?', answer: 'Es normal un período de adaptación. Tu médico te guiará para minimizar la irritación inicial y obtener los mejores resultados.' }
     ]
   },
   { 
@@ -124,44 +124,44 @@ export const products: ViraProduct[] = [
     category: 'Diagnóstico', 
     price: 'Desde $390.000 COP', 
     protocolCode: 'VR-05',
-    tagline: 'Mapeo endocrino de precisión.',
-    benefit: 'Mapeo endocrino de precisión para personalización de protocolos antienvejecimiento.', 
+    tagline: 'Arquitectura biométrica del sistema endocrino.',
+    benefit: 'Análisis de ultra-precisión de las vías hormonales clave, procesado con rigor clínico sin abandonar la privacidad.', 
     image: '/images/products/panel_hormonal.png',
-    detailedDescription: 'Kit de recolección biométrica de alta precisión que permite mapear los niveles de hormonas clave (Cortisol, Testosterona, Estrógenos, DHEA) desde la comodidad de tu hogar.',
-    whoItIsFor: 'Personas experimentando fatiga inexplicable, pérdida de libido, cambios de humor o que desean optimizar su longevidad.',
-    howItWorks: 'Recolección de muestra biológica seca enviada a nuestro laboratorio aliado para análisis mediante espectrometría de masas.',
-    science: 'Validación clínica superior a los exámenes de sangre tradicionales para hormonas esteroideas debido a la medición de fracciones libres.',
+    detailedDescription: 'La biometría de precisión llevada a tu intimidad. Un sistema de recolección de fluidos especializado diseñado para mapear los ejes de cortisol, andrógenos y estrógenos. Revelamos el paisaje bioquímico exacto que rige tu vitalidad celular.',
+    whoItIsFor: 'Individuos que exigen datos concretos sobre su envejecimiento biológico, fatiga celular o aquellos que buscan optimizar su longevidad metabólica basándose en ciencia de datos pura.',
+    howItWorks: 'Mediante tecnología de estabilización de fluidos en casa, las muestras capturan fracciones hormonales bio-disponibles reales (no unidas a proteínas), ofreciendo un cuadro clínico más exacto que la serología estándar.',
+    science: 'Análisis de espectrometría de masas y cromatografía líquida de alta resolución (LC-MS/MS) para garantizar la lectura de biomarcadores con un margen de error estadísticamente insignificante.',
     benefits: [
-      { title: 'Claridad Diagnóstica', description: 'Entiende exactamente qué está pasando con tu sistema endocrino.' },
-      { title: 'Protocolos a Medida', description: 'La base de datos necesaria para personalizar tu suplementación y estilo de vida.' },
-      { title: 'Monitoreo de Longevidad', description: 'Rastrea cómo envejeces internamente y ajusta el rumbo proactivamente.' }
+      { title: 'Mapeo de Alta Precisión', description: 'Decodifica el estado actual de tu sistema endocrino a nivel molecular.' },
+      { title: 'Arquitectura de Tratamiento', description: 'Provee la línea base matemática necesaria para que nuestros especialistas diseñen un protocolo biológico personalizado.' },
+      { title: 'Rastreo de Edad Biológica', description: 'Evalúa la caída silenciosa de las hormonas esteroideas asociadas al reloj biológico.' }
     ],
     faqs: [
-      { question: '¿Es difícil tomar la muestra?', answer: 'No, el kit incluye instrucciones paso a paso muy sencillas.' },
-      { question: '¿En cuánto tiempo están los resultados?', answer: 'Generalmente en 10-15 días hábiles tras la recepción de la muestra.' }
+      { question: '¿Es difícil tomar la muestra?', answer: 'No. El kit incluye instrucciones paso a paso claras y sencillas.' },
+      { question: '¿Cuándo llegan los resultados?', answer: 'Habitualmente en 10 a 15 días hábiles desde la recepción de la muestra en el laboratorio.' }
     ]
   },
   { 
     id: '6', 
-    name: 'NMN Longevity', 
-    category: 'Protocolo longevidad', 
+    name: 'NMN Longevidad', 
+    category: 'Protocolo de longevidad', 
     price: 'Desde $310.000 COP', 
     protocolCode: 'VR-06',
-    tagline: 'Restauración del NAD+ celular.',
-    benefit: 'Restauración de niveles de NAD+ celulares para vitalidad mitocondrial.', 
+    tagline: 'Restauración del capital metabólico celular.',
+    benefit: 'Reactivación de la maquinaria mitocondrial y preservación de la juventud biológica a nivel epigenético.', 
     image: '/images/products/nmn_longevity.png',
-    detailedDescription: 'Mononucleótido de Nicotinamida de alta pureza (>99%), el precursor más directo del NAD+, esencial para la reparación del ADN y la función mitocondrial.',
-    whoItIsFor: 'Optimistas de la longevidad, personas mayores de 30 años buscando mantener vitalidad celular y prevenir el declive metabólico.',
-    howItWorks: 'Eleva los niveles de NAD+ sistémico, activando las sirtuinas (genes de la longevidad) y mejorando la producción de energía (ATP).',
-    science: 'Producido mediante síntesis enzimática verde para garantizar la ausencia de solventes químicos residuales.',
+    detailedDescription: 'Bio-optimización en su máxima expresión. Mononucleótido de nicotinamida estabilizado, la molécula precursora maestra que repone las reservas sistémicas de NAD+. Un pilar innegociable en los protocolos de prevención del envejecimiento celular.',
+    whoItIsFor: 'Individuos comprometidos con la extensión de su healthspan que buscan neutralizar el declive mitocondrial asociado a la edad y preservar la integridad de su código genético.',
+    howItWorks: 'La molécula atraviesa velozmente las membranas celulares, convirtiéndose inmediatamente en NAD+. Este metabolito reactiva las Sirtuinas (las proteínas de la longevidad) y optimiza la cadena de transporte de electrones en la mitocondria.',
+    science: 'Sintetizado bajo ingeniería enzimática de última generación, garantizando una pureza molecular intacta superior al 99.8%, verificada por cromatografía analítica en laboratorios de terceros.',
     benefits: [
-      { title: 'Energía Mitocondrial', description: 'Aumenta la capacidad de tus células para generar energía biológica.' },
-      { title: 'Reparación del ADN', description: 'Facilita la acción de las enzimas PARP encargadas de la integridad genómica.' },
-      { title: 'Metabolismo Juvenil', description: 'Ayuda a mantener la sensibilidad a la insulina y la salud vascular.' }
+      { title: 'Resurgimiento Mitocondrial', description: 'Restaura la capacidad natural de la célula para sintetizar ATP, la moneda energética del cuerpo.' },
+      { title: 'Preservación Epigenética', description: 'Acelera los mecanismos de reparación del ADN que evitan las mutaciones ligadas al envejecimiento.' },
+      { title: 'Elasticidad Metabólica', description: 'Protege las vías de señalización de la insulina y mantiene el sistema vascular joven y dinámico.' }
     ],
     faqs: [
-      { question: '¿Por qué no tomar NAD+ directamente?', answer: 'El NAD+ es una molécula demasiado grande para entrar eficientemente en la mayoría de las células; el NMN sí puede.' },
-      { question: '¿Tiene efectos secundarios?', answer: 'En estudios clínicos se ha mostrado seguro y bien tolerado en dosis de hasta 1000mg diarios.' }
+      { question: '¿Por qué no tomar NAD+ directamente?', answer: 'El NAD+ es una molécula demasiado grande para absorberse eficientemente. El NMN es su precursor directo y atraviesa las células con facilidad.' },
+      { question: '¿Tiene efectos secundarios?', answer: 'En estudios clínicos ha demostrado ser seguro y bien tolerado. Consulta con tu médico antes de incorporarlo si sigues otros protocolos.' }
     ]
   }
 ];

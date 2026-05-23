@@ -8,7 +8,7 @@ import { services } from '../../data/services';
 ---
 
 <MainLayout title="VIRA | Especialidades Clínicas">
-  <Navbar client:load />
+  <Navbar client:load isInternalPage={true} />
 
   <main class="bg-vira-ice relative w-full pt-[80px]">
     
@@ -19,7 +19,7 @@ import { services } from '../../data/services';
           ESPECIALIDADES — 11 SISTEMAS
         </span>
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-          <h1 class="text-5xl md:text-6xl lg:text-[72px] font-display font-medium text-vira-navy max-w-4xl leading-[1.05] tracking-tight">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-display font-medium text-vira-navy max-w-4xl leading-[1.05] tracking-tight">
             Medicina diseñada por sistema, <br class="hidden md:block" />
             <span class="italic font-light">no por síntoma.</span>
           </h1>
@@ -71,11 +71,8 @@ import { services } from '../../data/services';
           Treinta minutos. Una conversación. La hoja de ruta más honesta sobre dónde estás y hacia dónde puedes optimizar.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-          <Button variant="primary" class="bg-vira-ice text-vira-navy hover:bg-vira-teal hover:text-vira-ice border-none" href="/#cta">
+          <Button variant="primary" class="bg-vira-ice text-vira-navy hover:bg-vira-teal hover:text-vira-ice border-none" href="/?scrollToForm=true">
             Agendar evaluación →
-          </Button>
-          <Button variant="ghost" class="text-vira-ice border-none hover:text-vira-teal" href="mailto:concierge@vira.co?subject=Consulta General: Catálogo de Especialidades VIRA">
-            Hablar con un médico →
           </Button>
         </div>
       </div>

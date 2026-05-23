@@ -21,7 +21,7 @@ const { product } = Astro.props;
 ---
 
 <MainLayout title={`${product.name} | VIRA Protocol`}>
-  <Navbar client:load />
+  <Navbar client:load isInternalPage={true} />
 
   <div class="product-page bg-[#FBFBFA] relative z-10">
     <div id="section-hero">
@@ -49,8 +49,8 @@ const { product } = Astro.props;
         <Container>
           <div class="max-w-4xl mx-auto">
             <div class="text-center mb-16">
-              <span class="text-[10px] uppercase tracking-[0.4em] text-vira-navy/40 font-bold mb-6 block">Resolución de Dudas</span>
-              <h2 class="text-4xl md:text-5xl font-display font-medium text-vira-navy tracking-tight">Preguntas del Protocolo</h2>
+              <span class="text-[9px] uppercase tracking-[0.4em] text-vira-navy/40 font-bold mb-6 block">Resolución Clínica</span>
+              <h2 class="text-4xl md:text-5xl font-display font-extralight italic text-vira-navy tracking-[-0.02em]">Preguntas del protocolo</h2>
             </div>
             
             <div class="space-y-4 max-w-3xl mx-auto">
@@ -73,11 +73,6 @@ const { product } = Astro.props;
               ))}
             </div>
 
-            <div class="mt-20 text-center">
-              <Button variant="ghost" href="/contacto" class="text-[10px] tracking-[0.3em] opacity-50 hover:opacity-100 transition-all duration-700">
-                Información Técnica Personalizada
-              </Button>
-            </div>
           </div>
         </Container>
       </section>
@@ -89,16 +84,13 @@ const { product } = Astro.props;
       <Container class="relative z-10">
         <div class="max-w-6xl mx-auto">
           <div class="w-16 h-px bg-vira-teal/30 mx-auto mb-12"></div>
-          <span class="text-[10px] uppercase tracking-[0.6em] text-vira-teal font-bold mb-10 block">Elevate Your Biology</span>
-          <h2 class="text-6xl md:text-8xl lg:text-[112px] font-display font-medium text-vira-navy tracking-tight leading-[0.85] mb-20">
-            Comience su <br/><span class="italic text-vira-silver">transformación.</span>
+          <span class="text-[9px] uppercase tracking-[0.5em] text-vira-teal font-bold mb-10 block">Optimización Continua</span>
+          <h2 class="text-5xl sm:text-6xl md:text-8xl lg:text-[112px] font-display font-extralight text-vira-navy tracking-[-0.04em] leading-[0.85] mb-20">
+            Comience su <br/><span class="italic text-vira-silver font-light">transformación.</span>
           </h2>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-10">
-            <Button variant="primary" size="lg" href="#iniciar" class="px-24 py-8 text-[12px] tracking-[0.3em] shadow-medical">
-              Iniciar Protocolo
-            </Button>
-            <Button variant="ghost" size="lg" href="/tienda" class="text-[11px] tracking-[0.3em] opacity-40 hover:opacity-100 transition-all">
-              Ver Catálogo
+            <Button variant="primary" size="lg" href="/?scrollToForm=true" class="px-20 py-6 text-[10px] tracking-[0.3em] shadow-medical rounded-[18px]">
+              Agendar Evaluación
             </Button>
           </div>
         </div>

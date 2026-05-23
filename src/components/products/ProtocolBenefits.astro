@@ -17,18 +17,18 @@ const { benefits } = Astro.props;
         <span class="text-[10px] uppercase tracking-[0.4em] text-vira-navy/40 font-bold">Protocol Results</span>
         <div class="w-12 h-px bg-vira-teal/20"></div>
       </div>
-      <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-vira-navy tracking-tight mb-8">Beneficios del Protocolo</h2>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-display font-extralight italic text-vira-navy tracking-tight mb-8">Resultados Clínicos</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
       {benefits.map((benefit, index) => (
         <div class="group relative p-12 rounded-[56px] glass-premium transition-all duration-1000 hover:-translate-y-2">
           <div class="w-14 h-14 rounded-full border border-vira-silver/20 flex items-center justify-center mb-10 bg-white shadow-sm group-hover:border-vira-teal/30 transition-colors duration-700">
-            <span class="text-sm font-display font-medium text-vira-navy">{index + 1}</span>
+            <span class="text-sm font-display font-extralight text-vira-navy">{index + 1}</span>
           </div>
           
-          <h3 class="text-2xl font-display font-medium text-vira-navy mb-6 tracking-tight">{benefit.title}</h3>
-          <p class="text-lg text-vira-navy font-light leading-relaxed opacity-70 group-hover:opacity-100 transition-opacity duration-700">{benefit.description}</p>
+          <h3 class="text-2xl font-display font-extralight text-vira-navy mb-6 tracking-[-0.02em]">{benefit.title}</h3>
+          <p class="text-[15px] text-vira-navy/80 font-light leading-relaxed opacity-70 group-hover:opacity-100 transition-opacity duration-700">{benefit.description}</p>
         </div>
       ))}
     </div>

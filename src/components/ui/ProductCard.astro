@@ -14,9 +14,6 @@ const formattedTotal = total.toString().padStart(2, '0');
 
 <a href={`/shop/${product.id}`} class="product-card-premium group flex flex-col items-center text-center cursor-pointer relative w-full rounded-[56px] overflow-hidden">
   
-  <!-- Subtle Grain Overlay (Editorial Texture) -->
-  <div class="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay z-30" style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E&quot;);"></div>
-
   <!-- Rim Light Effect (Hover) -->
   <div class="absolute inset-0 rounded-[56px] border border-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 z-20 pointer-events-none shadow-[inset_0_0_40px_rgba(255,255,255,0.5)]"></div>
 
@@ -25,7 +22,7 @@ const formattedTotal = total.toString().padStart(2, '0');
   <div class="absolute inset-0 opacity-40 group-hover:opacity-70 transition-opacity duration-1000 bg-[radial-gradient(circle_at_bottom_left,rgba(235,231,226,0.5)_0%,transparent_70%)]"></div>
 
   <!-- Image Container (Hero Artifact - 50% Dominance, Breathing Space) -->
-  <div class="w-full h-[50%] relative flex items-center justify-center p-2 md:p-4 z-10 overflow-visible mt-8">
+  <div class="w-full h-[50%] relative flex items-center justify-center p-2 md:p-4 z-10 overflow-visible mt-12">
     {product.image ? (
       <div class="relative w-full h-full flex items-center justify-center">
         <!-- Multi-layered Contact Shadow -->
@@ -44,10 +41,10 @@ const formattedTotal = total.toString().padStart(2, '0');
   </div>
 
   <!-- Content Stack (Extreme Editorial Hierarchy - Clean vertical layout with consistent gap) -->
-  <div class="flex flex-col items-center justify-start flex-grow w-full px-8 md:px-12 z-10 bg-gradient-to-t from-white/90 via-white/50 to-transparent relative shrink-0 pt-6 pb-24 md:pb-28 gap-y-4">
+  <div class="flex flex-col items-center justify-start flex-grow w-full px-8 md:px-12 z-10 bg-gradient-to-t from-white/90 via-white/50 to-transparent relative shrink-0 pt-4 pb-16 md:pb-20 gap-y-3">
     
     <!-- Category -->
-    <span class="product-category text-[9px] uppercase tracking-[0.4em] block font-bold opacity-85 group-hover:opacity-100 transition-opacity duration-700 shrink-0">{product.category}</span>
+    <span class="product-category text-[10px] uppercase tracking-[0.45em] block font-semibold opacity-60 group-hover:opacity-100 transition-opacity duration-700 shrink-0 text-vira-navy">{product.category}</span>
     
     <!-- Title Container (Stabilized Reserved Height) -->
     <div class="product-title-container flex items-center justify-center min-h-[64px] md:min-h-[80px] w-full shrink-0">
@@ -67,7 +64,7 @@ const formattedTotal = total.toString().padStart(2, '0');
     <!-- CTA Capsule Container (Symmetrically floating inside the padding area) -->
     <div class="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 flex items-center justify-center z-20 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]">
       <div class="product-cta-capsule flex items-center gap-3 px-5 py-2 rounded-full border border-vira-teal/10 bg-vira-teal/[0.03] backdrop-blur-[6px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/cta:-translate-y-0.5 group-hover/cta:bg-vira-teal/[0.07] group-hover/cta:border-vira-teal/20 group-hover/cta:shadow-[0_4px_12px_rgba(23,130,123,0.05)] cursor-pointer">
-        <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-vira-teal/90">Start Protocol</span>
+        <span class="text-[9px] uppercase tracking-[0.25em] font-bold text-vira-teal/90">Ver Producto</span>
         <svg class="product-cta-arrow w-3 h-3 text-vira-teal/80 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/cta:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
@@ -87,7 +84,7 @@ const formattedTotal = total.toString().padStart(2, '0');
     border: 1px solid rgba(15, 23, 42, 0.05);
     box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 
                 0 4px 20px rgba(15, 23, 42, 0.02), 
-                0 15px 35px rgba(15, 23, 42, 0.03);
+                0 15px 40px rgba(15, 23, 42, 0.06);
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), 
                 box-shadow 0.55s ease, 
                 background 0.55s ease, 
@@ -106,7 +103,7 @@ const formattedTotal = total.toString().padStart(2, '0');
     transform: scale(1.035) translateY(-2px);
     box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8),
                 0 8px 30px rgba(15, 23, 42, 0.04),
-                0 25px 50px rgba(15, 23, 42, 0.06);
+                0 25px 60px rgba(15, 23, 42, 0.08);
     border-color: rgba(15, 23, 42, 0.09);
     background: rgba(255, 255, 255, 0.85);
   }
@@ -118,13 +115,13 @@ const formattedTotal = total.toString().padStart(2, '0');
   }
 
   .product-image-premium {
-    transform: scale(1.0);
+    transform: scale(1.1);
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), 
                 filter 0.45s ease;
   }
 
   .product-card-premium:hover .product-image-premium {
-    transform: scale(1.02) translateY(-1px);
+    transform: scale(1.15) translateY(-2px);
   }
 
   .product-category {

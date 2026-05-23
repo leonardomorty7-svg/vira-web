@@ -30,21 +30,21 @@ const { product } = Astro.props;
           <span class="text-[10px] uppercase tracking-[0.4em] text-vira-navy/40 font-semibold">{product.category}</span>
         </div>
         
-        <h1 class="text-6xl md:text-8xl lg:text-[104px] font-display font-medium text-vira-navy tracking-tight leading-[0.9] mb-12">
+        <h1 class="text-5xl sm:text-6xl md:text-8xl lg:text-[104px] font-display font-extralight text-vira-navy tracking-[-0.04em] leading-[0.9] mb-10">
           {product.name}
         </h1>
         
-        <p class="text-xl md:text-2xl text-vira-navy/80 font-light leading-relaxed max-w-2xl mb-16 italic border-l border-vira-teal/30 pl-10">
+        <p class="text-xl md:text-3xl font-display font-extralight italic text-vira-navy/70 leading-relaxed max-w-2xl mb-16">
           {product.tagline}
         </p>
 
         <div class="flex flex-col sm:flex-row items-center gap-12">
-          <Button variant="primary" size="lg" href="#iniciar" class="w-full sm:w-auto px-20 py-8 text-[12px] tracking-[0.2em] shadow-medical">
-            Iniciar Protocolo
+          <Button variant="primary" size="lg" href="/?scrollToForm=true" class="w-full sm:w-auto px-16 py-6 text-[10px] tracking-[0.25em] shadow-medical rounded-[18px]">
+            Agendar Evaluación
           </Button>
-          <div class="flex flex-col items-start border-l border-vira-silver/30 pl-12">
-            <span class="text-[9px] uppercase tracking-[0.3em] text-vira-navy/40 mb-2 font-bold">Inversión Médica</span>
-            <div class="text-[18px] font-display font-medium text-vira-navy tracking-tight">
+          <div class="flex flex-col items-start border-l border-vira-silver/40 pl-10">
+            <span class="text-[8px] uppercase tracking-[0.4em] text-vira-navy/40 mb-3 font-semibold">Honorarios Clínicos</span>
+            <div class="text-[16px] font-display font-light text-vira-navy tracking-wide">
               {product.price}
             </div>
           </div>

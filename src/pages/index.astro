@@ -6,10 +6,8 @@ import { Navbar } from '../components/common/Navbar';
 import Hero from '../sections/Hero.astro';
 import Specialties from '../sections/Specialties.astro';
 import Products from '../sections/Products.astro';
-import Intelligence from '../sections/Intelligence.astro';
 import Specialists from '../sections/Specialists.astro';
 import Membership from '../sections/Membership.astro';
-import CTA from '../sections/CTA.astro';
 import Evaluation from '../sections/Evaluation.astro';
 import HairlineDivider from '../components/ui/HairlineDivider.astro';
 ---
@@ -34,14 +32,7 @@ import HairlineDivider from '../components/ui/HairlineDivider.astro';
 			<Products />
 		</div>
 		
-		<!-- ACT 4: BLOQUE TECNOLÓGICO INMERSIVO (La biología se vuelve dato) -->
-		<!-- Funciona como un segundo momento wow cinematográfico oscuro -->
-		<div id="tecnologia" class="relative z-30">
-			<HairlineDivider color="teal" />
-			<Intelligence />
-		</div>
-		
-		<!-- ACT 5: FACTOR HUMANO (El criterio humano detrás de VIRA) -->
+		<!-- ACT 4: FACTOR HUMANO (El criterio humano detrás de VIRA) -->
 		<div id="experiencia" class="relative z-40 bg-white">
 			<Specialists />
 		</div>
@@ -52,13 +43,8 @@ import HairlineDivider from '../components/ui/HairlineDivider.astro';
 			<Membership />
 		</div>
 		
-		<!-- ACT 7: CIERRE EDITORIAL (Comienza una experiencia diseñada para el futuro) -->
-		<div id="tienda" class="relative z-50 bg-white">
-			<CTA />
-		</div>
-		
-		<!-- ACT 8: ONBOARDING CLINICO (Formulario Premium) -->
-		<div class="relative z-50 bg-vira-navy">
+		<!-- ACT 7: ONBOARDING CLINICO (Experiencia Unificada) -->
+		<div class="relative z-50 bg-[#FCFBF9]">
 			<Evaluation />
 		</div>
 	</main>

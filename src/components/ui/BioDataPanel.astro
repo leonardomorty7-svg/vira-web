@@ -1,171 +1,160 @@
 ---
 ---
-<div class="vira-os-console relative w-full h-full min-h-[520px] rounded-[28px] overflow-hidden border p-7 flex flex-col justify-between select-none" style="background: rgba(6, 22, 32, 0.82); border-color: rgba(255,255,255,0.075); backdrop-filter: blur(48px); -webkit-backdrop-filter: blur(48px);">
+<div class="vira-os-console relative w-full h-full min-h-[520px] rounded-[28px] overflow-hidden border p-7 flex flex-col justify-between select-none" style="background: rgba(255, 255, 255, 0.65); border-color: rgba(15, 23, 42, 0.06); backdrop-filter: blur(48px); -webkit-backdrop-filter: blur(48px);">
 
   <!-- Volumetric glass reflections -->
-  <div class="absolute inset-0 pointer-events-none z-0" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%, rgba(23,130,123,0.04) 100%);"></div>
+  <div class="absolute inset-0 pointer-events-none z-0" style="background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%, rgba(13,148,136,0.02) 100%);"></div>
   <!-- Top edge rim light —— clinical precision -->
-  <div class="absolute top-0 left-0 right-0 h-px pointer-events-none z-0" style="background: linear-gradient(to right, transparent, rgba(255,255,255,0.22) 30%, rgba(45,212,191,0.15) 70%, transparent);"></div>
+  <div class="absolute top-0 left-0 right-0 h-px pointer-events-none z-0" style="background: linear-gradient(to right, transparent, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.9) 70%, transparent);"></div>
   
   <!-- Technical Grid Background — ultra subtle -->
-  <div class="absolute inset-0 bg-grid-fine opacity-[0.045] pointer-events-none z-0"></div>
+  <div class="absolute inset-0 bg-grid-fine pointer-events-none z-0"></div>
 
   <!-- Ambient Internal Bloom — clinical bioluminescence -->
-  <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(23,130,123,0.14) 0%, transparent 65%); filter: blur(36px);"></div>
-  <div class="absolute -left-16 -bottom-16 w-56 h-56 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(45,212,191,0.07) 0%, transparent 65%); filter: blur(44px);"></div>
+  <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(13,148,136,0.06) 0%, transparent 65%); filter: blur(36px);"></div>
+  <div class="absolute -left-16 -bottom-16 w-56 h-56 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(13,148,136,0.04) 0%, transparent 65%); filter: blur(44px);"></div>
+  
   <!-- Subtle mid-panel warm accent -->
-  <div class="absolute left-1/4 top-1/3 w-40 h-40 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(180,148,80,0.05) 0%, transparent 70%); filter: blur(30px);"></div>
+  <div class="absolute left-1/4 top-1/3 w-40 h-40 rounded-full pointer-events-none z-0" style="background: radial-gradient(circle, rgba(185,138,108,0.05) 0%, transparent 70%); filter: blur(30px);"></div>
 
-  <!-- Header -->
-  <div class="relative z-10 flex items-center justify-between border-b pb-4" style="border-color: rgba(255,255,255,0.04);">
+  <!-- Header: Clinical Availability -->
+  <div class="relative z-10 flex items-center justify-between border-b pb-4" style="border-color: rgba(15,23,42,0.06);">
     <div class="flex items-center gap-3">
       <div class="relative flex h-1.5 w-1.5">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style="background: rgba(23,130,123,1);"></span>
-        <span class="relative inline-flex rounded-full h-1.5 w-1.5" style="background: rgba(45,212,191,1); box-shadow: 0 0 6px rgba(45,212,191,0.8);"></span>
+        <span class="animate-pulse-slow absolute inline-flex h-full w-full rounded-full opacity-60" style="background: rgba(13,148,136,1);"></span>
+        <span class="relative inline-flex rounded-full h-1.5 w-1.5" style="background: rgba(13,148,136,1); box-shadow: 0 0 6px rgba(13,148,136,0.4);"></span>
       </div>
-      <span class="text-[8px] font-mono tracking-[0.32em] uppercase font-medium" style="color: rgba(255,255,255,0.55);">VIRA OS <span style="color:rgba(255,255,255,0.20); margin: 0 4px;">//</span> BIOMETRICS</span>
+      <span class="text-[8px] font-mono tracking-[0.32em] uppercase font-medium" style="color: rgba(15,23,42,0.55);">SOPORTE CLÍNICO <span style="color:rgba(15,23,42,0.20); margin: 0 4px;">//</span> EN LÍNEA</span>
     </div>
     <div class="flex items-center gap-2">
-      <span class="px-2 py-0.5 rounded-[3px] text-[7px] font-mono tracking-widest uppercase" style="background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.12); color: rgba(45,212,191,0.65);">SECURE GATEWAY</span>
-      <span class="text-[7px] font-mono tracking-widest" style="color: rgba(255,255,255,0.20);">v2.40</span>
+      <span class="px-2 py-0.5 rounded-[3px] text-[7px] font-mono tracking-widest uppercase" style="background: rgba(13,148,136,0.06); border: 1px solid rgba(13,148,136,0.12); color: rgba(13,148,136,0.85);">CONEXIÓN PRIVADA</span>
     </div>
   </div>
 
-  <!-- Biological Signal Telemetry -->
-  <div class="relative flex-grow my-5 flex flex-col justify-between gap-4 z-10">
+  <!-- Medical Card & Timeline -->
+  <div class="relative flex-grow my-6 flex flex-col gap-8 z-10">
     
-    <!-- SIGNAL A: CARDIOVASCULAR EKG -->
-    <div class="relative flex-1 rounded-xl border p-4 overflow-hidden flex flex-col justify-between" style="background: rgba(0,0,0,0.18); border-color: rgba(255,255,255,0.05);">
-      <div class="flex items-center justify-between mb-2" style="font-size: 7px; font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase;">
-        <span style="color: rgba(255,255,255,0.30);">CHANNEL A <span style="opacity:0.4; margin: 0 2px;">//</span> CARDIAC INDEX (ECG)</span>
-        <span class="animate-pulse font-semibold" style="color: rgba(45,212,191,0.80);">72 BPM <span style="opacity:0.4; margin: 0 2px;">//</span> COMPLIANT</span>
-      </div>
+    <!-- Premium Doctor Card -->
+    <div class="rounded-2xl border p-5 overflow-hidden relative flex flex-col justify-between" style="background: rgba(255,255,255,0.6); border-color: rgba(15,23,42,0.04); box-shadow: 0 4px 16px rgba(0,0,0,0.02);">
+      <!-- Subtle glow inside card -->
+      <div class="absolute inset-0 pointer-events-none opacity-20" style="background: radial-gradient(circle at top right, rgba(13,148,136,0.15) 0%, transparent 60%);"></div>
       
-      <div class="relative h-[72px] w-full overflow-hidden">
-        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 100">
-          <line x1="0" y1="50" x2="400" y2="50" stroke="rgba(255,255,255,0.025)" stroke-width="1" stroke-dasharray="2,4"/>
-          <path 
-            class="ecg-wave-line"
-            d="M0,50 L40,50 L48,50 L53,30 L58,90 L63,40 L68,50 L110,50 L120,50 L125,10 L130,95 L135,45 L140,50 L200,50 L208,50 L213,30 L218,90 L223,40 L228,50 L270,50 L280,50 L285,10 L290,95 L295,45 L300,50 L360,50 L368,50 L373,30 L378,90 L383,40 L388,50 L400,50" 
-            stroke="rgba(45,212,191,0.85)" 
-            stroke-width="1.5" 
-            fill="none"
-            stroke-linecap="round"
-          />
-        </svg>
-        <div class="absolute inset-0 w-1/3 animate-laser pointer-events-none" style="background: linear-gradient(to right, transparent, rgba(45,212,191,0.07), transparent);"></div>
+      <div class="flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-4">
+          <!-- Abstract Avatar / Icon -->
+          <div class="w-10 h-10 rounded-full flex items-center justify-center border bg-white" style="border-color: rgba(15,23,42,0.06);">
+            <svg class="w-4 h-4" style="color: rgba(15,23,42,0.4);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[14px] font-display tracking-wide font-medium" style="color: rgba(15,23,42,0.92);">Equipo Médico VIRA</h3>
+            <p class="text-[9px] font-mono tracking-widest uppercase mt-1" style="color: rgba(15,23,42,0.45);">Medicina Funcional & Preventiva</p>
+          </div>
+        </div>
+        <div class="text-right flex flex-col items-end">
+          <span class="text-[8px] font-mono tracking-[0.2em] uppercase" style="color: rgba(13,148,136,0.85);">DISPONIBLE</span>
+        </div>
       </div>
     </div>
 
-    <!-- SIGNAL B: BIOELECTRIC BRAINWAVES -->
-    <div class="relative flex-1 rounded-xl border p-4 overflow-hidden flex flex-col justify-between" style="background: rgba(0,0,0,0.18); border-color: rgba(255,255,255,0.05);">
-      <div class="flex items-center justify-between mb-2" style="font-size: 7px; font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase;">
-        <span style="color: rgba(255,255,255,0.30);">CHANNEL B <span style="opacity:0.4; margin: 0 2px;">//</span> EEG OSCILLATION (ALPHA)</span>
-        <span class="font-semibold" style="color: rgba(180,148,80,0.75);">12.5 HZ <span style="opacity:0.4; margin: 0 2px;">//</span> STABLE DEEP</span>
+    <!-- Clinical Timeline -->
+    <div class="flex flex-col gap-0 relative pl-3 mt-2">
+      <!-- Vertical connecting line -->
+      <div class="absolute left-[14px] top-2 bottom-4 w-px" style="background: linear-gradient(to bottom, rgba(13,148,136,0.3) 0%, rgba(15,23,42,0.1) 40%, transparent 100%);"></div>
+      
+      <!-- Event 1 (Active) -->
+      <div class="flex items-start gap-5 relative py-3 timeline-item opacity-0">
+        <div class="w-2 h-2 rounded-full mt-1.5 z-10" style="background: rgba(13,148,136,1); box-shadow: 0 0 0 4px rgba(255,255,255,0.8), 0 0 8px rgba(13,148,136,0.2);"></div>
+        <div class="flex flex-col">
+          <span class="text-[12px] font-medium tracking-wide" style="color: rgba(15,23,42,0.9);">Resultados de laboratorio analizados</span>
+          <span class="text-[8.5px] font-mono uppercase mt-1 tracking-[0.15em]" style="color: rgba(15,23,42,0.4);">Hoy, 09:15 AM</span>
+        </div>
       </div>
       
-      <div class="relative h-[72px] w-full overflow-hidden">
-        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 100">
-          <line x1="0" y1="50" x2="400" y2="50" stroke="rgba(255,255,255,0.025)" stroke-width="1" stroke-dasharray="2,4"/>
-          <path 
-            class="eeg-wave-line"
-            d="M0,50 Q10,35 20,50 T40,50 T60,65 T80,50 T100,30 T120,50 T140,60 T160,50 T180,35 T200,50 T220,50 T240,65 T260,50 T280,30 T300,50 T320,60 T340,50 T360,35 T380,50 T400,50" 
-            stroke="rgba(180,148,80,0.70)" 
-            stroke-width="1.2" 
-            fill="none"
-            stroke-linecap="round"
-          />
-        </svg>
-        <div class="absolute inset-0 w-1/3 animate-laser pointer-events-none" style="background: linear-gradient(to right, transparent, rgba(180,148,80,0.07), transparent); animation-delay: 2s;"></div>
+      <!-- Event 2 -->
+      <div class="flex items-start gap-5 relative py-3 timeline-item opacity-0">
+        <div class="w-1.5 h-1.5 rounded-full mt-1.5 z-10" style="background: rgba(15,23,42,0.2); box-shadow: 0 0 0 4px rgba(255,255,255,0.6);"></div>
+        <div class="flex flex-col">
+          <span class="text-[12px] font-normal tracking-wide" style="color: rgba(15,23,42,0.6);">Ajuste de protocolo suplementario</span>
+          <span class="text-[8.5px] font-mono uppercase mt-1 tracking-[0.15em]" style="color: rgba(15,23,42,0.35);">Ayer, 14:30 PM</span>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="flex items-start gap-5 relative py-3 timeline-item opacity-0">
+        <div class="w-1.5 h-1.5 rounded-full mt-1.5 z-10" style="background: rgba(15,23,42,0.2); box-shadow: 0 0 0 4px rgba(255,255,255,0.6);"></div>
+        <div class="flex flex-col">
+          <span class="text-[12px] font-normal tracking-wide" style="color: rgba(15,23,42,0.5);">Consulta inicial de telemedicina</span>
+          <span class="text-[8.5px] font-mono uppercase mt-1 tracking-[0.15em]" style="color: rgba(15,23,42,0.35);">Hace 3 días</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Telemetry metrics grid -->
-  <div class="relative z-10 grid grid-cols-3 gap-2.5 border-t pt-4" style="border-color: rgba(255,255,255,0.065);">
-    <div class="p-3 rounded-xl flex flex-col justify-between min-h-[68px]" style="background: rgba(255,255,255,0.026); border: 1px solid rgba(255,255,255,0.055);">
-      <span style="font-size: 7px; font-family: monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.38);">CELL AGE</span>
-      <div class="flex items-baseline gap-1 mt-2">
-        <span class="font-mono font-light" style="font-size: 15px; color: rgba(255,255,255,0.92); letter-spacing: -0.02em;">−4.2</span>
-        <span class="font-mono font-medium" style="font-size: 7px; color: rgba(45,212,191,0.72); letter-spacing: 0.05em;">yrs</span>
-      </div>
+  <!-- Bottom continuity -->
+  <div class="relative z-10 flex items-center justify-between border-t pt-4" style="border-color: rgba(15,23,42,0.06);">
+    <div class="flex items-center gap-2">
+      <svg class="w-3 h-3" style="color: rgba(13,148,136,0.6);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span style="font-size: 8px; font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(15,23,42,0.45);">
+        TIEMPO RESPUESTA: <span style="color: rgba(15,23,42,0.85);">~15 MIN</span>
+      </span>
     </div>
-    <div class="p-3 rounded-xl flex flex-col justify-between min-h-[68px]" style="background: rgba(255,255,255,0.026); border: 1px solid rgba(255,255,255,0.055);">
-      <span style="font-size: 7px; font-family: monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.38);">HRV</span>
-      <div class="flex items-baseline gap-1 mt-2">
-        <span class="font-mono font-light" style="font-size: 15px; color: rgba(255,255,255,0.92); letter-spacing: -0.02em;">84</span>
-        <span class="font-mono font-medium" style="font-size: 7px; color: rgba(45,212,191,0.72); letter-spacing: 0.05em;">ms</span>
-      </div>
-    </div>
-    <div class="p-3 rounded-xl flex flex-col justify-between min-h-[68px]" style="background: rgba(255,255,255,0.026); border: 1px solid rgba(255,255,255,0.055);">
-      <span style="font-size: 7px; font-family: monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.38);">GLUCOSE</span>
-      <div class="flex items-baseline gap-1 mt-2">
-        <span class="font-mono font-light" style="font-size: 15px; color: rgba(255,255,255,0.92); letter-spacing: -0.02em;">92</span>
-        <span class="font-mono font-medium" style="font-size: 7px; color: rgba(45,212,191,0.72); letter-spacing: 0.05em;">mg/dL</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer status -->
-  <div class="relative z-10 flex items-center justify-between border-t pt-3 mt-3" style="border-color: rgba(255,255,255,0.05);">
-    <span style="font-size: 7px; font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.24);">SYSTEM LOCK // ACTIVE ENCRYPTION</span>
-    <span style="font-size: 7px; font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.36);">PATIENT #HNWI-09X</span>
+    <span style="font-size: 8px; font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(13,148,136,0.75);">
+      SEGUIMIENTO ACTIVO
+    </span>
   </div>
 </div>
 
 <style>
   .bg-grid-fine {
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
     background-size: 20px 20px;
   }
 
-  .ecg-wave-line {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    filter: drop-shadow(0 0 2.5px rgba(45,212,191,0.6));
-    animation: draw-signal 6s infinite linear;
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.4); }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
-  .eeg-wave-line {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    filter: drop-shadow(0 0 2px rgba(180,148,80,0.5));
-    animation: draw-signal 8s infinite linear;
+  /* Fade in animation for timeline items */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  @keyframes draw-signal {
-    from { stroke-dashoffset: 1000; }
-    to { stroke-dashoffset: 0; }
+  .timeline-item {
+    animation: fade-in-up 0.8s ease-out forwards;
   }
-
-  @keyframes laser-sweep {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(300%); }
-  }
-  .animate-laser {
-    animation: laser-sweep 4s linear infinite;
-  }
+  
+  .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.7s; }
+  .timeline-item:nth-child(4) { animation-delay: 1.0s; }
 
   .vira-os-console {
     box-shadow: 
-      0 1px 0 rgba(255,255,255,0.06) inset,
-      0 60px 120px rgba(0, 0, 0, 0.55), 
-      0 20px 50px rgba(0, 0, 0, 0.40),
-      0 0 80px rgba(23, 130, 123, 0.06),
-      0 0 0 1px rgba(255,255,255,0.04) inset;
-    transition: border-color 0.9s ease, box-shadow 0.9s ease;
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 40px 100px -20px rgba(15, 23, 42, 0.08), 
+      0 20px 40px -10px rgba(15, 23, 42, 0.04),
+      0 0 0 1px rgba(15, 23, 42, 0.03) inset;
+    transition: border-color 0.9s ease, box-shadow 0.9s ease, transform 0.9s ease;
   }
 
   .vira-os-console:hover {
-    border-color: rgba(23, 130, 123, 0.32) !important;
+    transform: translateY(-2px);
+    border-color: rgba(15, 23, 42, 0.1) !important;
     box-shadow: 
-      0 1px 0 rgba(255,255,255,0.08) inset,
-      0 70px 130px rgba(0, 0, 0, 0.50),
-      0 30px 60px rgba(0, 0, 0, 0.38), 
-      0 0 100px rgba(13, 148, 136, 0.10) inset,
-      0 0 60px rgba(13, 148, 136, 0.08),
-      0 0 0 1px rgba(255,255,255,0.06) inset;
+      0 1px 0 rgba(255,255,255,1) inset,
+      0 50px 120px -20px rgba(15, 23, 42, 0.1),
+      0 25px 50px -10px rgba(15, 23, 42, 0.05), 
+      0 0 0 1px rgba(15, 23, 42, 0.04) inset;
   }
 </style>

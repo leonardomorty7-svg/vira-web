@@ -2,157 +2,142 @@
 import Container from '../components/common/Container.astro';
 ---
 
-<section class="relative py-32 lg:py-48 overflow-hidden bg-vira-navy" id="evaluacion">
-  <!-- Atmospheric Glow -->
+<section class="relative py-32 lg:py-56 overflow-hidden bg-[#FCFBF9]">
+  <!-- Atmospheric Glow — Luxury Ivory/Champagne mist -->
   <div class="absolute inset-0 pointer-events-none overflow-hidden">
-    <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vh] rounded-full"
-         style="background: radial-gradient(circle, rgba(23,130,123,0.06) 0%, transparent 70%); filter: blur(80px);"></div>
-    <div class="absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vh] rounded-full"
-         style="background: radial-gradient(circle, rgba(13,148,136,0.04) 0%, transparent 70%); filter: blur(100px);"></div>
+    <div class="absolute top-0 right-0 w-[60vw] h-[60vh] rounded-full"
+         style="background: radial-gradient(circle, rgba(235, 227, 215, 0.4) 0%, transparent 70%); filter: blur(100px);"></div>
+    <div class="absolute bottom-0 left-[-10%] w-[70vw] h-[70vh] rounded-full"
+         style="background: radial-gradient(circle, rgba(244, 237, 228, 0.6) 0%, transparent 70%); filter: blur(120px);"></div>
   </div>
 
-  <Container class="relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
-      
-      <!-- Columna Narrativa (Izquierda) -->
-      <div class="lg:col-span-5 flex flex-col pt-4">
-        <div class="inline-flex items-center gap-4 mb-8">
-          <div class="w-1 h-1 rounded-full bg-vira-teal shadow-[0_0_6px_rgba(23,130,123,0.5)]"></div>
-          <span class="text-[9px] uppercase tracking-[0.28em] font-medium text-vira-teal/70">
-            Protocolo de Ingreso
-          </span>
+  <Container class="relative z-10 flex flex-col items-center">
+    
+    <!-- Eyebrow -->
+    <div class="inline-flex items-center gap-4 mb-10 mt-10">
+      <div class="w-1.5 h-1.5 rounded-full" style="background: rgba(23,130,123,0.6);"></div>
+      <span class="text-[9px] uppercase tracking-[0.28em] font-medium text-slate-600">
+        Evaluación Especializada
+      </span>
+    </div>
+
+    <!-- Título Editorial Hero -->
+    <div class="mb-20 text-center max-w-7xl mx-auto" id="eval-title">
+      <h2 class="font-display font-extralight leading-[0.92] tracking-[-0.055em] text-slate-900"
+          style="font-size: clamp(3.2rem, 8.5vw, 7.5rem);">
+        Inicia tu evaluación
+      </h2>
+      <h2 class="font-display font-extralight italic leading-[0.92] tracking-[-0.048em] text-slate-400"
+          style="font-size: clamp(3.2rem, 8.5vw, 7.5rem); margin-top: 4px;">
+        médica especializada.
+      </h2>
+    </div>
+
+    <!-- Formulario Premium Ancho -->
+    <div class="w-full max-w-5xl bg-white/50 border border-slate-300/40 p-6 sm:p-12 md:p-20 backdrop-blur-xl relative rounded-[2rem] shadow-[0_30px_60px_rgba(15,23,42,0.02)] transition-all duration-1000 hover:shadow-[0_40px_80px_rgba(15,23,42,0.03)]" id="eval-form-container">
+
+      <form id="contact-form" class="flex flex-col gap-16">
+        <!-- Row 1: Nombre, Correo, Edad (3-cols para reducir altura) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
+          <div class="flex flex-col gap-4 group relative">
+            <label for="name" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">¿Cómo deberíamos llamarte?</label>
+            <input type="text" id="name" name="name" required
+              class="bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full rounded-none placeholder:text-slate-400/80"
+              placeholder="Ej. Carlos Mendoza"
+            />
+          </div>
+          <div class="flex flex-col gap-4 group relative">
+            <label for="email" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">Tu correo electrónico</label>
+            <input type="email" id="email" name="email" required
+              class="bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full rounded-none placeholder:text-slate-400/80"
+              placeholder="ejemplo@correo.com"
+            />
+          </div>
+          <div class="flex flex-col gap-4 group relative">
+            <label for="age" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">¿Cuál es tu edad?</label>
+            <input type="number" id="age" name="age" min="18" max="120" required
+              class="bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full rounded-none placeholder:text-slate-400/80"
+              placeholder="Ej. 42"
+            />
+          </div>
         </div>
-        
-        <h2 class="font-display font-extralight text-white leading-[1.05] tracking-[-0.04em] text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] mb-8">
-          Comienza tu evaluación.
-        </h2>
-        
-        <p class="font-light text-[15px] md:text-[16px] text-white/60 leading-relaxed max-w-md">
-          Un especialista VIRA analizará tu perfil biológico y diseñará una experiencia personalizada de medicina preventiva y optimización humana.
-        </p>
 
-        <!-- Divider Decorativo -->
-        <div class="mt-16 w-16 h-[1px] bg-white/10 relative overflow-hidden">
-          <div class="absolute inset-0 bg-vira-teal/60 translate-x-[-100%] animate-[slideRight_3s_ease-in-out_infinite]"></div>
-        </div>
-      </div>
-
-      <!-- Columna Formulario (Derecha) -->
-      <div class="lg:col-span-7">
-        <div class="bg-white/[0.015] border border-white/[0.04] p-8 md:p-12 backdrop-blur-sm relative transition-colors duration-1000 hover:bg-white/[0.02]">
-          <!-- Detalles Esquinas (Crosshairs clínicos) -->
-          <div class="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/20"></div>
-          <div class="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/20"></div>
-          <div class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-white/20"></div>
-          <div class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-white/20"></div>
-
-          <form id="evaluation-form" class="flex flex-col gap-10">
-            <!-- Row: Nombre y Correo -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-              <div class="flex flex-col gap-2 group relative">
-                <label for="name" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Nombre completo</label>
-                <input type="text" id="name" name="name" required
-                  class="bg-transparent border-b border-white/10 text-white font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full rounded-none"
-                  placeholder="Ej. Carlos Mendoza"
-                />
-              </div>
-              <div class="flex flex-col gap-2 group relative">
-                <label for="email" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Correo electrónico</label>
-                <input type="email" id="email" name="email" required
-                  class="bg-transparent border-b border-white/10 text-white font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full rounded-none"
-                  placeholder="ejemplo@correo.com"
-                />
-              </div>
-            </div>
-
-            <!-- Row: Teléfono y Edad -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-              <div class="flex flex-col gap-2 group relative">
-                <label for="phone" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Teléfono (opcional)</label>
-                <input type="tel" id="phone" name="phone"
-                  class="bg-transparent border-b border-white/10 text-white font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full rounded-none"
-                  placeholder="+57 300 000 0000"
-                />
-              </div>
-              <div class="flex flex-col gap-2 group relative">
-                <label for="age" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Edad</label>
-                <input type="number" id="age" name="age" min="18" max="120" required
-                  class="bg-transparent border-b border-white/10 text-white font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full rounded-none"
-                  placeholder="Ej. 42"
-                />
-              </div>
-            </div>
-
-            <!-- Row: Objetivo -->
-            <div class="flex flex-col gap-2 group relative">
-              <label for="objective" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Objetivo principal</label>
-              <div class="relative">
-                <select id="objective" name="objective" required
-                  class="appearance-none bg-transparent border-b border-white/10 text-white/80 font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full rounded-none cursor-pointer"
-                >
-                  <option value="" disabled selected class="bg-vira-navy text-white/40">Seleccionar enfoque...</option>
-                  <option value="prevencion" class="bg-vira-navy text-white">Medicina Preventiva</option>
-                  <option value="optimizacion" class="bg-vira-navy text-white">Optimización de Rendimiento</option>
-                  <option value="longevidad" class="bg-vira-navy text-white">Longevidad / Anti-aging</option>
-                  <option value="hormonal" class="bg-vira-navy text-white">Salud Hormonal</option>
-                  <option value="integral" class="bg-vira-navy text-white">Evaluación Integral VIRA</option>
-                </select>
-                <!-- Custom Arrow -->
-                <div class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">
-                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="1 1 5 5 9 1"></polyline>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Row: Mensaje -->
-            <div class="flex flex-col gap-2 group relative">
-              <label for="message" class="text-[9px] uppercase tracking-[0.2em] text-white/40 group-focus-within:text-vira-teal transition-colors duration-500">Mensaje breve (opcional)</label>
-              <textarea id="message" name="message" rows="2"
-                class="bg-transparent border-b border-white/10 text-white font-light text-[15px] py-3 focus:outline-none focus:border-vira-teal/60 transition-colors duration-500 w-full resize-none rounded-none"
-                placeholder="Detalla cualquier condición o interés particular..."
-              ></textarea>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="mt-8 flex flex-col items-start gap-4">
-              <button type="submit" id="submit-eval-btn"
-                class="group relative inline-flex items-center justify-center w-full md:w-auto px-10 py-4 bg-white/[0.02] border border-white/10 hover:border-vira-teal/40 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        <!-- Row 2: Objetivo y Teléfono (2-cols) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+          <div class="flex flex-col gap-4 group relative">
+            <label for="objective" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">¿Qué te gustaría mejorar?</label>
+            <div class="relative">
+              <select id="objective" name="objective" required
+                class="appearance-none bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full rounded-none cursor-pointer"
               >
-                <span class="text-[10px] uppercase tracking-[0.2em] text-white group-hover:text-vira-teal transition-colors duration-700">
-                  Aplicar al Protocolo
-                </span>
-                <span class="absolute right-6 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] text-vira-teal">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </span>
-              </button>
-              
-              <!-- Feedback Mensaje -->
-              <div id="form-feedback" class="text-[11px] text-white/50 font-light tracking-wide h-4 opacity-0 transition-opacity duration-500">
-                Inicializando protocolo...
+                <option value="" disabled selected class="text-slate-400">Seleccionar enfoque...</option>
+                <option value="prevencion" class="text-slate-900">Medicina Preventiva</option>
+                <option value="optimizacion" class="text-slate-900">Optimización de Rendimiento</option>
+                <option value="longevidad" class="text-slate-900">Longevidad / Anti-aging</option>
+                <option value="hormonal" class="text-slate-900">Salud Hormonal</option>
+                <option value="integral" class="text-slate-900">Evaluación Integral VIRA</option>
+              </select>
+              <!-- Custom Arrow -->
+              <div class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-focus-within:text-[#9C9283] transition-colors duration-700 ease-out">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 1 5 5 9 1"></polyline>
+                </svg>
               </div>
             </div>
-
-          </form>
+          </div>
+          <div class="flex flex-col gap-4 group relative">
+            <label for="phone" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">Tu número de contacto (opcional)</label>
+            <input type="tel" id="phone" name="phone"
+              class="bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full rounded-none placeholder:text-slate-400/80"
+              placeholder="+57 300 000 0000"
+            />
+          </div>
         </div>
-      </div>
-      
+
+        <!-- Row 3: Mensaje -->
+        <div class="flex flex-col gap-4 group relative">
+          <label for="message" class="text-[9px] uppercase tracking-[0.2em] text-slate-600 group-focus-within:text-slate-900 transition-colors duration-700 ease-out">Cuéntanos qué te gustaría optimizar</label>
+          <textarea id="message" name="message" rows="1"
+            class="bg-transparent border-b border-slate-300/80 hover:border-slate-400 text-slate-900 font-light text-[15px] py-3 focus:outline-none focus:border-[#9C9283] focus:shadow-[0_1px_0_0_#9C9283] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] w-full resize-none rounded-none placeholder:text-slate-400/80"
+            placeholder="Detalla cualquier condición o interés particular de forma opcional..."
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-12 flex flex-col items-center gap-6">
+          <button type="submit" id="submit-eval-btn"
+            class="group relative inline-flex items-center justify-center w-full md:w-auto px-14 py-5 bg-[#146C66] border border-[#17827B] rounded-full shadow-[0_8px_24px_rgba(23,130,123,0.20)] hover:shadow-[0_14px_32px_rgba(23,130,123,0.35)] hover:-translate-y-[2px] hover:bg-[#187F78] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[#FDFBF7] group-hover:text-white transition-colors duration-700 font-medium">
+              Iniciar Evaluación
+            </span>
+            <span class="absolute right-8 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] text-[#FDFBF7]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </button>
+          
+          <!-- Feedback Mensaje -->
+          <div id="form-feedback" class="text-[11px] text-slate-500 font-light tracking-wide h-4 opacity-0 transition-opacity duration-700 ease-out">
+            Procesando solicitud...
+          </div>
+        </div>
+
+      </form>
     </div>
   </Container>
 </section>
 
 <style>
-  /* Fix autofill styles over dark background */
+  /* Fix autofill styles over light background */
   input:-webkit-autofill,
   input:-webkit-autofill:hover, 
   input:-webkit-autofill:focus, 
   input:-webkit-autofill:active{
-    -webkit-box-shadow: 0 0 0 30px #060f1a inset !important;
-    -webkit-text-fill-color: white !important;
+    -webkit-box-shadow: 0 0 0 30px #ffffff inset !important;
+    -webkit-text-fill-color: #0f172a !important;
     transition: background-color 5000s ease-in-out 0s;
   }
   
@@ -164,10 +149,35 @@ import Container from '../components/common/Container.astro';
 </style>
 
 <script>
-  const form = document.getElementById('evaluation-form') as HTMLFormElement;
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Staggered entrance — unified editorial reveal
+  window.addEventListener('load', () => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#eval-form-container',
+        start: 'top 85%',
+      }
+    });
+
+    tl.fromTo('#eval-title > *',
+      { y: 30, opacity: 0, filter: 'blur(4px)' },
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.8, stagger: 0.15, ease: 'power3.out' }
+    )
+    .fromTo('#eval-form-container',
+      { y: 30, opacity: 0, filter: 'blur(6px)' },
+      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.8, ease: 'power3.out' },
+      '-=1.4'
+    );
+  });
+  
+  const form = document.getElementById('contact-form') as HTMLFormElement;
   const feedback = document.getElementById('form-feedback');
   const btn = document.getElementById('submit-eval-btn') as HTMLButtonElement;
-  
+
   if (form && feedback && btn) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -176,12 +186,12 @@ import Container from '../components/common/Container.astro';
       btn.style.opacity = '0.5';
       btn.style.pointerEvents = 'none';
       feedback.style.opacity = '1';
-      feedback.textContent = 'Autenticando protocolo...';
+      feedback.textContent = 'Validando información...';
       feedback.style.color = 'rgba(255,255,255,0.5)';
       
       setTimeout(() => {
-        feedback.style.color = 'rgba(45,212,191,0.8)'; // vira-teal
-        feedback.textContent = 'Solicitud recibida. Un especialista lo contactará pronto.';
+        feedback.style.color = 'rgba(23,130,123,1)'; // vira-teal
+        feedback.textContent = 'Solicitud recibida. Un especialista te contactará pronto.';
         
         setTimeout(() => {
           form.reset();

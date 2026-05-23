@@ -96,13 +96,7 @@
     will-change: opacity;
   }
 
-  .bg-grain {
-    background-image: url('/noise.svg');
-  }
 
-  .grain-overlay {
-    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.03] bg-grain;
-  }
 
   .glow-teal {
     filter: drop-shadow(0 0 30px rgba(15, 118, 110, 0.4));
@@ -197,9 +191,7 @@
     background: radial-gradient(circle at 50% 50%, #0A141D 0%, #05080A 100%);
   }
 
-  .film-grain {
-    @apply fixed inset-0 z-[100] pointer-events-none opacity-[0.04] mix-blend-overlay bg-grain;
-  }
+
 
   /* ── LUXURY INTERFACE OBJECTS ── */
   .glass-capsule {
@@ -278,12 +270,7 @@ html.lenis {
   border-bottom: 1px solid rgba(7, 18, 28, 0.05) !important;
 }
 
-.nav-glass-dark-sutil {
-  background: rgba(7, 18, 28, 0.35) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-}
+
 
 /* ── NAVBAR CTA PREMIUM (UNIFICACIÓN BIOMÉDICA) ── */
 .navbar-cta-premium {

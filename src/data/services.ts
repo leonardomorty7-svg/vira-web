@@ -25,20 +25,20 @@ export const services: ViraService[] = [
     objective: 'prevenir',
     symbol: 'shield',
     title: 'Medicina Preventiva',
-    subtitle: 'Intervención antes del síntoma',
-    description: 'Checkup avanzado, perfiles genómicos y evaluación de riesgo para una salud inquebrantable.',
+    subtitle: 'Detecta riesgos antes de que aparezcan síntomas',
+    description: 'Evaluación médica completa con perfiles de laboratorio avanzados y análisis de riesgo genético. Un plan clínico personalizado para proteger tu salud a largo plazo.',
     sessions: 2,
     format: 'Presencial',
-    tags: ['Genómica', 'Riesgo Cardiovascular', 'Checkup Premium'],
+    tags: ['Evaluación de Riesgo', 'Salud Cardiovascular', 'Chequeo Completo'],
     featured: true,
     heroImage: '/images/specialties/preventive_full_1778707921532.png',
     protocolBlocks: [
-      { title: 'Biometría Profunda', description: 'Mapeo de más de 100 biomarcadores clave.' },
-      { title: 'Genómica Clínica', description: 'Análisis de predisposición y variantes de riesgo.' },
-      { title: 'Consulta de Longevidad', description: 'Interpretación experta y plan de acción.' }
+      { title: 'Perfil de Laboratorio Completo', description: 'Análisis de más de 100 indicadores clave de salud: metabolismo, inflamación, hormonas y función orgánica.' },
+      { title: 'Análisis de Riesgo Genético', description: 'Evaluación de predisposiciones heredadas para anticipar enfermedades antes de que se presenten.' },
+      { title: 'Consulta y Plan de Acción', description: 'Tu especialista interpreta los resultados y diseña un plan preventivo personalizado para los próximos años.' }
     ],
-    technologyDetails: 'Utilizamos algoritmos de IA para correlacionar datos genómicos con biomarcadores en tiempo real, prediciendo riesgos antes de que sean síntomas.',
-    benefits: ['Prevención proactiva', 'Claridad biológica', 'Optimización de vida']
+    technologyDetails: 'Integramos tus resultados de laboratorio, historial clínico y marcadores de riesgo en un perfil de salud continuo. Tu médico dispone de una visión completa para tomar decisiones preventivas con base en evidencia.',
+    benefits: ['Detección temprana de riesgos evitables', 'Claridad sobre el estado real de tu salud', 'Plan de acción preventivo y personalizado']
   },
   {
     id: 2,
@@ -47,20 +47,20 @@ export const services: ViraService[] = [
     objective: 'optimizar',
     symbol: 'wave',
     title: 'Manejo de Peso',
-    subtitle: 'Ingeniería metabólica',
-    description: 'Protocolos metabólicos personalizados, análisis del microbioma y medicina de precisión.',
+    subtitle: 'Equilibrio metabólico supervisado médicamente',
+    description: 'Protocolo médico personalizado para la gestión del peso corporal. Combinamos análisis metabólico, evaluación de la microbiota intestinal y seguimiento clínico continuo.',
     sessions: 6,
     format: 'Híbrido',
-    tags: ['Metabolismo', 'Microbioma', 'Composición Corporal'],
+    tags: ['Metabolismo', 'Microbiota Intestinal', 'Composición Corporal'],
     featured: true,
     heroImage: '/images/specialties/weight_full_1778707934699.png',
     protocolBlocks: [
-      { title: 'Análisis Metabólico', description: 'Evaluación de RMR y flexibilidad metabólica.' },
-      { title: 'Mapeo de Microbioma', description: 'Estudio de flora intestinal y absorción.' },
-      { title: 'Intervención de Precisión', description: 'Plan nutricional basado en respuesta biológica.' }
+      { title: 'Evaluación Metabólica', description: 'Estudio de tu metabolismo basal y capacidad de respuesta energética para entender cómo utiliza energía tu cuerpo.' },
+      { title: 'Análisis de Microbiota', description: 'Evaluación de la flora intestinal y su influencia en la absorción de nutrientes y el control del peso.' },
+      { title: 'Plan Clínico Personalizado', description: 'Intervención nutricional y de estilo de vida basada en tu respuesta biológica específica, con seguimiento médico.' }
     ],
-    technologyDetails: 'Monitoreo continuo de glucosa y análisis de datos metabólicos para ajustar el protocolo de manera dinámica y personalizada.',
-    benefits: ['Composición óptima', 'Energía estable', 'Salud digestiva']
+    technologyDetails: 'Seguimiento continuo de indicadores metabólicos y glucémicos que permite a tu médico ajustar el protocolo en función de tu respuesta real, no de promedios poblacionales.',
+    benefits: ['Composición corporal saludable y sostenible', 'Energía estable a lo largo del día', 'Salud digestiva mejorada']
   },
   {
     id: 3,
@@ -69,20 +69,20 @@ export const services: ViraService[] = [
     objective: 'optimizar',
     symbol: 'triangle',
     title: 'Salud Hormonal',
-    subtitle: 'Equilibrio endocrino de precisión',
-    description: 'Optimización de testosterona, estrógenos, tiroides y cortisol para restaurar la vitalidad.',
+    subtitle: 'Equilibrio endocrino con seguimiento clínico',
+    description: 'Evaluación completa del sistema hormonal — testosterona, estrógenos, tiroides y cortisol — para restaurar la vitalidad, el estado de ánimo y el rendimiento físico.',
     sessions: 4,
     format: 'Híbrido',
-    tags: ['Testosterona', 'Tiroides', 'Rendimiento'],
+    tags: ['Hormonas', 'Tiroides', 'Vitalidad y Rendimiento'],
     featured: true,
     heroImage: '/images/specialties/hormonal_full_1778707968024.png',
     protocolBlocks: [
-      { title: 'Panel Hormonal', description: 'Estudio completo de ejes endocrinos.' },
-      { title: 'Soporte BHRT', description: 'Terapia de reemplazo hormonal bioidéntica.' },
-      { title: 'Seguimiento Mensual', description: 'Ajuste de dosis basado en labs frecuentes.' }
+      { title: 'Panel Hormonal Completo', description: 'Estudio detallado de los principales ejes hormonales: tiroides, suprarrenal, gonadal y su interacción.' },
+      { title: 'Terapia Hormonal Bioidéntica', description: 'Cuando está indicada médicamente, terapia de reemplazo con hormonas idénticas a las que produce tu cuerpo.' },
+      { title: 'Seguimiento y Ajuste Continuo', description: 'Revisiones periódicas para ajustar el protocolo según la respuesta clínica y los nuevos resultados de laboratorio.' }
     ],
-    technologyDetails: 'Sistemas de monitoreo de respuesta hormonal para garantizar niveles óptimos con mínima intervención.',
-    benefits: ['Vitalidad restaurada', 'Claridad mental', 'Mejora de desempeño']
+    technologyDetails: 'El seguimiento estructurado de tu perfil hormonal a lo largo del tiempo permite a tu especialista identificar patrones y realizar ajustes precisos antes de que los desequilibrios afecten tu calidad de vida.',
+    benefits: ['Vitalidad y energía recuperadas', 'Mayor claridad mental y estado de ánimo estable', 'Mejor rendimiento físico y calidad del sueño']
   },
   {
     id: 4,
@@ -91,20 +91,20 @@ export const services: ViraService[] = [
     objective: 'tratar',
     symbol: 'sine',
     title: 'Bienestar Mental',
-    subtitle: 'Claridad cognitiva y resiliencia',
-    description: 'Neuropsiquiatría funcional enfocada en la optimización del rendimiento cognitivo y modulación avanzada de la carga alostática.',
+    subtitle: 'Salud mental con enfoque clínico y funcional',
+    description: 'Atención especializada en salud mental orientada a mejorar el rendimiento cognitivo, la claridad mental y el manejo del estrés crónico. Con seguimiento médico continuo.',
     sessions: 6,
     format: 'Online',
-    tags: ['Neuropsiquiatría', 'Eje HPA', 'Cognición'],
+    tags: ['Salud Mental', 'Estrés Crónico', 'Rendimiento Cognitivo'],
     featured: false,
     heroImage: '/images/specialties/mental_full_1778707988110.png',
     protocolBlocks: [
-      { title: 'Eje HPA y Neurotransmisores', description: 'Mapeo salival del ciclo de cortisol libre, DHEA y metabolitos urinarios de catecolaminas.' },
-      { title: 'Barrera Hematoencefálica', description: 'Evaluación de marcadores de neuroinflamación y permeabilidad celular profunda.' },
-      { title: 'Protocolo de Nootrópicos', description: 'Diseño científico de adaptógenos, precursores moleculares y soporte cognitivo avanzado.' }
+      { title: 'Evaluación del Estrés y Neurotransmisores', description: 'Análisis de los niveles de cortisol, serotonina y otros marcadores que regulan el estado de ánimo, el sueño y la concentración.' },
+      { title: 'Salud Cerebral e Inflamación', description: 'Evaluación de indicadores de inflamación que afectan el funcionamiento neurológico y el rendimiento mental.' },
+      { title: 'Plan de Soporte Cognitivo', description: 'Diseño de un protocolo médico personalizado para mejorar el foco, la resiliencia y el equilibrio emocional.' }
     ],
-    technologyDetails: 'Integración continua de la variabilidad de la frecuencia cardíaca (HRV) y biomarcadores inmunológicos para regular dinámicamente el sistema autónomo.',
-    benefits: ['Resiliencia biológica al estrés severo', 'Claridad y foco cognitivo ininterrumpido', 'Restauración del balance restaurativo circadiano']
+    technologyDetails: 'El seguimiento de datos biométricos relacionados con el sistema nervioso — como la variabilidad de la frecuencia cardíaca — permite al médico monitorear la respuesta al estrés y ajustar el protocolo de forma objetiva.',
+    benefits: ['Mayor resiliencia frente al estrés', 'Claridad mental y mejor concentración', 'Sueño más reparador y estado de ánimo estable']
   },
   {
     id: 5,
@@ -113,20 +113,20 @@ export const services: ViraService[] = [
     objective: 'rejuvenecer',
     symbol: 'spiral',
     title: 'Longevidad',
-    subtitle: 'El mapa biológico de tu futuro',
-    description: 'Análisis molecular integral de senescencia celular y relojes epigenéticos para extender tu juventud funcional.',
+    subtitle: 'Comprende y mejora tu ritmo de envejecimiento',
+    description: 'Evaluación médica del envejecimiento biológico — edad celular, estado mitocondrial y marcadores de inflamación — para diseñar un plan que preserve tu vitalidad con el tiempo.',
     sessions: 3,
     format: 'Presencial',
-    tags: ['Epigenética', 'Metilación', 'Senescencia Celular'],
+    tags: ['Envejecimiento Biológico', 'Salud Celular', 'Vitalidad a Largo Plazo'],
     featured: true,
     heroImage: '/images/specialties/longevity_full_1778708006181.png',
     protocolBlocks: [
-      { title: 'Senescencia Celular (SASP)', description: 'Cuantificación de longitud de telómeros, daño al ADN y citoquinas inflamatorias secretadas.' },
-      { title: 'Edad Epigenética', description: 'Test profundo de metilación del ADN (Reloj de Horvath) para medir el ritmo de envejecimiento.' },
-      { title: 'Activación de Sirtuinas & NAD+', description: 'Diseño de protocolos de medicina molecular para la restauración energética celular.' }
+      { title: 'Edad Biológica vs. Edad Cronológica', description: 'Análisis del ritmo real de envejecimiento celular mediante marcadores epigenéticos, más allá de los años cumplidos.' },
+      { title: 'Salud Mitocondrial', description: 'Evaluación de la energía celular y los indicadores de daño oxidativo que aceleran el envejecimiento.' },
+      { title: 'Protocolo de Longevidad Personalizado', description: 'Plan médico basado en tus resultados para preservar la masa muscular, la densidad ósea y la vitalidad general.' }
     ],
-    technologyDetails: 'Modelos predictivos que mapean y monitorean la tasa de metilación epigenética y el daño oxidativo intracelular a largo plazo.',
-    benefits: ['Reducción mensurable de la edad biológica', 'Preservación avanzada de la masa muscular y densidad ósea', 'Optimización profunda de la energía celular mitocondrial']
+    technologyDetails: 'Los datos de envejecimiento biológico se integran en un perfil de seguimiento continuo. Tu médico puede medir el impacto de las intervenciones y ajustar el protocolo para maximizar tus años de vida plena.',
+    benefits: ['Mejor comprensión de tu edad biológica real', 'Preservación de masa muscular y densidad ósea', 'Mayor energía y vitalidad con el paso del tiempo']
   },
   {
     id: 6,
@@ -135,20 +135,20 @@ export const services: ViraService[] = [
     objective: 'rejuvenecer',
     symbol: 'hexagon',
     title: 'Salud de la Piel',
-    subtitle: 'El reflejo de tu vitalidad interna',
-    description: 'Dermatología molecular y protocolos regenerativos anti-aging que restauran la matriz extracelular a nivel dérmico.',
+    subtitle: 'La piel como reflejo de tu salud interna',
+    description: 'Dermatología médica con enfoque en regeneración celular y anti-envejecimiento. Evaluamos la piel desde dentro — colágeno, microbiota cutánea y salud metabólica.',
     sessions: 3,
     format: 'Presencial',
-    tags: ['Glicación AGEs', 'Colágeno Molecular', 'Microbioma Cutáneo'],
+    tags: ['Dermatología Clínica', 'Regeneración Cutánea', 'Anti-envejecimiento'],
     featured: false,
     heroImage: '/images/specialties/skin_full_1778708068470.png',
     protocolBlocks: [
-      { title: 'Glicación y Metaloproteinasas', description: 'Análisis de acumulación de productos de glicación avanzada (AGEs) y tasa de degradación del colágeno.' },
-      { title: 'Microbioma Cutáneo', description: 'Mapeo microbiológico de la superficie dérmica para regular la inflamación y la función de barrera.' },
-      { title: 'Nutricosmética Celular', description: 'Formulaciones dirigidas a promover la síntesis endógena de ácido hialurónico y elastina.' }
+      { title: 'Salud del Colágeno y la Piel', description: 'Evaluación de los factores que aceleran la degradación del colágeno — azúcares en sangre, inflamación y estrés oxidativo.' },
+      { title: 'Microbiota de la Piel', description: 'Análisis del equilibrio bacteriano de la superficie cutánea, clave para controlar la inflamación y el acné adulto.' },
+      { title: 'Plan de Nutrición para la Piel', description: 'Protocolo médico orientado a promover desde dentro la producción de colágeno, elasticidad y barrera cutánea.' }
     ],
-    technologyDetails: 'Análisis de expresión génica de colagenasas y elastasas mediante biosensores ópticos espectroscópicos avanzados.',
-    benefits: ['Restauración de elasticidad y turgencia profunda', 'Modulación inmunológica del microbioma cutáneo', 'Protección biológica frente al fotoenvejecimiento ambiental']
+    technologyDetails: 'La evaluación de marcadores internos — como el estado del colágeno y los niveles de inflamación sistémica — complementa el enfoque tópico para tratar la piel desde su raíz biológica.',
+    benefits: ['Piel más elástica y firme con el tiempo', 'Control de la inflamación y el microbioma cutáneo', 'Protección frente al envejecimiento prematuro']
   },
   {
     id: 7,
@@ -157,20 +157,20 @@ export const services: ViraService[] = [
     objective: 'tratar',
     symbol: 'arcs',
     title: 'Salud Sexual',
-    subtitle: 'Optimización de la vitalidad íntima',
-    description: 'Abordaje biológico integral del eje endocrino-gonadal y perfusión vascular para maximizar el desempeño íntimo.',
+    subtitle: 'Vitalidad íntima con base clínica',
+    description: 'Evaluación médica integral del eje hormonal, la circulación y la salud metabólica para mejorar el bienestar íntimo y la calidad de vida sexual.',
     sessions: 3,
     format: 'Presencial',
-    tags: ['Eje Gonadal', 'Perfusión Vascular', 'Medicina Regenerativa'],
+    tags: ['Salud Hormonal', 'Circulación y Vitalidad', 'Medicina Regenerativa'],
     featured: false,
     heroImage: '/images/specialties/sexual_hero_1778706622272.png',
     protocolBlocks: [
-      { title: 'Óxido Nítrico y Perfusión', description: 'Evaluación de flujo vascular Doppler periférico y modulación de síntesis endotelial.' },
-      { title: 'Eje Endocrino Masculino/Femenino', description: 'Determinación ultra-precisa de SHBG, testosterona libre biodisponible y precursores metabólicos.' },
-      { title: 'Terapias Celulares Regenerativas', description: 'Protocolos no invasivos para la restauración de la densidad vascular y neurosensibilidad íntima.' }
+      { title: 'Circulación y Salud Vascular', description: 'Evaluación del flujo sanguíneo y la salud endotelial — factores clave para la función sexual en hombres y mujeres.' },
+      { title: 'Perfil Hormonal de Precisión', description: 'Análisis detallado de las hormonas que regulan la libido, la energía y el bienestar íntimo.' },
+      { title: 'Terapias de Apoyo No Invasivas', description: 'Protocolos médicos para restaurar la vitalidad sexual de forma segura y con seguimiento especializado.' }
     ],
-    technologyDetails: 'Mapeo hemodinámico molecular correlacionado con perfiles continuos de hormonas esteroideas activas.',
-    benefits: ['Restauración óptima de la función endotelial', 'Equilibrio de la libido y la energía neuroendocrina', 'Mayor sensibilidad y bienestar físico íntimo']
+    technologyDetails: 'El seguimiento de indicadores vasculares y hormonales a lo largo del tratamiento permite ajustes precisos que optimizan los resultados de forma gradual y segura.',
+    benefits: ['Mejora de la función y el bienestar íntimo', 'Equilibrio hormonal y mayor energía', 'Mayor sensibilidad y confianza en la salud sexual']
   },
   {
     id: 8,
@@ -179,20 +179,20 @@ export const services: ViraService[] = [
     objective: 'optimizar',
     symbol: 'moon',
     title: 'Salud del Sueño',
-    subtitle: 'Restauración neurológica circadiana',
-    description: 'Estudios somnológicos del ciclo circadiano y modulación hormonal para un descanso celular reparador profundo.',
+    subtitle: 'Descanso clínicamente optimizado',
+    description: 'Evaluación médica del sueño para identificar alteraciones, desequilibrios hormonales circadianos y factores que impiden un descanso verdaderamente reparador.',
     sessions: 2,
     format: 'Híbrido',
-    tags: ['Arquitectura del Sueño', 'Polisomnografía', 'Aclaramiento Glínfatico'],
+    tags: ['Calidad del Sueño', 'Ritmo Circadiano', 'Recuperación Nocturna'],
     featured: false,
     heroImage: '/images/specialties/sleep_hero_1778706637178.png',
     protocolBlocks: [
-      { title: 'Somnología y Actigrafía', description: 'Análisis de la microestructura del sueño (ondas lentas, REM) y perfil de actigrafía clínica continuada.' },
-      { title: 'Eje Melatonina-Cortisol', description: 'Estudio salival de la secreción circadiana de melatonina bajo espectro lumínico controlado.' },
-      { title: 'Optimización Biofotónica', description: 'Diseño arquitectónico ambiental y modulación lumínica celular para regular los ritmos biológicos.' }
+      { title: 'Estudio Clínico del Sueño', description: 'Análisis de la arquitectura del sueño — fases de descanso profundo y REM — para identificar interrupciones y pérdidas de calidad.' },
+      { title: 'Ritmo Hormonal Circadiano', description: 'Evaluación de los niveles de melatonina y cortisol a lo largo del ciclo de 24 horas para calibrar el reloj biológico.' },
+      { title: 'Optimización del Entorno y el Hábito', description: 'Diseño de un plan médico que regula los ritmos biológicos del sueño mediante ajustes de estilo de vida y, cuando aplica, apoyo farmacológico.' }
     ],
-    technologyDetails: 'Correlación de datos de biosensores portátiles de alta precisión con la eficiencia del aclaramiento linfático cerebral nocturno.',
-    benefits: ['Duplicación de la duración de fases de sueño profundo', 'Regulación neuroendocrina del apetito y el metabolismo basal', 'Minimización del tiempo de latencia y eliminación de microdespertares']
+    technologyDetails: 'Los datos de seguimiento del sueño — temperatura, frecuencia cardíaca y saturación de oxígeno — se integran en el perfil clínico del paciente para que el médico evalúe el impacto de cada ajuste del protocolo.',
+    benefits: ['Sueño más profundo y continuo', 'Mayor energía y rendimiento durante el día', 'Equilibrio hormonal y metabólico nocturno']
   },
   {
     id: 9,
@@ -201,20 +201,20 @@ export const services: ViraService[] = [
     objective: 'prevenir',
     symbol: 'diamond',
     title: 'Salud Cardiovascular',
-    subtitle: 'Prevención endotelial avanzada',
-    description: 'Mapeo aterogénico avanzado, rigidez arterial de precisión y evaluación inflamatoria de última generación.',
+    subtitle: 'Prevención activa del riesgo cardíaco',
+    description: 'Evaluación cardiológica avanzada centrada en la prevención. Analizamos el perfil lipídico, la rigidez arterial y los marcadores de inflamación vascular para actuar antes de que haya síntomas.',
     sessions: 2,
     format: 'Presencial',
-    tags: ['Lipoproteínas ApoB', 'Rigidez Arterial PWV', 'Inflamación Vascular'],
+    tags: ['Riesgo Cardiovascular', 'Perfil Lipídico Avanzado', 'Inflamación Vascular'],
     featured: true,
     heroImage: '/images/specialties/cardio_hero_1778706679807.png',
     protocolBlocks: [
-      { title: 'ApoB y Fracciones de Partículas', description: 'Mapeo profundo de partículas lipoproteicas aterogénicas (ApoB, Lp(a) y subclases de LDL).' },
-      { title: 'Rigidez Arterial (PWV)', description: 'Evaluación mediante velocidad de onda de pulso (PWV) y ecografía íntima-media de carótidas.' },
-      { title: 'Marcadores de Inflamación Activa', description: 'Cuantificación de hs-CRP, Homocisteína y enzimas metaloproteinasas vasculares.' }
+      { title: 'Perfil Lipídico de Precisión', description: 'Más allá del colesterol total: medimos partículas específicas que indican riesgo aterosclerótico con mayor precisión.' },
+      { title: 'Rigidez Arterial', description: 'Evaluación de la elasticidad de las arterias — un indicador temprano de envejecimiento vascular que no aparece en análisis estándar.' },
+      { title: 'Inflamación Vascular', description: 'Medición de marcadores inflamatorios que actúan en silencio sobre las arterias mucho antes de que se produzca un evento cardíaco.' }
     ],
-    technologyDetails: 'Algoritmos predictivos de IA entrenados en perfiles hemodinámicos longitudinales para prevenir eventos agudos con décadas de anticipación.',
-    benefits: ['Eliminación de la progresión de placa aterosclerótica', 'Optimización del tono endotelial y autorregulación de la presión', 'Reducción del estrés inflamatorio y oxidativo vascular']
+    technologyDetails: 'El análisis longitudinal de tus marcadores cardiovasculares permite a tu cardiólogo preventivo identificar tendencias y actuar décadas antes de que un evento pueda producirse.',
+    benefits: ['Prevención activa del infarto y el ACV', 'Control de la inflamación y el riesgo arterial', 'Plan personalizado de salud cardiovascular a largo plazo']
   },
   {
     id: 10,
@@ -223,20 +223,20 @@ export const services: ViraService[] = [
     objective: 'prevenir',
     symbol: 'grid',
     title: 'Diagnóstico Avanzado',
-    subtitle: 'La ciencia biomolecular aplicada',
-    description: 'Perfil metabolómico, toxicología celular e inmunología funcional profunda para revelar tu biología exacta.',
+    subtitle: 'Una visión completa de tu biología',
+    description: 'Análisis clínico profundo que integra metabolismo, sistema inmunológico y carga de sustancias acumuladas para revelar el estado real de tu biología interna.',
     sessions: 1,
     format: 'Presencial',
-    tags: ['Metabolómica', 'Inmunoproteómica', 'Carga de Xenobióticos'],
+    tags: ['Análisis Metabólico', 'Sistema Inmunológico', 'Metales y Toxinas'],
     featured: false,
     heroImage: '/images/specialties/diagnostics_hero_1778706696777.png',
     protocolBlocks: [
-      { title: 'Metabolómica Orgánica', description: 'Análisis espectrométrico de metabolitos intermedios del ciclo de Krebs y oxidación de grasas.' },
-      { title: 'Inmunoprofilaxis y Proteómica', description: 'Mapeo exhaustivo de subpoblaciones de linfocitos T y niveles de citoquinas sistémicas.' },
-      { title: 'Metales Pesados y Xenobióticos', description: 'Pruebas de provocación controlada para medir la carga de metales acumulada en tejidos corporales.' }
+      { title: 'Metabolismo Celular', description: 'Análisis de los productos intermedios del metabolismo energético para identificar bloqueos o deficiencias que no aparecen en análisis convencionales.' },
+      { title: 'Estado del Sistema Inmunológico', description: 'Evaluación del equilibrio inmune — linfocitos, citoquinas y marcadores de inflamación crónica de bajo grado.' },
+      { title: 'Metales Pesados y Tóxicos Ambientales', description: 'Detección de la carga acumulada de metales y sustancias del entorno que pueden bloquear el metabolismo y la función celular.' }
     ],
-    technologyDetails: 'Análisis mediante espectrometría de masas automatizada de última generación acoplada a paneles proteómicos automatizados.',
-    benefits: ['Detección de desequilibrios metabólicos a nivel celular subclínico', 'Mapeo exacto de deficiencias nutricionales y vitaminas intracelulares', 'Identificación de metales pesados y bloqueadores mitocondriales']
+    technologyDetails: 'El análisis de alta especificidad — usando espectrometría de masas y paneles proteómicos — entrega a tu médico una imagen detallada de tu biología que sirve de base para un protocolo de salud de largo plazo.',
+    benefits: ['Identificación de desequilibrios metabólicos no detectados previamente', 'Mapa de deficiencias nutricionales intracelulares', 'Detección de metales y bloqueos del metabolismo energético']
   },
   {
     id: 11,
@@ -245,19 +245,19 @@ export const services: ViraService[] = [
     objective: 'prevenir',
     symbol: 'square',
     title: 'Chequeos Premium',
-    subtitle: 'Mapeo ejecutivo de alto desempeño',
-    description: 'Circuitos médicos de precisión condensados en un solo día, diseñados para optimizar el tiempo de perfiles de alta exigencia.',
+    subtitle: 'Evaluación médica completa en un solo día',
+    description: 'Circuito médico integral diseñado para personas con agenda exigente. En 4 horas obtienes una evaluación exhaustiva de tu salud y un plan de acción médico personalizado.',
     sessions: 1,
     format: 'Presencial',
-    tags: ['Circuito Ejecutivo', 'Mapeo 360', 'Plan Vitalicio'],
+    tags: ['Circuito Médico Completo', 'Evaluación 360°', 'Plan de Salud Personalizado'],
     featured: true,
     heroImage: '/images/specialties/checkups_hero_1778706712252.png',
     protocolBlocks: [
-      { title: 'Circuito Clínico Condensado', description: 'Evaluación cardíaca, ecografías multiorgánicas, laboratorios funcionales y test metabólico en 4 horas.' },
-      { title: 'Especialista Concierge Dedicado', description: 'Acompañamiento clínico uno a uno durante todo el circuito para asegurar confort absoluto.' },
-      { title: 'Masterplan Biológico Integral', description: 'Reporte exhaustivo de 50 páginas con hallazgos moleculares y una hoja de ruta vitalicia estructurada.' }
+      { title: 'Circuito Clínico en 4 Horas', description: 'Evaluación cardíaca, ecografías, laboratorios funcionales y análisis metabólico en una sola jornada diseñada para tu comodidad.' },
+      { title: 'Médico Concierge Dedicado', description: 'Un especialista te acompaña durante todo el proceso, coordina cada evaluación y responde tus preguntas en tiempo real.' },
+      { title: 'Reporte y Plan de Salud', description: 'Recibes un informe clínico completo con hallazgos, interpretación médica y una hoja de ruta de salud personalizada.' }
     ],
-    technologyDetails: 'Integración de dispositivos portátiles clínicos inalámbricos continuos durante el esfuerzo cardiovascular y reposo metabólico.',
-    benefits: ['Máxima eficiencia del tiempo para ejecutivos de alta dirección', 'Visión tridimensional y unificada de toda tu salud en 4 horas', 'Estrategia personalizada y plan de acción inmediato y accionable para siempre']
+    technologyDetails: 'La integración digital de todos los resultados del circuito en un perfil unificado permite al médico correlacionar hallazgos de diferentes especialidades y entregarte una visión clínica coherente y accionable.',
+    benefits: ['Evaluación médica completa sin fragmentar la atención', 'Claridad total sobre el estado de tu salud en un día', 'Plan de acción médico personalizado e inmediato']
   }
 ];
